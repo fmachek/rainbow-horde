@@ -1,0 +1,5 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://d30s3mnbh1uac"]
+
+[resource]
+resource_local_to_scene = true
+bg_color = Color(0, 0, 0, 0.5)

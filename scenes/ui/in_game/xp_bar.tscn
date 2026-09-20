@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://iq52o46dfo2j"]
+
+[ext_resource type="Script" uid="uid://c2qnbmcts31sh" path="res://scripts/ui/in_game/xp_bar.gd" id="1_e3gyd"]
+[ext_resource type="StyleBox" uid="uid://c8dnd2elfjeir" path="res://styles/xp_bar/xp_bar_mask.tres" id="2_6t4lj"]
+[ext_resource type="StyleBox" uid="uid://bqkoiypib114" path="res://styles/xp_bar/xp_bar_bg.tres" id="2_lu3it"]
+[ext_resource type="StyleBox" uid="uid://crd7l62ufb8fo" path="res://styles/xp_bar/xp_bar_fill.tres" id="3_6t4lj"]
+
+[node name="XPBar" type="MarginContainer" unique_id=836590259]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+clip_contents = true
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+script = ExtResource("1_e3gyd")
+
+[node name="ProgressBarMask" type="PanelContainer" parent="." unique_id=1286083965]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_6t4lj")
+
+[node name="ProgressBar" type="ProgressBar" parent="ProgressBarMask" unique_id=930325700]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 24)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = ExtResource("2_lu3it")
+theme_override_styles/fill = ExtResource("3_6t4lj")
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="XPLabel" type="Label" parent="." unique_id=594176056]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/outline_size = 8
+text = "N/N XP"
+horizontal_alignment = 1
+vertical_alignment = 1

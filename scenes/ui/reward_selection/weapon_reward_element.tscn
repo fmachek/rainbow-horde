@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://c8rdkf76fur17"]
+
+[ext_resource type="Script" uid="uid://dlewlinrs15aa" path="res://scripts/ui/reward_selection/weapon_reward_element.gd" id="1_dg14m"]
+[ext_resource type="StyleBox" uid="uid://d30s3mnbh1uac" path="res://styles/rewards/reward_panel.tres" id="1_ntlxd"]
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="2_rqsyb"]
+
+[node name="WeaponRewardElement" type="PanelContainer" unique_id=775773949]
+custom_minimum_size = Vector2(150, 250)
+custom_maximum_size = Vector2(150, -1)
+offset_right = 175.0
+offset_bottom = 244.0
+theme_override_styles/panel = ExtResource("1_ntlxd")
+script = ExtResource("1_dg14m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=509428747]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=485603380]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=596364630]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1372155965]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="WeaponIcon" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1453266576]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_rqsyb")
+expand_mode = 3
+
+[node name="WeaponNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1154727696]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Weapon name"
+horizontal_alignment = 1
+
+[node name="WeaponDescriptionLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=789780998]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Lorem ipsum dolor sit amet."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1641285788]
+layout_mode = 2
+
+[node name="DamageLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1965102633]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Base damage: 10"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CooldownLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=480677634]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Cooldown: 10 sec"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1794377538]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=316231050]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="FallbackLabel" type="Label" parent="VBoxContainer/BottomContainer/MarginContainer" unique_id=1881608031]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer" unique_id=1985745048]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+disabled = true
+text = "Select"
+
+[node name="EnableTimer" type="Timer" parent="." unique_id=998401392]
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="VBoxContainer/BottomContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="timeout" from="EnableTimer" to="." method="_on_enable_timer_timeout"]

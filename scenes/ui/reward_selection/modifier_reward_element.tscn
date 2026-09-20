@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dk7xbsxa5kmw7"]
+
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_5jrbn"]
+[ext_resource type="StyleBox" uid="uid://d30s3mnbh1uac" path="res://styles/rewards/reward_panel.tres" id="1_rxrxf"]
+[ext_resource type="Script" uid="uid://82ii4t5dtlqx" path="res://scripts/ui/reward_selection/modifier_reward_element.gd" id="2_e0ccu"]
+
+[node name="ModifierRewardElement" type="PanelContainer" unique_id=1628787008]
+custom_minimum_size = Vector2(150, 250)
+custom_maximum_size = Vector2(150, -1)
+theme_override_styles/panel = ExtResource("1_rxrxf")
+script = ExtResource("2_e0ccu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1579125211]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1422161677]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=919896001]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=513713123]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="WeaponIcon" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1711845077]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_5jrbn")
+expand_mode = 3
+
+[node name="WeaponNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1143097601]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Weapon name"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1541653366]
+layout_mode = 2
+
+[node name="StatModLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1891901716]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2147395816]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=1917879594]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="FallbackLabel" type="Label" parent="VBoxContainer/BottomContainer/MarginContainer" unique_id=825707373]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer" unique_id=847300194]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+disabled = true
+text = "Select"
+
+[node name="EnableTimer" type="Timer" parent="." unique_id=933789088]
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="VBoxContainer/BottomContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="timeout" from="EnableTimer" to="." method="_on_enable_timer_timeout"]

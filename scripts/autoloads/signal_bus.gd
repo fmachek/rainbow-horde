@@ -1,0 +1,41 @@
+# SignalBus autoload
+extends Node
+
+signal paused_game()
+signal resumed_game()
+
+signal pressed_start_game()
+signal pressed_play()
+signal pressed_exit_game()
+signal pressed_pause()
+signal pressed_resume()
+signal pressed_restart()
+signal pressed_menu_button()
+
+signal death_fade_in_finished()
+
+signal player_character_ready(player_character: PlayerCharacter)
+signal character_died(character: Character)
+signal character_took_damage(amount: int, is_crit: bool, character: Character)
+signal player_died()
+signal kill_count_changed(new_kill_count: int)
+
+signal area_configuration_generated(area_configuration: Array[ColorArea])
+signal time_until_color_area_swap_changed(new_time: float)
+
+signal projectile_spawned(projectile: Projectile)
+
+signal generated_reward_options(options: Array[Reward])
+signal selected_reward(reward: Reward)
+signal selected_all_rewards()
+signal weapon_pick_up_pressed(weapon: Weapon)
+signal unlocked_weapon(weapon: Weapon)
+
+signal player_level_changed(new_level: int)
+signal player_current_xp_changed(new_xp: int)
+signal player_required_xp_changed(new_required_xp: int)
+signal player_gained_xp(amount: int)
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS

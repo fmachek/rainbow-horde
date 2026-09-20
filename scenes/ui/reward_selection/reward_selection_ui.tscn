@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://buxx70f7nn1ej"]
+
+[ext_resource type="Script" uid="uid://ox5jseu0r5ff" path="res://scripts/ui/reward_selection/reward_selection_ui.gd" id="1_docwi"]
+
+[node name="RewardSelectionUI" type="Control" unique_id=695091452]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("1_docwi")
+
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=827946581]
+process_mode = 3
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1451778233]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_right = 250.0
+offset_bottom = 79.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 120
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=307016364]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1531879189]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/LabelContainer" unique_id=1725866109]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Select a reward!"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="MarginContainer/VBoxContainer/LabelContainer" unique_id=1708385539]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.80784315, 0.80784315, 0.80784315, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "You get a reward every %d kills."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RewardContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1575548340]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1

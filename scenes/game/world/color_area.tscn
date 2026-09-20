@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dm6llca2si57c"]
+
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_861k6"]
+[ext_resource type="Script" uid="uid://cb4mkxlr1i18d" path="res://scripts/game/worlds/color_area.gd" id="1_ljgeq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4qk5"]
+size = Vector2(560, 304)
+
+[node name="ColorArea" type="Area2D" unique_id=2097648629]
+collision_layer = 8
+collision_mask = 0
+input_pickable = false
+monitoring = false
+script = ExtResource("1_ljgeq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125822608]
+position = Vector2(280, 152)
+shape = SubResource("RectangleShape2D_p4qk5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=393233833]
+modulate = Color(1, 1, 1, 0.125)
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(280, 152)
+scale = Vector2(11.200002, 6.0799994)
+texture = ExtResource("1_861k6")

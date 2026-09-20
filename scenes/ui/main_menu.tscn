@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://djpnaggp7ti2i"]
+
+[ext_resource type="Theme" uid="uid://c3c5kqwstntwd" path="res://resources/themes/main_theme.tres" id="1_1g8jr"]
+[ext_resource type="Script" uid="uid://bg6sa8j6s125k" path="res://scripts/ui/main_menu/main_menu.gd" id="2_m1kxf"]
+[ext_resource type="Script" uid="uid://ctcf5woao6wri" path="res://scripts/ui/menu_background.gd" id="3_x2yvf"]
+
+[node name="MainMenu" type="Control" unique_id=2059663929]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1g8jr")
+script = ExtResource("2_m1kxf")
+
+[node name="MenuBackground" type="ColorRect" parent="." unique_id=2037811353]
+modulate = Color(0, 0, 1, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_x2yvf")
+
+[node name="Overlay" type="ColorRect" parent="MenuBackground" unique_id=266297389]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=699287329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1507227389]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="GameNameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1225136368]
+layout_mode = 2
+theme_override_constants/outline_size = 32
+theme_override_font_sizes/font_size = 64
+text = "Rainbow Horde"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=324375015]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1124917483]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 5
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_1g8jr")
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "Start game"
+
+[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1958013442]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 5
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_1g8jr")
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "Exit game"
+
+[node name="VersionLabelContainer" type="MarginContainer" parent="." unique_id=1414674694]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="VersionLabel" type="Label" parent="VersionLabelContainer" unique_id=32746279]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "v?.?.?"

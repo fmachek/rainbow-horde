@@ -1,0 +1,59 @@
+class_name ModifierRewardElement
+extends PanelContainer
+
+signal selected()
+
+var modifier_reward: ModifierReward
+
+@onready var weapon_name_label: Label = %WeaponNameLabel
+@onready var weapon_icon: TextureRect = %WeaponIcon
+@onready var stat_mod_label: Label = %StatModLabel
+@onready var fallback_label: Label = %FallbackLabel
+@onready var select_button: Button = %SelectButton
+
+
+func _ready() -> void:
+	if not modifier_reward:
+		return
+	load_modifier_reward(modifier_reward)
+
+
+func load_modifier_reward(reward: ModifierReward) -> void:
+	var modifier_data: WeaponModifierData = reward.modifier_data
+	var weapon_data: WeaponData = modifier_data.target_weapon_data
+	weapon_name_label.text = weapon_data.name
+	weapon_icon.texture = weapon_data.icon
+	var rarity_color: Color = Weapon.RARITY_COLORS[weapon_data.rarity]
+	weapon_name_label.add_theme_color_override("font_color", rarity_color)
+	get_theme_stylebox("panel").bg_color = Color(rarity_color, 0.1)
+	for target_var: String in modifier_data.variable_modifications.keys():
+		var mod: float = modifier_data.variable_modifications[target_var]
+		if mod > 0:
+			stat_mod_label.text += "+"
+		stat_mod_label.text += str(mod) + " " + get_variable_name(target_var) + "\n"
+	if stat_mod_label.text.ends_with("\n"):
+		stat_mod_label.text = stat_mod_label.text.erase(len(stat_mod_label.text) - 1)
+
+
+func get_variable_name(target_var: String) -> String:
+	var words: PackedStringArray = target_var.split("_")
+	var output: String = ""
+	for i in range(len(words)):
+		var word: String = words[i]
+		if i == 0:
+			word = word.capitalize()
+		output += word + " "
+	return output.strip_edges()
+
+
+func show_fallback() -> void:
+	pass
+
+
+func _on_select_button_pressed() -> void:
+	selected.emit()
+
+
+func _on_enable_timer_timeout() -> void:
+	select_button.disabled = false
+	select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

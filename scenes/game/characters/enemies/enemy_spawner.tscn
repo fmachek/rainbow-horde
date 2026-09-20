@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://drtd44r52odj7"]
+
+[ext_resource type="Script" uid="uid://cfetqv3wsoiin" path="res://scripts/game/characters/enemies/enemy_spawner.gd" id="1_o5702"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=505931251]
+script = ExtResource("1_o5702")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=543468201]
+one_shot = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="spawn_enemy"]

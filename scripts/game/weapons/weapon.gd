@@ -1,0 +1,225 @@
+class_name Weapon
+extends Node2D
+
+enum Rarity {
+	COMMON,
+	UNCOMMON,
+	RARE,
+	EPIC
+}
+
+#region signals
+signal cooldown_started(duration: float)
+signal cooldown_ended()
+signal fired()
+signal aim_direction_changed(new_direction: Vector2)
+signal attack_color_changed(new_color: AttackColor)
+signal mouse_pressed()
+signal holder_changed(new_holder: Character)
+#endregion
+
+#region constants
+const AttackColor = ColorArea.AttackColor
+const DEFAULT_AIM_DIRECTION: Vector2 = Vector2(1, 0)
+const MOUSE_HOVER_MODULATE: Color = Color(0.5, 0.5, 0.5, 1.0)
+const NORMAL_MODULATE: Color = Color(1.0, 1.0, 1.0, 1.0)
+const OUTSIDE_RANGE_MODULATE: Color = Color(0.844, 0.384, 0.311, 1.0)
+
+const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
+	"Pistol": "uid://cvcvav5ijhmv0",
+	"Shotgun": "uid://cwo4su5koaldv"
+}
+
+const WEAPON_DATA: Dictionary[String, WeaponData] = {
+	"Pistol": preload("res://resources/weapon_data/base_data/pistol.tres"),
+	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres")
+}
+
+const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
+	"Pistol": preload("res://resources/rewards/weapon_rewards/pistol_reward.tres"),
+	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres")
+}
+
+const RARITY_COLORS: Dictionary[Rarity, Color] = {
+	Rarity.COMMON: Color.GRAY,
+	Rarity.UNCOMMON: Color.GREEN,
+	Rarity.RARE: Color.BLUE,
+	Rarity.EPIC: Color.PURPLE
+}
+#endregion
+
+@export var weapon_data: WeaponData
+@export var holder: Character: set = set_holder
+
+# These stats are loaded from the weapon data.
+# These can be modified directly while keeping the base data the same.
+# The base weapon data should not change.
+# In other words: weapon data is original weapon data, these variables are
+# the ones actually used, as they can be modified.
+var cooldown: float
+var base_damage: int
+
+var crit_chance: int = 5
+
+var aim_direction: Vector2 = DEFAULT_AIM_DIRECTION: set = set_aim_direction
+var attack_color: AttackColor = AttackColor.NONE: set = set_attack_color
+var team: Character.Team = Character.Team.PLAYER
+
+var is_on_cooldown: bool = false: set = set_is_on_cooldown
+
+var _mouse_hovering: bool = false
+var _player_within_range: bool = false
+
+#region onready variables
+@onready var modifiers: Node = get_node("Modifiers")
+@onready var body: Node2D = get_node("Body")
+@onready var sprite: Sprite2D = body.get_node("Sprite2D")
+@onready var cooldown_timer: Timer = get_node("CooldownTimer")
+@onready var pick_up_area: Area2D = get_node("PickUpArea")
+@onready var pick_up_range_area: Area2D = get_node("PickUpRangeArea")
+@onready var name_label: Label = get_node("NameLabel")
+#endregion
+
+
+func _ready() -> void:
+	cooldown_started.connect(_on_cooldown_started)
+	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(1))
+	holder_changed.connect(name_label.hide.unbind(1))
+	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
+	cooldown = weapon_data.base_cooldown
+	base_damage = weapon_data.base_damage
+	cooldown_timer.wait_time = cooldown
+	name_label.text = weapon_data.name
+	name_label.add_theme_color_override(
+		"font_color",
+		RARITY_COLORS[weapon_data.rarity]
+	)
+
+
+func fire() -> bool:
+	if is_on_cooldown:
+		return false
+	is_on_cooldown = true
+	_perform_action()
+	fired.emit()
+	return true
+
+
+func apply_modifier(modifier: WeaponModifier) -> void:
+	modifiers.add_child(modifier)
+	modifier.apply(self)
+
+
+func turn_to(direction: Vector2) -> void:
+	body.look_at(global_position + direction)
+
+
+func aim_at(target_pos: Vector2) -> void:
+	aim_direction = body.global_position.direction_to(target_pos)
+	turn_to(aim_direction)
+
+
+func get_current_cooldown() -> float:
+	return cooldown_timer.time_left
+
+
+#region setters
+func set_aim_direction(new_direction: Vector2) -> void:
+	if new_direction == Vector2.ZERO:
+		new_direction = DEFAULT_AIM_DIRECTION
+	aim_direction = new_direction
+	aim_direction_changed.emit(new_direction)
+
+
+func set_attack_color(new_color: AttackColor) -> void:
+	if attack_color == new_color:
+		return
+	attack_color = new_color
+	attack_color_changed.emit(new_color)
+
+
+func set_is_on_cooldown(new_value: bool) -> void:
+	if new_value == is_on_cooldown:
+		return
+	is_on_cooldown = new_value
+	if new_value:
+		cooldown_started.emit(cooldown)
+	else:
+		cooldown_ended.emit()
+
+
+func set_holder(new_holder: Character) -> void:
+	if holder == new_holder:
+		return
+	holder = new_holder
+	holder_changed.emit(new_holder)
+#endregion
+
+
+# Should be overridden by specific weapons.
+func _perform_action() -> void:
+	pass
+
+
+func _on_cooldown_timer_timeout() -> void:
+	is_on_cooldown = false
+
+
+func _on_cooldown_started(cd: float) -> void:
+	cooldown_timer.start(cd)
+
+
+#region pickup methods
+func _on_pick_up_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			if _player_within_range:
+				mouse_pressed.emit()
+
+
+func _on_pick_up_area_mouse_entered() -> void:
+	_mouse_hovering = true
+	if _player_within_range:
+		_highlight()
+	else:
+		_highlight_outside_range()
+
+
+func _on_pick_up_area_mouse_exited() -> void:
+	_mouse_hovering = false
+	_hide_highlight()
+
+
+func _highlight() -> void:
+	if not is_instance_valid(holder):
+		body.modulate = MOUSE_HOVER_MODULATE
+		name_label.show()
+
+
+func _hide_highlight() -> void:
+	if not is_instance_valid(holder):
+		body.modulate = NORMAL_MODULATE
+		name_label.hide()
+
+
+func _highlight_outside_range() -> void:
+	if not is_instance_valid(holder):
+		body.modulate = OUTSIDE_RANGE_MODULATE
+		name_label.show()
+
+
+func _on_pick_up_range_area_body_exited(body: Node2D) -> void:
+	if body is PlayerCharacter:
+		_player_within_range = false
+		if _mouse_hovering:
+			_highlight_outside_range()
+		else:
+			_hide_highlight()
+
+
+func _on_pick_up_range_area_body_entered(body: Node2D) -> void:
+	if body is PlayerCharacter:
+		_player_within_range = true
+		if _mouse_hovering:
+			_highlight()
+#endregion

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://14ft4c8bl4oe"]
+
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_ly7de"]
+[ext_resource type="Script" uid="uid://cn7yr4y2x7fod" path="res://scripts/game/weapons/weapon_data.gd" id="2_inir2"]
+
+[resource]
+script = ExtResource("2_inir2")
+name = "Shotgun"
+description = "Fires a cone of bullets."
+rarity = 1
+icon = ExtResource("1_ly7de")
+base_cooldown = 0.5
+base_damage = 15

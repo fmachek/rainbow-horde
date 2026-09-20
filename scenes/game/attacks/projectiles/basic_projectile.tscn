@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dkyylpm8euh04"]
+
+[ext_resource type="PackedScene" uid="uid://c3ou1xcw7wcok" path="res://scenes/game/attacks/projectiles/projectile.tscn" id="1_hwc2p"]
+[ext_resource type="Script" uid="uid://d00hoh8fl0hpq" path="res://scripts/game/attacks/projectiles/basic_projectile.gd" id="2_gxnli"]
+
+[node name="BasicProjectile" unique_id=1152262824 instance=ExtResource("1_hwc2p")]
+script = ExtResource("2_gxnli")
+
+[node name="Sprite2D" parent="." index="0" unique_id=2127531805]
+modulate = Color(1, 0.7273974, 0, 1)

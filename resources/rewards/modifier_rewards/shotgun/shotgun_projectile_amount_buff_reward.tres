@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://djmfqvqmjj5kp"]
+
+[ext_resource type="Resource" uid="uid://cc1p4ug7sa3ac" path="res://resources/weapon_modifier_data/shotgun/shotgun_projectile_amount_buff.tres" id="1_1fxj3"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_jr1do"]
+
+[resource]
+script = ExtResource("1_jr1do")
+modifier_data = ExtResource("1_1fxj3")
+fallback_xp = 75
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

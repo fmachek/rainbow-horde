@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponReward" format=3 uid="uid://dy0laq5o8dlyx"]
+
+[ext_resource type="Script" uid="uid://bhkygq3vs1pjt" path="res://scripts/game/rewards/weapon_reward.gd" id="1_kk0t7"]
+[ext_resource type="Resource" uid="uid://14ft4c8bl4oe" path="res://resources/weapon_data/base_data/shotgun.tres" id="2_33er8"]
+
+[resource]
+script = ExtResource("1_kk0t7")
+weapon_data = ExtResource("2_33er8")
+fallback_xp = 150
+metadata/_custom_type_script = "uid://bhkygq3vs1pjt"

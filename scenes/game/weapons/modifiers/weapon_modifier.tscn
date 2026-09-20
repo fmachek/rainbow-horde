@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c2ct82mg1h75x"]
+
+[ext_resource type="Script" uid="uid://cbfdksxw2m17v" path="res://scripts/game/weapons/modifiers/weapon_modifier.gd" id="1_xptuo"]
+
+[node name="WeaponModifier" type="Node" unique_id=884137360]
+script = ExtResource("1_xptuo")

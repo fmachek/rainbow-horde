@@ -1,0 +1,155 @@
+class_name Game
+extends Node2D
+
+#region signals
+signal paused_game()
+signal resumed_game()
+signal kill_count_changed(new_kill_count: int)
+signal reward_kill_count_reached(new_kill_count: int)
+signal generated_reward_options(options: Array[Reward])
+signal unlocked_weapon(weapon: Weapon)
+#endregion
+
+const REWARD_KILL_REQ: int = 5
+const OPTIONS_PER_REWARD: int = 3
+
+static var unlocked_weapons: Array[Weapon] = []
+
+var kill_count: int = 0: set = set_kill_count
+
+# Disabled when the player dies
+var _handles_pause_key: bool = true
+
+@onready var world: Node2D = get_node("World")
+@onready var player_character: PlayerCharacter = world.get_node("PlayerCharacter")
+
+
+static func is_weapon_unlocked(weapon_data: WeaponData) -> bool:
+	for weapon: Weapon in unlocked_weapons:
+		if weapon.weapon_data == weapon_data:
+			return true
+	return false
+
+
+func _ready() -> void:
+	SignalBus.pressed_resume.connect(resume)
+	SignalBus.character_died.connect(_on_character_died)
+	SignalBus.player_died.connect(disable_key_pausing)
+	SignalBus.selected_reward.connect(give_reward)
+	generated_reward_options.connect(SignalBus.generated_reward_options.emit)
+	unlocked_weapon.connect(SignalBus.unlocked_weapon.emit)
+	paused_game.connect(SignalBus.paused_game.emit)
+	resumed_game.connect(SignalBus.resumed_game.emit)
+	kill_count_changed.connect(SignalBus.kill_count_changed.emit)
+	kill_count_changed.connect(_on_kill_count_changed)
+	kill_count = 0
+	unlocked_weapons.clear()
+	if player_character.weapon:
+		unlocked_weapons.append(player_character.weapon)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.is_action_pressed("pause"):
+			_handle_pause_key()
+
+
+func pause() -> void:
+	get_tree().paused = true
+	print("Paused game via Game instance.")
+	paused_game.emit()
+
+
+func resume() -> void:
+	get_tree().paused = false
+	print("Resumed game via Game instance.")
+	resumed_game.emit()
+
+
+func generate_rewards() -> void:
+	var reward_pool: Array[Reward]
+	reward_pool.append_array(Weapon.WEAPON_REWARDS.values())
+	var modifier_pool: Array[ModifierReward] = []
+	var unlocked_weapon_names: Array[String] = []
+	for weapon: Weapon in unlocked_weapons:
+		unlocked_weapon_names.append(weapon.weapon_data.name)
+	for weapon_name: String in WeaponModifier.MODIFIER_REWARDS.keys():
+		if weapon_name in unlocked_weapon_names:
+			modifier_pool.append_array(WeaponModifier.MODIFIER_REWARDS[weapon_name])
+	reward_pool.append_array(modifier_pool)
+	var selected_rewards: Array[Reward] = []
+	for i in range(OPTIONS_PER_REWARD):
+		if reward_pool.is_empty():
+			break
+		var reward: Reward = reward_pool.pick_random()
+		reward_pool.erase(reward)
+		selected_rewards.append(reward)
+	if len(selected_rewards) > 0:
+		generated_reward_options.emit(selected_rewards)
+
+
+func give_reward(reward: Reward) -> void:
+	if reward is WeaponReward:
+		give_weapon_reward(reward)
+	elif reward is ModifierReward:
+		give_modifier_reward(reward)
+
+
+func give_weapon_reward(reward: WeaponReward) -> void:
+	var weapon_data: WeaponData = reward.weapon_data
+	if is_weapon_unlocked(weapon_data):
+		var fallback_xp: int = reward.fallback_xp
+		player_character.level.current_xp += fallback_xp
+		return
+	var weapon_scene_uid: String = Weapon.WEAPON_SCENE_UIDS[weapon_data.name]
+	var weapon_scene: PackedScene = load(weapon_scene_uid)
+	var weapon: Weapon = weapon_scene.instantiate()
+	unlocked_weapons.append(weapon)
+	unlocked_weapon.emit(weapon)
+	if is_instance_valid(player_character):
+		player_character.drop_weapon()
+		player_character.equip_weapon(weapon)
+
+
+func give_modifier_reward(reward: ModifierReward) -> void:
+	var modifier_data: WeaponModifierData = reward.modifier_data
+	var target_weapon_data: WeaponData = modifier_data.target_weapon_data
+	for weapon: Weapon in unlocked_weapons:
+		if weapon.weapon_data == target_weapon_data:
+			var modifier_scene: PackedScene = load(modifier_data.modifier_scene_uid)
+			var modifier: WeaponModifier = modifier_scene.instantiate()
+			weapon.apply_modifier(modifier)
+			return
+
+
+func set_kill_count(new_count: int) -> void:
+	if kill_count == new_count:
+		return
+	kill_count = new_count
+	kill_count_changed.emit(new_count)
+
+
+func disable_key_pausing() -> void:
+	_handles_pause_key = false
+
+
+func _handle_pause_key() -> void:
+	if not _handles_pause_key:
+		return
+	if get_tree().paused:
+		resume()
+	else:
+		pause()
+
+
+func _on_character_died(character: Character) -> void:
+	if character.adds_to_kill_count:
+		kill_count += 1
+
+
+func _on_kill_count_changed(new_kill_count: int) -> void:
+	if new_kill_count == 0:
+		return
+	if new_kill_count % REWARD_KILL_REQ == 0 and not player_character.is_dead:
+		reward_kill_count_reached.emit(new_kill_count)
+		generate_rewards()

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bt4k6mbyccawd"]
+
+[ext_resource type="Script" uid="uid://bnaixn8p3r2t6" path="res://scripts/ui/world_labels/damage_label.gd" id="1_6jn1s"]
+
+[node name="DamageLabel" type="Label" unique_id=1875077493]
+z_index = 21
+z_as_relative = false
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "100"
+script = ExtResource("1_6jn1s")

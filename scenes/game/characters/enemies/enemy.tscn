@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dsnnxg8xf4kik"]
+
+[ext_resource type="PackedScene" uid="uid://dgjou83b0denp" path="res://scenes/game/characters/character.tscn" id="1_4y8uf"]
+[ext_resource type="Script" uid="uid://xsrp5tq0yt32" path="res://scripts/game/characters/enemies/enemy.gd" id="2_jiwdm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4y8uf"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4qk5"]
+radius = 2000.0
+
+[node name="Enemy" unique_id=1273195373 instance=ExtResource("1_4y8uf")]
+script = ExtResource("2_jiwdm")
+receiving_attack_color = 0
+
+[node name="Health" parent="Stats" parent_id_path=PackedInt32Array(1107725295) index="0" unique_id=42128647]
+regeneration_amount = 0
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1236890807]
+shape = SubResource("RectangleShape2D_4y8uf")
+
+[node name="Sprite2D" parent="." index="3" unique_id=1161878549]
+position = Vector2(-5.9604645e-07, 2.3841858e-07)
+scale = Vector2(0.79999995, 0.8)
+
+[node name="CharacterDetectionArea" type="Area2D" parent="." index="4" unique_id=1866101102]
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterDetectionArea" index="0" unique_id=270599631]
+shape = SubResource("CircleShape2D_p4qk5")
+debug_color = Color(0, 0.60038817, 0.70000815, 0)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="5" unique_id=1345160132]
+path_desired_distance = 5.0
+avoidance_enabled = true
+radius = 15.0
+neighbor_distance = 100.0
+max_neighbors = 3
+max_speed = 250.0
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 0.25)
+debug_path_custom_line_width = 2.0
+
+[node name="InfoContainer" parent="." index="6" unique_id=109922390]
+offset_top = 23.0
+offset_bottom = 40.0
+
+[node name="HealthBar" parent="InfoContainer" index="1" unique_id=156816429]
+custom_minimum_size = Vector2(32, 10)
+
+[connection signal="body_entered" from="CharacterDetectionArea" to="." method="_on_character_detection_area_body_entered"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

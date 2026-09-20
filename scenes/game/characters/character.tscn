@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dgjou83b0denp"]
+
+[ext_resource type="Script" uid="uid://smj3ggf5a7i1" path="res://scripts/game/characters/character.gd" id="1_2tlw7"]
+[ext_resource type="Script" uid="uid://c7jghkf5xi37v" path="res://scripts/game/characters/stats/health.gd" id="1_j1xvx"]
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="2_gpchc"]
+[ext_resource type="StyleBox" uid="uid://cnt0xicxiiq5j" path="res://styles/health_bar/green_health_bar_fill.tres" id="2_j7kji"]
+[ext_resource type="Script" uid="uid://dc5s14utnajmw" path="res://scripts/game/characters/health_bar.gd" id="3_prr64"]
+[ext_resource type="Script" uid="uid://cxx61iwli6ymc" path="res://scripts/game/characters/level.gd" id="4_2igd0"]
+[ext_resource type="Script" uid="uid://b4l3qtpdkw6p7" path="res://scripts/game/characters/stats/character_stat.gd" id="4_i1gcx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4qk5"]
+size = Vector2(50, 50)
+
+[node name="Character" type="CharacterBody2D" unique_id=1273195373]
+z_index = 10
+z_as_relative = false
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_2tlw7")
+
+[node name="Stats" type="Node" parent="." unique_id=1107725295]
+
+[node name="Health" type="Node" parent="Stats" unique_id=42128647]
+script = ExtResource("1_j1xvx")
+
+[node name="RegenerationTimer" type="Timer" parent="Stats/Health" unique_id=1696897547]
+
+[node name="Damage" type="Node" parent="Stats" unique_id=1617273941]
+script = ExtResource("4_i1gcx")
+stat_name = "Damage"
+maximum = 10000
+value = 100
+
+[node name="CriticalChance" type="Node" parent="Stats" unique_id=2133575546]
+script = ExtResource("4_i1gcx")
+stat_name = "Critical Chance"
+value = 10
+
+[node name="Level" type="Node" parent="." unique_id=364693443]
+script = ExtResource("4_2igd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1236890807]
+shape = SubResource("RectangleShape2D_p4qk5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1161878549]
+texture = ExtResource("2_gpchc")
+
+[node name="InfoContainer" type="HBoxContainer" parent="." unique_id=109922390]
+offset_left = -41.0
+offset_top = 30.0
+offset_right = 41.0
+offset_bottom = 47.0
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LevelMarginContainer" type="MarginContainer" parent="InfoContainer" unique_id=1085922016]
+layout_mode = 2
+theme_override_constants/margin_top = -2
+
+[node name="LevelLabel" type="Label" parent="InfoContainer/LevelMarginContainer" unique_id=1255854537]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="InfoContainer" unique_id=156816429]
+unique_name_in_owner = true
+z_index = 20
+z_as_relative = false
+custom_minimum_size = Vector2(42, 12)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+theme_override_styles/fill = ExtResource("2_j7kji")
+value = 50.0
+show_percentage = false
+script = ExtResource("3_prr64")
+
+[connection signal="timeout" from="Stats/Health/RegenerationTimer" to="Stats/Health" method="_on_regeneration_timer_timeout"]
+[connection signal="current_level_changed" from="Level" to="." method="_on_level_changed"]
