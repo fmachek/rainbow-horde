@@ -7,3 +7,4 @@ script = ExtResource("1_ark4v")
 projectile_speed = 1000.0
 projectile_amount = 5
 projectile_spread = 30.0
+pierce = 1

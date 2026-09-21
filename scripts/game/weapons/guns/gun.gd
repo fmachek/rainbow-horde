@@ -9,6 +9,7 @@ signal fired_projectile(projectile: Projectile)
 var projectile_speed: float
 var projectile_amount: int
 var projectile_spread: float
+var pierce: int
 
 @onready var muzzle: Node2D = body.get_node("Muzzle")
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 	projectile_speed = gun_data.projectile_speed
 	projectile_amount = gun_data.projectile_amount
 	projectile_spread = gun_data.projectile_spread
+	pierce = gun_data.pierce
 
 
 func _perform_action() -> void:
@@ -36,6 +38,7 @@ func fire_projectile(direction: Vector2) -> Projectile:
 	var projectile_damage: int = float(base_damage) * (float(holder_damage) / 100.0)
 	projectile.damage = projectile_damage
 	projectile.crit_chance = crit_chance
+	projectile.max_collisions = pierce
 	projectile.speed = projectile_speed
 	projectile.direction = direction
 	projectile.global_position = muzzle.global_position

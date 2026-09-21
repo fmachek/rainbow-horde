@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://cb5rbquu3gsfr"]
+
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_5ywfd"]
+[ext_resource type="Resource" uid="uid://cy0m64sxi6t0i" path="res://resources/weapon_modifier_data/shotgun/shotgun_pierce_buff.tres" id="1_imyn7"]
+
+[resource]
+script = ExtResource("1_5ywfd")
+modifier_data = ExtResource("1_imyn7")
+fallback_xp = 75
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

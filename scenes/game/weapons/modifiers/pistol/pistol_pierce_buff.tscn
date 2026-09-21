@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dfx2h0hcbx60a"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_vk4xu"]
+[ext_resource type="Resource" uid="uid://dx0ie0gdjlbri" path="res://resources/weapon_modifier_data/pistol/pistol_pierce_buff.tres" id="2_5py7u"]
+
+[node name="PistolPierceBuff" unique_id=884137360 instance=ExtResource("1_vk4xu")]
+modifier_data = ExtResource("2_5py7u")

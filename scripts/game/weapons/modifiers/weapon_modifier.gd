@@ -2,8 +2,16 @@ class_name WeaponModifier
 extends Node
 
 const MODIFIER_REWARDS: Dictionary[String, Array] = {
-	"Pistol": [preload("uid://dq5kcm1k4j7iy"), preload("uid://cgmehqky8owrv")],
-	"Shotgun": [preload("uid://dhnyet7jf3ih3"), preload("uid://djmfqvqmjj5kp")]
+	"Pistol": [
+		preload("uid://dq5kcm1k4j7iy"), # damage
+		preload("uid://cgmehqky8owrv"), # projectile speed
+		preload("uid://sjnpmas58i3v") # pierce
+	],
+	"Shotgun": [
+		preload("uid://dhnyet7jf3ih3"), # damage
+		preload("uid://djmfqvqmjj5kp"), # projectile amount + spread,
+		preload("uid://cb5rbquu3gsfr") # pierce
+	]
 }
 
 @export var modifier_data: WeaponModifierData

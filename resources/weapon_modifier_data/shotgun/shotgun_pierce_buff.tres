@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://cy0m64sxi6t0i"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_81ofo"]
+[ext_resource type="Resource" uid="uid://14ft4c8bl4oe" path="res://resources/weapon_data/base_data/shotgun.tres" id="2_vwjg7"]
+
+[resource]
+script = ExtResource("1_81ofo")
+target_weapon_data = ExtResource("2_vwjg7")
+variable_modifications = Dictionary[String, float]({
+"pierce": 1.0
+})
+modifier_scene_uid = "uid://08thjg4yre8i"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"
