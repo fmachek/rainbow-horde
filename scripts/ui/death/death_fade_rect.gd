@@ -14,6 +14,19 @@ func _ready() -> void:
 	SignalBus.player_died.connect(_fade_in)
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.pressed and event.keycode == KEY_ESCAPE:
+			skip_fade_in()
+
+
+func skip_fade_in() -> void:
+	if _alpha_tween:
+		_alpha_tween.kill()
+	modulate.a = 1.0
+	fade_in_finished.emit()
+
+
 func _fade_in() -> void:
 	if _alpha_tween:
 		_alpha_tween.kill()
