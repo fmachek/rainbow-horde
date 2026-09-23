@@ -1,7 +1,7 @@
 extends Control
 
+signal accepted_rewards()
 signal selected_reward(reward: Reward)
-signal selected_all_rewards()
 
 const WEAPON_REWARD_ELEMENT_SCENE: PackedScene = preload(
 	"res://scenes/ui/reward_selection/weapon_reward_element.tscn"
@@ -12,16 +12,16 @@ const MODIFIER_REWARD_ELEMENT_SCENE: PackedScene = preload(
 const INFO_LABEL_TEXT: String = "You get a reward every %d kills."
 
 var loaded_rewards: Array[Reward] = []
-var reward_queue: Array[Array] = []
 
 @onready var reward_container: HBoxContainer = %RewardContainer
 @onready var info_label: Label = %InfoLabel
 
 
 func _ready() -> void:
+	SignalBus.rewards_waiting_changed.connect(_on_rewards_waiting_changed)
 	SignalBus.generated_reward_options.connect(_on_generated_reward_options)
+	accepted_rewards.connect(SignalBus.reward_ui_accepted.emit)
 	selected_reward.connect(SignalBus.selected_reward.emit)
-	selected_all_rewards.connect(SignalBus.selected_all_rewards.emit)
 	info_label.text = INFO_LABEL_TEXT % Game.REWARD_KILL_REQ
 
 
@@ -55,20 +55,21 @@ func load_modifier_option(option: ModifierReward) -> void:
 func select_reward(reward: Reward) -> void:
 	if not reward in loaded_rewards:
 		return
-	selected_reward.emit(reward)
 	for child in reward_container.get_children():
 		child.queue_free()
-	if not reward_queue.is_empty():
-		load_rewards(reward_queue.pop_front())
-	else:
-		loaded_rewards.clear()
-		hide()
-		selected_all_rewards.emit()
+	loaded_rewards.clear()
+	hide()
+	selected_reward.emit(reward)
 
 
 func _on_generated_reward_options(options: Array[Reward]) -> void:
 	if not loaded_rewards.is_empty():
-		reward_queue.append(options)
-	else:
-		load_rewards(options)
-		show()
+		return
+	load_rewards(options)
+	show()
+
+
+func _on_rewards_waiting_changed(old_value: int, new_value: int) -> void:
+	if new_value > old_value:
+		if loaded_rewards.is_empty():
+			accepted_rewards.emit()

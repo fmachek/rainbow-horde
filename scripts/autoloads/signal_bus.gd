@@ -25,9 +25,10 @@ signal time_until_color_area_swap_changed(new_time: float)
 
 signal projectile_spawned(projectile: Projectile)
 
+signal rewards_waiting_changed(new_amount: int)
+signal reward_ui_accepted()
 signal generated_reward_options(options: Array[Reward])
 signal selected_reward(reward: Reward)
-signal selected_all_rewards()
 signal weapon_pick_up_pressed(weapon: Weapon)
 signal unlocked_weapon(weapon: Weapon)
 

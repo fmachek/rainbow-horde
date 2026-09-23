@@ -5,6 +5,7 @@ extends Node2D
 signal paused_game()
 signal resumed_game()
 signal kill_count_changed(new_kill_count: int)
+signal rewards_waiting_changed(old_amount: int, new_amount: int)
 signal reward_kill_count_reached(new_kill_count: int)
 signal generated_reward_options(options: Array[Reward])
 signal unlocked_weapon(weapon: Weapon)
@@ -12,10 +13,12 @@ signal unlocked_weapon(weapon: Weapon)
 
 const REWARD_KILL_REQ: int = 5
 const OPTIONS_PER_REWARD: int = 3
+const REWARD_AMOUNT: int = 1
 
 static var unlocked_weapons: Array[Weapon] = []
 
 var kill_count: int = 0: set = set_kill_count
+var rewards_waiting: int = 0: set = set_rewards_waiting
 
 # Disabled when the player dies
 var _handles_pause_key: bool = true
@@ -36,6 +39,9 @@ func _ready() -> void:
 	SignalBus.character_died.connect(_on_character_died)
 	SignalBus.player_died.connect(disable_key_pausing)
 	SignalBus.selected_reward.connect(give_reward)
+	SignalBus.selected_reward.connect(_generate_waiting_reward.unbind(1))
+	SignalBus.reward_ui_accepted.connect(_generate_waiting_reward)
+	rewards_waiting_changed.connect(SignalBus.rewards_waiting_changed.emit)
 	generated_reward_options.connect(SignalBus.generated_reward_options.emit)
 	unlocked_weapon.connect(SignalBus.unlocked_weapon.emit)
 	paused_game.connect(SignalBus.paused_game.emit)
@@ -129,6 +135,16 @@ func set_kill_count(new_count: int) -> void:
 	kill_count_changed.emit(new_count)
 
 
+func set_rewards_waiting(new_amount: int) -> void:
+	if rewards_waiting == new_amount:
+		return
+	if new_amount < 0:
+		return
+	var old_amount: int = rewards_waiting
+	rewards_waiting = new_amount
+	rewards_waiting_changed.emit(old_amount, new_amount)
+
+
 func disable_key_pausing() -> void:
 	_handles_pause_key = false
 
@@ -152,4 +168,10 @@ func _on_kill_count_changed(new_kill_count: int) -> void:
 		return
 	if new_kill_count % REWARD_KILL_REQ == 0 and not player_character.is_dead:
 		reward_kill_count_reached.emit(new_kill_count)
+		rewards_waiting += REWARD_AMOUNT
+
+
+func _generate_waiting_reward() -> void:
+	if rewards_waiting > 0:
+		rewards_waiting -= 1
 		generate_rewards()
