@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.pressed and event.keycode == KEY_ESCAPE:
+		if event.pressed and event.keycode == KEY_ESCAPE and _alpha_tween:
 			skip_fade_in()
 
 
