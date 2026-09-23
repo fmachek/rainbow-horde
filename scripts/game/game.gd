@@ -48,10 +48,10 @@ func _ready() -> void:
 	resumed_game.connect(SignalBus.resumed_game.emit)
 	kill_count_changed.connect(SignalBus.kill_count_changed.emit)
 	kill_count_changed.connect(_on_kill_count_changed)
-	kill_count = 0
 	unlocked_weapons.clear()
 	if player_character.weapon:
 		unlocked_weapons.append(player_character.weapon)
+	kill_count_changed.emit(kill_count) # For UI to detect
 
 
 func _unhandled_input(event: InputEvent) -> void:
