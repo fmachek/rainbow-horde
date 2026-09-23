@@ -16,6 +16,11 @@ signal pressed_restart()
 signal pressed_menu_button()
 #endregion
 
+#region characters
+signal character_died(character: Character)
+signal character_took_damage(amount: int, is_crit: bool, character: Character)
+#endregion
+
 #region player
 
 #region level and xp
@@ -26,8 +31,6 @@ signal player_gained_xp(amount: int)
 #endregion
 
 signal player_character_ready(player_character: PlayerCharacter)
-signal character_died(character: Character)
-signal character_took_damage(amount: int, is_crit: bool, character: Character)
 signal player_died()
 
 #endregion
