@@ -11,9 +11,17 @@ signal generated_reward_options(options: Array[Reward])
 signal unlocked_weapon(weapon: Weapon)
 #endregion
 
+const Rarity = Weapon.Rarity
 const REWARD_KILL_REQ: int = 5
 const OPTIONS_PER_REWARD: int = 3
 const REWARD_AMOUNT: int = 1
+# Chance of ADDING a reward to the drop pool based on its rarity.
+const REWARD_RARITY_CHANCES: Dictionary[Rarity, float] = {
+	Rarity.COMMON: 100.0,
+	Rarity.UNCOMMON: 50.0,
+	Rarity.RARE: 25.0,
+	Rarity.EPIC: 12.5
+}
 
 static var unlocked_weapons: Array[Weapon] = []
 
@@ -74,15 +82,20 @@ func resume() -> void:
 
 func generate_rewards() -> void:
 	var reward_pool: Array[Reward]
-	reward_pool.append_array(Weapon.WEAPON_REWARDS.values())
-	var modifier_pool: Array[ModifierReward] = []
+	for weapon_reward: WeaponReward in Weapon.WEAPON_REWARDS.values():
+		var chance: float = REWARD_RARITY_CHANCES[weapon_reward.rarity]
+		if randf_range(0.0, 100.0) < chance:
+			reward_pool.append(weapon_reward)
 	var unlocked_weapon_names: Array[String] = []
 	for weapon: Weapon in unlocked_weapons:
 		unlocked_weapon_names.append(weapon.weapon_data.name)
 	for weapon_name: String in WeaponModifier.MODIFIER_REWARDS.keys():
 		if weapon_name in unlocked_weapon_names:
-			modifier_pool.append_array(WeaponModifier.MODIFIER_REWARDS[weapon_name])
-	reward_pool.append_array(modifier_pool)
+			var modifier_rewards: Array = WeaponModifier.MODIFIER_REWARDS[weapon_name]
+			for reward: ModifierReward in modifier_rewards:
+				var chance: float = REWARD_RARITY_CHANCES[reward.rarity]
+				if randf_range(0.0, 100.0) < chance:
+					reward_pool.append(reward)
 	var selected_rewards: Array[Reward] = []
 	for i in range(OPTIONS_PER_REWARD):
 		if reward_pool.is_empty():
