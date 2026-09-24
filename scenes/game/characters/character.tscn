@@ -48,6 +48,8 @@ shape = SubResource("RectangleShape2D_p4qk5")
 texture = ExtResource("2_gpchc")
 
 [node name="InfoContainer" type="HBoxContainer" parent="." unique_id=109922390]
+z_index = 20
+z_as_relative = false
 offset_left = -41.0
 offset_top = 30.0
 offset_right = 41.0
@@ -70,8 +72,6 @@ vertical_alignment = 1
 
 [node name="HealthBarMask" type="PanelContainer" parent="InfoContainer" unique_id=1818374493]
 clip_children = 1
-z_index = 20
-z_as_relative = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
