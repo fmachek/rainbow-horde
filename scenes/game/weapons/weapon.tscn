@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cwkqds7fwaryl" path="res://scripts/game/weapons/weapon.gd" id="1_shnv4"]
 [ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="2_lkxi4"]
+[ext_resource type="StyleBox" uid="uid://btjwwjqqc85fi" path="res://styles/weapon_cd_bar/weapon_cd_bar_mask.tres" id="3_8pein"]
+[ext_resource type="StyleBox" uid="uid://b0e5lyt1egm1v" path="res://styles/weapon_cd_bar/weapon_cd_bar_bg.tres" id="4_3252i"]
+[ext_resource type="StyleBox" uid="uid://ctwv0tx0maen6" path="res://styles/weapon_cd_bar/weapon_cd_bar_fill.tres" id="5_3252i"]
+[ext_resource type="Script" uid="uid://b4ml0eut0locn" path="res://scripts/game/weapons/weapon_cd_bar.gd" id="6_71843"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lkxi4"]
 radius = 20.0
@@ -50,6 +54,27 @@ offset_bottom = -21.0
 theme_override_constants/outline_size = 8
 horizontal_alignment = 1
 
+[node name="CooldownBarMask" type="PanelContainer" parent="." unique_id=136867252]
+clip_children = 1
+z_index = 1
+offset_left = -14.0
+offset_top = -4.0
+offset_right = 14.0
+offset_bottom = 4.0
+theme_override_styles/panel = ExtResource("3_8pein")
+
+[node name="CooldownBar" type="ProgressBar" parent="CooldownBarMask" unique_id=2027329033]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_styles/background = ExtResource("4_3252i")
+theme_override_styles/fill = ExtResource("5_3252i")
+show_percentage = false
+script = ExtResource("6_71843")
+
+[connection signal="attack_color_changed" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_attack_color_changed"]
+[connection signal="cooldown_ended" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_cooldown_ended"]
+[connection signal="cooldown_started" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_cooldown_started"]
 [connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]
 [connection signal="input_event" from="PickUpArea" to="." method="_on_pick_up_area_input_event"]
 [connection signal="mouse_entered" from="PickUpArea" to="." method="_on_pick_up_area_mouse_entered"]
