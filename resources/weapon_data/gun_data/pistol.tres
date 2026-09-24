@@ -6,4 +6,3 @@
 script = ExtResource("1_klf03")
 projectile_speed = 1000.0
 projectile_amount = 1
-pierce = 1

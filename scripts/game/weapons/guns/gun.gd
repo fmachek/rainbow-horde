@@ -38,7 +38,7 @@ func fire_projectile(direction: Vector2) -> Projectile:
 	var projectile_damage: int = float(base_damage) * (float(holder_damage) / 100.0)
 	projectile.damage = projectile_damage
 	projectile.crit_chance = crit_chance
-	projectile.max_collisions = pierce
+	projectile.max_collisions = pierce + 1
 	projectile.speed = projectile_speed
 	projectile.direction = direction
 	projectile.global_position = muzzle.global_position
