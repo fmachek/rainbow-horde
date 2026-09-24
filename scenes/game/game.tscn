@@ -99,17 +99,21 @@ script = ExtResource("8_5jirj")
 swap_time = 30.0
 
 [node name="RedArea" parent="World/ColorAreaManager" unique_id=2097648629 instance=ExtResource("8_kp23o")]
+process_mode = 3
 position = Vector2(16, 20)
 
 [node name="GreenArea" parent="World/ColorAreaManager" unique_id=1309781931 instance=ExtResource("8_kp23o")]
+process_mode = 3
 position = Vector2(576, 20)
 color = 1
 
 [node name="BlueArea" parent="World/ColorAreaManager" unique_id=1959408106 instance=ExtResource("8_kp23o")]
+process_mode = 3
 position = Vector2(16, 324)
 color = 2
 
 [node name="YellowArea" parent="World/ColorAreaManager" unique_id=2108418748 instance=ExtResource("8_kp23o")]
+process_mode = 3
 position = Vector2(576, 324)
 color = 3
 
