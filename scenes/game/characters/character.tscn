@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dc5s14utnajmw" path="res://scripts/game/characters/health_bar.gd" id="3_prr64"]
 [ext_resource type="Script" uid="uid://cxx61iwli6ymc" path="res://scripts/game/characters/level.gd" id="4_2igd0"]
 [ext_resource type="Script" uid="uid://b4l3qtpdkw6p7" path="res://scripts/game/characters/stats/character_stat.gd" id="4_i1gcx"]
+[ext_resource type="StyleBox" uid="uid://b71ou6bwf0dcr" path="res://styles/health_bar/health_bar_mask.tres" id="6_6rlvg"]
+[ext_resource type="StyleBox" uid="uid://cgj0ueyglekif" path="res://styles/health_bar/health_bar_background.tres" id="6_ybjje"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4qk5"]
 size = Vector2(50, 50)
@@ -66,15 +68,23 @@ text = "1"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="HealthBar" type="ProgressBar" parent="InfoContainer" unique_id=156816429]
-unique_name_in_owner = true
+[node name="HealthBarMask" type="PanelContainer" parent="InfoContainer" unique_id=1818374493]
+clip_children = 1
 z_index = 20
 z_as_relative = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = ExtResource("6_6rlvg")
+
+[node name="HealthBar" type="ProgressBar" parent="InfoContainer/HealthBarMask" unique_id=156816429]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(42, 12)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 12
+theme_override_styles/background = ExtResource("6_ybjje")
 theme_override_styles/fill = ExtResource("2_j7kji")
 value = 50.0
 show_percentage = false

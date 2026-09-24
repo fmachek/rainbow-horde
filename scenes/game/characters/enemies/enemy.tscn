@@ -48,7 +48,7 @@ debug_path_custom_line_width = 2.0
 offset_top = 23.0
 offset_bottom = 40.0
 
-[node name="HealthBar" parent="InfoContainer" index="1" unique_id=156816429]
+[node name="HealthBar" parent="InfoContainer/HealthBarMask" parent_id_path=PackedInt32Array(1818374493) index="0" unique_id=156816429]
 custom_minimum_size = Vector2(32, 10)
 
 [connection signal="body_entered" from="CharacterDetectionArea" to="." method="_on_character_detection_area_body_entered"]
