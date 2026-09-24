@@ -75,6 +75,7 @@ z_as_relative = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_styles/panel = ExtResource("6_6rlvg")
 
 [node name="HealthBar" type="ProgressBar" parent="InfoContainer/HealthBarMask" unique_id=156816429]
@@ -83,6 +84,7 @@ custom_minimum_size = Vector2(42, 12)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme_override_font_sizes/font_size = 12
 theme_override_styles/background = ExtResource("6_ybjje")
 theme_override_styles/fill = ExtResource("2_j7kji")
