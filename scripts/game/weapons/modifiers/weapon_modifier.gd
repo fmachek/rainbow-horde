@@ -11,6 +11,11 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://dhnyet7jf3ih3"), # damage
 		preload("uid://djmfqvqmjj5kp"), # projectile amount + spread,
 		preload("uid://cb5rbquu3gsfr") # pierce
+	],
+	"Rocket Launcher": [
+		preload("uid://boo4fwjbr70a5"), # damage
+		preload("uid://c8kkwrm7bjgy6"), # explosion radius
+		preload("uid://cdjf08qg5ptge") # projectile speed
 	]
 }
 

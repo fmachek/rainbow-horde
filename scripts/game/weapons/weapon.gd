@@ -27,17 +27,20 @@ const OUTSIDE_RANGE_MODULATE: Color = Color(0.844, 0.384, 0.311, 1.0)
 
 const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
 	"Pistol": "uid://cvcvav5ijhmv0",
-	"Shotgun": "uid://cwo4su5koaldv"
+	"Shotgun": "uid://cwo4su5koaldv",
+	"Rocket Launcher": "uid://ole6sglvmt68"
 }
 
 const WEAPON_DATA: Dictionary[String, WeaponData] = {
 	"Pistol": preload("res://resources/weapon_data/base_data/pistol.tres"),
-	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres")
+	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres"),
+	"Rocket Launcher": preload("res://resources/weapon_data/base_data/rocket_launcher.tres")
 }
 
 const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 	"Pistol": preload("res://resources/rewards/weapon_rewards/pistol_reward.tres"),
-	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres")
+	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres"),
+	"Rocket Launcher": preload("res://resources/rewards/weapon_rewards/rocket_launcher_reward.tres")
 }
 
 const RARITY_COLORS: Dictionary[Rarity, Color] = {

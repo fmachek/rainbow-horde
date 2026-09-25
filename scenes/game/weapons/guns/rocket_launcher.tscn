@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ole6sglvmt68"]
+
+[ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_2teff"]
+[ext_resource type="Script" uid="uid://cqhwwyf2c3o36" path="res://scripts/game/weapons/guns/rocket_launcher.gd" id="2_arccb"]
+[ext_resource type="Resource" uid="uid://8270o0sggak" path="res://resources/weapon_data/gun_data/rocket_launcher.tres" id="2_nevqt"]
+[ext_resource type="Resource" uid="uid://cg4d37urs4j0r" path="res://resources/weapon_data/base_data/rocket_launcher.tres" id="2_uxdyj"]
+[ext_resource type="PackedScene" uid="uid://cn6qfyhmt73o5" path="res://scenes/game/attacks/projectiles/rocket/rocket.tscn" id="3_mhbxq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2teff"]
+radius = 32.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arccb"]
+resource_local_to_scene = true
+bg_color = Color(0, 0.69411767, 0, 1)
+
+[node name="RocketLauncher" unique_id=1459032403 instance=ExtResource("1_2teff")]
+script = ExtResource("2_arccb")
+explosion_radius = 75.0
+gun_data = ExtResource("2_nevqt")
+projectile_scene = ExtResource("3_mhbxq")
+weapon_data = ExtResource("2_uxdyj")
+
+[node name="Muzzle" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="0" unique_id=734325452]
+position = Vector2(28, 0)
+
+[node name="MuzzleSprite" parent="Body/Muzzle" index="0" unique_id=1785047112]
+position = Vector2(-1.1920929e-07, 0)
+scale = Vector2(0.34437498, 0.48000002)
+
+[node name="Sprite2D" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="1" unique_id=267861727]
+modulate = Color(0.78039217, 0.78039217, 0.78039217, 1)
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(1.12, 0.64000005)
+
+[node name="CollisionShape2D" parent="PickUpArea" parent_id_path=PackedInt32Array(1027319670) index="0" unique_id=1541016534]
+shape = SubResource("CircleShape2D_2teff")
+
+[node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
+theme_override_styles/fill = SubResource("StyleBoxFlat_arccb")

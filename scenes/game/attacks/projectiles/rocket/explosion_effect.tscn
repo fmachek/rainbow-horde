@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcu8v4yodummi"]
+
+[ext_resource type="Script" uid="uid://cefl1d3g0hh4o" path="res://scripts/game/attacks/projectiles/rocket/explosion_effect.gd" id="1_yhlg6"]
+
+[node name="ExplosionEffect" type="Node2D" unique_id=1928397022]
+script = ExtResource("1_yhlg6")

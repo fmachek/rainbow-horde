@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://dglbqvfyrbn26"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_llhop"]
+[ext_resource type="Resource" uid="uid://cg4d37urs4j0r" path="res://resources/weapon_data/base_data/rocket_launcher.tres" id="2_flvoo"]
+
+[resource]
+script = ExtResource("1_llhop")
+target_weapon_data = ExtResource("2_flvoo")
+variable_modifications = Dictionary[String, float]({
+"explosion_radius": 15.0
+})
+modifier_scene_uid = "uid://bo8dkxv3lpwtx"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

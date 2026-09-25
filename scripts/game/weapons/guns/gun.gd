@@ -42,6 +42,7 @@ func fire_projectile(direction: Vector2) -> Projectile:
 	projectile.speed = projectile_speed
 	projectile.direction = direction
 	projectile.global_position = muzzle.global_position
+	fired_projectile.emit(projectile)
 	SignalBus.projectile_spawned.emit(projectile)
 	return projectile
 
@@ -60,5 +61,4 @@ func fire_projectile_cone(amount: int, spread_angle: float, direction: Vector2) 
 		var dir: Vector2 = Vector2.from_angle(angle)
 		var projectile: Projectile = fire_projectile(dir)
 		projectiles.append(projectile)
-		fired_projectile.emit(projectile)
 	return projectiles

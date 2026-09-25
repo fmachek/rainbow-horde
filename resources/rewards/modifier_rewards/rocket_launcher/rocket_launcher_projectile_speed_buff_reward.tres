@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://cdjf08qg5ptge"]
+
+[ext_resource type="Resource" uid="uid://bwkdgswitkc1g" path="res://resources/weapon_modifier_data/rocket_launcher/rocket_launcher_projectile_speed_buff.tres" id="1_lbosw"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_x5bmr"]
+
+[resource]
+script = ExtResource("1_x5bmr")
+modifier_data = ExtResource("1_lbosw")
+fallback_xp = 50
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

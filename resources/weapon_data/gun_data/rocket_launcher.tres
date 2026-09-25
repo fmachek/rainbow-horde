@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://8270o0sggak"]
+
+[ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_tck38"]
+
+[resource]
+script = ExtResource("1_tck38")
+projectile_speed = 750.0
+projectile_amount = 1
+metadata/_custom_type_script = "uid://bdqbxi6b882kj"

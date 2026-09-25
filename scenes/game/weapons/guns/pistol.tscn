@@ -8,6 +8,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_dafan"]
 radius = 20.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dafan"]
+resource_local_to_scene = true
+bg_color = Color(0, 0.69411767, 0, 1)
+
 [node name="Pistol" unique_id=1459032403 instance=ExtResource("1_mg6ch")]
 gun_data = ExtResource("3_65eju")
 projectile_scene = ExtResource("4_pn18u")
@@ -21,3 +25,6 @@ collision_mask = 2
 
 [node name="CollisionShape2D" parent="PickUpArea" index="0" unique_id=1541016534]
 shape = SubResource("CircleShape2D_dafan")
+
+[node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
+theme_override_styles/fill = SubResource("StyleBoxFlat_dafan")
