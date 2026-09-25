@@ -63,6 +63,7 @@ var max_collisions: int = 1
 
 var _current_collisions: int = 0: set = _set_current_collisions
 var _can_deal_damage: bool = true
+var _characters_hit: Array[Character]
 #endregion
 
 @onready var _area: Area2D = get_node("Area2D")
@@ -193,9 +194,12 @@ func _handle_character_hit(character: Character) -> void:
 		return
 	if _current_collisions == max_collisions:
 		return
+	if character in _characters_hit:
+		return
 	if character is Enemy:
 		if attack_color != character.receiving_attack_color:
 			return
+	_characters_hit.append(character)
 	hit_character.emit(character)
 	_current_collisions += 1
 
