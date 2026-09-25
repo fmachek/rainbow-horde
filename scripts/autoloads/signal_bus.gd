@@ -56,6 +56,8 @@ signal area_configuration_generated(area_configuration: Array[ColorArea])
 signal time_until_color_area_swap_changed(new_time: float)
 signal weapon_pick_up_pressed(weapon: Weapon)
 signal projectile_spawned(projectile: Projectile)
+signal rush_started(duration: float)
+signal rush_ended()
 #endregion
 
 #region misc UI stuff

@@ -12,6 +12,7 @@ damage_range = 28.0
 damage_tick = 0.2
 base_attack_damage = 20
 adds_to_kill_count = true
+base_max_health = 50
 movement_speed = 175.0
 
 [node name="CriticalChance" parent="Stats" parent_id_path=PackedInt32Array(1107725295) index="2" unique_id=2133575546]

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dci3unmcbafff" path="res://assets/ui/icons/mouse_scroll_outline.png" id="6_5y6qm"]
 [ext_resource type="PackedScene" uid="uid://iq52o46dfo2j" path="res://scenes/ui/in_game/xp_bar.tscn" id="7_ndrpu"]
 [ext_resource type="Script" uid="uid://fb0djrjxeepb" path="res://scripts/ui/in_game/level_container.gd" id="7_pfisd"]
+[ext_resource type="Script" uid="uid://dwubym12mcqrj" path="res://scripts/ui/in_game/rush_start_info_container.gd" id="10_kgkpg"]
 
 [node name="InGameUI" type="Control" unique_id=1143177210]
 layout_mode = 3
@@ -222,3 +223,37 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
+
+[node name="RushStartInfoContainer" type="VBoxContainer" parent="." unique_id=712871305]
+visible = false
+layout_mode = 0
+offset_left = 435.0
+offset_top = 85.0
+offset_right = 716.0
+offset_bottom = 138.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+offset_transform_enabled = true
+mouse_filter = 2
+script = ExtResource("10_kgkpg")
+
+[node name="Label" type="Label" parent="RushStartInfoContainer" unique_id=102840865]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.49995556, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Rush started!"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="RushStartInfoContainer" unique_id=1068790725]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.80784315, 0.80784315, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "Enemies spawn faster for %d seconds!"
+horizontal_alignment = 1
+
+[node name="FadeTimer" type="Timer" parent="RushStartInfoContainer" unique_id=134216492]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="RushStartInfoContainer/FadeTimer" to="RushStartInfoContainer" method="_on_fade_timer_timeout"]

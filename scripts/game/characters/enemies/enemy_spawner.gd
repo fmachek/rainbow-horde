@@ -7,16 +7,18 @@ const AttackColor = ColorArea.AttackColor
 const LIGHT_SCENE: PackedScene = preload(
 	"res://scenes/game/characters/enemies/enemy_spawn_light.tscn"
 )
-const SPAWNS_PER_LEVEL_INCREASE: int = 5
+const SPAWNS_PER_LEVEL_INCREASE: int = 2
 
 @export var enemy_scene: PackedScene
 @export var first_base_spawn_time: float = 5.0
 @export var first_spawn_time_variability: float = 4.0
 @export var base_spawn_time: float = 10.0
-@export var spawn_time_variability: float = 5.0
+@export var base_spawn_time_variability: float = 5.0
 
 var spawn_count: int = 0
 var enemy_level: int = 1
+var spawn_time: float
+var spawn_time_variability: float
 
 var _has_triggered: bool = false
 var _next_color: AttackColor
@@ -25,6 +27,8 @@ var _next_color: AttackColor
 
 
 func _ready() -> void:
+	spawn_time = base_spawn_time
+	spawn_time_variability = base_spawn_time_variability
 	_next_color = _pick_random_color()
 	randomize_spawn_time()
 	spawn_timer.start()
@@ -48,20 +52,20 @@ func randomize_spawn_time() -> void:
 	if not is_instance_valid(spawn_timer):
 		return
 	var variability: float
-	var spawn_time: float
+	var new_spawn_time: float
 	if _has_triggered:
 		variability = randf_range(
 			-spawn_time_variability,
 			spawn_time_variability
 		)
-		spawn_time = base_spawn_time + variability
+		new_spawn_time = spawn_time + variability
 	else:
 		variability = randf_range(
 			-first_spawn_time_variability,
 			first_spawn_time_variability
 		)
-		spawn_time = first_base_spawn_time + variability
-	spawn_timer.wait_time = spawn_time
+		new_spawn_time = spawn_time + variability
+	spawn_timer.wait_time = new_spawn_time
 
 
 func _on_spawn_timer_timeout() -> void:
@@ -89,3 +93,13 @@ func _create_light(attack_color: AttackColor, increase_time: float) -> void:
 	add_child(light)
 	(func(): light.global_position = global_position).call_deferred()
 	light.play_tweens(increase_time)
+
+
+func _on_rush_started() -> void:
+	spawn_time = base_spawn_time / 2.0
+	spawn_time_variability = base_spawn_time_variability / 4.0
+
+
+func _on_rush_ended() -> void:
+	spawn_time = base_spawn_time
+	spawn_time_variability = base_spawn_time_variability
