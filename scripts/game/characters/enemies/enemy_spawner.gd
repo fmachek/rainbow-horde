@@ -7,7 +7,7 @@ const AttackColor = ColorArea.AttackColor
 const LIGHT_SCENE: PackedScene = preload(
 	"res://scenes/game/characters/enemies/enemy_spawn_light.tscn"
 )
-const SPAWNS_PER_LEVEL_INCREASE: int = 3
+const SPAWNS_PER_LEVEL_INCREASE: int = 5
 
 @export var enemy_scene: PackedScene
 @export var first_base_spawn_time: float = 5.0

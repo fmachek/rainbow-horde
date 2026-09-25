@@ -12,7 +12,7 @@ signal unlocked_weapon(weapon: Weapon)
 #endregion
 
 const Rarity = Weapon.Rarity
-const REWARD_KILL_REQ: int = 5
+const REWARD_KILL_REQ: int = 10
 const OPTIONS_PER_REWARD: int = 3
 const REWARD_AMOUNT: int = 1
 # Chance of ADDING a reward to the drop pool based on its rarity.
