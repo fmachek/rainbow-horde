@@ -23,9 +23,10 @@ func load_modifier_reward(reward: ModifierReward) -> void:
 	var weapon_data: WeaponData = modifier_data.target_weapon_data
 	weapon_name_label.text = weapon_data.name
 	weapon_icon.texture = weapon_data.icon
-	var rarity_color: Color = Weapon.RARITY_COLORS[reward.rarity]
-	weapon_name_label.add_theme_color_override("font_color", rarity_color)
-	get_theme_stylebox("panel").bg_color = Color(rarity_color, 0.1)
+	var reward_rarity_color: Color = Weapon.RARITY_COLORS[reward.rarity]
+	var weapon_rarity_color: Color = Weapon.RARITY_COLORS[weapon_data.rarity]
+	weapon_name_label.add_theme_color_override("font_color", weapon_rarity_color)
+	get_theme_stylebox("panel").bg_color = Color(reward_rarity_color, 0.1)
 	for target_var: String in modifier_data.variable_modifications.keys():
 		var mod: float = modifier_data.variable_modifications[target_var]
 		if mod > 0:
