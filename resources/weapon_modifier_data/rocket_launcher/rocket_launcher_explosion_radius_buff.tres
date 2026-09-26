@@ -7,7 +7,7 @@
 script = ExtResource("1_llhop")
 target_weapon_data = ExtResource("2_flvoo")
 variable_modifications = Dictionary[String, float]({
-"explosion_radius": 15.0
+"explosion_radius": 20.0
 })
 modifier_scene_uid = "uid://bo8dkxv3lpwtx"
 metadata/_custom_type_script = "uid://cnq1w22n46m1v"

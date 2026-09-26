@@ -15,7 +15,7 @@ bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="RocketLauncher" unique_id=1459032403 instance=ExtResource("1_2teff")]
 script = ExtResource("2_arccb")
-explosion_radius = 75.0
+explosion_radius = 125.0
 gun_data = ExtResource("2_nevqt")
 projectile_scene = ExtResource("3_mhbxq")
 weapon_data = ExtResource("2_uxdyj")

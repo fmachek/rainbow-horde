@@ -8,5 +8,5 @@ script = ExtResource("2_8h54f")
 name = "Pistol"
 description = "Fires a bullet."
 icon = ExtResource("1_oarsp")
-base_cooldown = 0.2
+base_cooldown = 0.25
 base_damage = 30

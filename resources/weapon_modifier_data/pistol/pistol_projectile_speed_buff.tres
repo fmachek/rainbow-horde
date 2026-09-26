@@ -7,7 +7,7 @@
 script = ExtResource("1_4mbi1")
 target_weapon_data = ExtResource("2_tcgd0")
 variable_modifications = Dictionary[String, float]({
-"projectile_speed": 200.0
+"projectile_speed": 150.0
 })
 modifier_scene_uid = "uid://dr1xgtk40h6bd"
 metadata/_custom_type_script = "uid://cnq1w22n46m1v"
