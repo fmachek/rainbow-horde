@@ -51,6 +51,7 @@ var attack_color := ColorArea.AttackColor.NONE
 var speed: float = 1000.0: set = set_speed
 ## Damage dealt by the projectile, cannot be negative.
 var damage: int = 20.0: set = set_damage
+var damage_multiplier: float = 1.0
 ## Chance to deal critical damage, cannot be negative.
 var crit_chance: int = 5: set = set_crit_chance
 ## Direction in which the projectile is traveling.
@@ -93,7 +94,8 @@ func deal_damage(character: Character) -> void:
 		return
 	if not _can_deal_damage:
 		return
-	character.take_damage(damage, crit_chance)
+	var final_damage: int = damage * damage_multiplier
+	character.take_damage(final_damage, crit_chance)
 
 
 ## Explodes, becoming inactive and emitting [signal exploded].

@@ -34,9 +34,9 @@ func fire_projectile(direction: Vector2) -> Projectile:
 	var projectile: Projectile = projectile_scene.instantiate()
 	projectile.team = team
 	projectile.attack_color = attack_color
+	projectile.damage = base_damage
 	var holder_damage: int = holder.damage.value
-	var projectile_damage: int = float(base_damage) * (float(holder_damage) / 100.0)
-	projectile.damage = projectile_damage
+	projectile.damage_multiplier = (float(holder_damage) / 100.0)
 	projectile.crit_chance = crit_chance
 	projectile.max_collisions = pierce + 1
 	projectile.speed = projectile_speed

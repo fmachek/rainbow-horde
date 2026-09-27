@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cr6yw7i0u8qih"]
+
+[ext_resource type="PackedScene" uid="uid://msttd670w4h6" path="res://scenes/game/attacks/dot_effects/damage_over_time_effect.tscn" id="1_1ravb"]
+
+[node name="PistolBleed" unique_id=1713154578 instance=ExtResource("1_1ravb")]
+damage_per_tick = 5

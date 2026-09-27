@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cihlimlhbturm"]
+
+[ext_resource type="Script" uid="uid://djygb33weh3rt" path="res://scripts/game/attacks/projectiles/listeners/projectile_dot_listener.gd" id="1_kwceg"]
+[ext_resource type="PackedScene" uid="uid://ct30dw0knnel7" path="res://scenes/game/attacks/dot_effects/shotgun_bleed.tscn" id="2_mq0jh"]
+
+[node name="ShotgunProjectileBleedListener" type="Node" unique_id=1756540016]
+script = ExtResource("1_kwceg")
+dot_scene = ExtResource("2_mq0jh")
+metadata/_custom_type_script = "uid://djygb33weh3rt"

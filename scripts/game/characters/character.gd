@@ -30,6 +30,7 @@ var is_dead: bool = false
 @onready var level: Level = get_node("Level")
 @onready var stats: Node = get_node("Stats")
 @onready var health: Health = stats.get_node("Health")
+@onready var dots: Node = health.get_node("DoTs")
 @onready var damage: CharacterStat = stats.get_node("Damage")
 @onready var crit_chance: CharacterStat = stats.get_node("CriticalChance")
 @onready var health_bar: HealthBar = %HealthBar
@@ -75,6 +76,11 @@ func die() -> void:
 	is_dead = true
 	died.emit()
 	queue_free()
+
+
+func apply_dot(dot: DamageOverTimeEffect) -> void:
+	dot.target_character = self
+	dots.add_child(dot)
 
 
 func set_base_max_health(new_value: int) -> void:

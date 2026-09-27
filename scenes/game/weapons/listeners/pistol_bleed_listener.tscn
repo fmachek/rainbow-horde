@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfbimpa1vbuo2"]
+
+[ext_resource type="Script" uid="uid://curdg8brgvxdo" path="res://scripts/game/weapons/listeners/gun_dot_listener.gd" id="1_2cr6y"]
+[ext_resource type="PackedScene" uid="uid://bk5h56u3el77q" path="res://scenes/game/attacks/projectiles/listeners/pistol_projectile_bleed_listener.tscn" id="2_agpkc"]
+
+[node name="PistolBleedListener" type="Node" unique_id=1797158100]
+script = ExtResource("1_2cr6y")
+projectile_dot_listener_scene = ExtResource("2_agpkc")
+metadata/_custom_type_script = "uid://curdg8brgvxdo"

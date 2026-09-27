@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bc5lab55aojkv"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_8twoc"]
+[ext_resource type="Script" uid="uid://cljljvo2jtjk1" path="res://scripts/game/weapons/modifiers/listening_modifier.gd" id="2_vtkdm"]
+[ext_resource type="Resource" uid="uid://byblwjo56ehn7" path="res://resources/weapon_modifier_data/pistol/pistol_bleed_modifier.tres" id="3_236fc"]
+[ext_resource type="PackedScene" uid="uid://dfbimpa1vbuo2" path="res://scenes/game/weapons/listeners/pistol_bleed_listener.tscn" id="3_sbn25"]
+
+[node name="PistolBleedModifier" unique_id=884137360 instance=ExtResource("1_8twoc")]
+script = ExtResource("2_vtkdm")
+weapon_listener_scene = ExtResource("3_sbn25")
+modifier_data = ExtResource("3_236fc")

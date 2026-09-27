@@ -7,6 +7,7 @@ var modifier_reward: ModifierReward
 
 @onready var weapon_name_label: Label = %WeaponNameLabel
 @onready var weapon_icon: TextureRect = %WeaponIcon
+@onready var description_label: Label = %DescriptionLabel
 @onready var stat_mod_label: Label = %StatModLabel
 @onready var unique_label: Label = %UniqueLabel
 @onready var fallback_label: Label = %FallbackLabel
@@ -37,6 +38,9 @@ func load_modifier_reward(reward: ModifierReward) -> void:
 		stat_mod_label.text = stat_mod_label.text.erase(len(stat_mod_label.text) - 1)
 	if modifier_data.is_unique:
 		unique_label.show()
+	if not modifier_data.description.is_empty():
+		description_label.text = modifier_data.description
+		description_label.show()
 
 
 func get_variable_name(target_var: String) -> String:

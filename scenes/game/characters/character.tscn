@@ -27,6 +27,8 @@ script = ExtResource("1_j1xvx")
 
 [node name="RegenerationTimer" type="Timer" parent="Stats/Health" unique_id=1696897547]
 
+[node name="DoTs" type="Node" parent="Stats/Health" unique_id=2058226621]
+
 [node name="Damage" type="Node" parent="Stats" unique_id=1617273941]
 script = ExtResource("4_i1gcx")
 stat_name = "Damage"

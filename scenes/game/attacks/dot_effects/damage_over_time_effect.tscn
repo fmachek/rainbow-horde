@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://msttd670w4h6"]
+
+[ext_resource type="Script" uid="uid://oib2y7haofg6" path="res://scripts/game/attacks/dot_effects/damage_over_time_effect.gd" id="1_b31v2"]
+
+[node name="DamageOverTimeEffect" type="Node" unique_id=1713154578]
+script = ExtResource("1_b31v2")
+
+[node name="TickTimer" type="Timer" parent="." unique_id=1043338569]
+one_shot = true
+
+[connection signal="timeout" from="TickTimer" to="." method="_on_tick_timer_timeout"]
