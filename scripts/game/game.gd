@@ -24,6 +24,8 @@ const REWARD_RARITY_CHANCES: Dictionary[Rarity, float] = {
 }
 
 static var unlocked_weapons: Array[Weapon] = []
+static var unlocked_modifiers: Array[WeaponModifier] = []
+static var unlocked_unique_modifier_data: Array[WeaponModifierData] = []
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
@@ -57,6 +59,8 @@ func _ready() -> void:
 	kill_count_changed.connect(SignalBus.kill_count_changed.emit)
 	kill_count_changed.connect(_on_kill_count_changed)
 	unlocked_weapons.clear()
+	unlocked_modifiers.clear()
+	unlocked_unique_modifier_data.clear()
 	if player_character.weapon:
 		unlocked_weapons.append(player_character.weapon)
 	kill_count_changed.emit(kill_count) # For UI to detect
@@ -93,6 +97,10 @@ func generate_rewards() -> void:
 		if weapon_name in unlocked_weapon_names:
 			var modifier_rewards: Array = WeaponModifier.MODIFIER_REWARDS[weapon_name]
 			for reward: ModifierReward in modifier_rewards:
+				var modifier_data: WeaponModifierData = reward.modifier_data
+				if modifier_data.is_unique:
+					if modifier_data in unlocked_unique_modifier_data:
+						continue
 				var chance: float = REWARD_RARITY_CHANCES[reward.rarity]
 				if randf_range(0.0, 100.0) < chance:
 					reward_pool.append(reward)
@@ -138,6 +146,9 @@ func give_modifier_reward(reward: ModifierReward) -> void:
 			var modifier_scene: PackedScene = load(modifier_data.modifier_scene_uid)
 			var modifier: WeaponModifier = modifier_scene.instantiate()
 			weapon.apply_modifier(modifier)
+			unlocked_modifiers.append(modifier)
+			if modifier_data.is_unique:
+				unlocked_unique_modifier_data.append(modifier_data)
 			return
 
 

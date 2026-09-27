@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://dvmwjd5mqtlb6"]
+
+[ext_resource type="Resource" uid="uid://dbsxqq5lh3y1s" path="res://resources/weapon_modifier_data/pistol/pistol_cooldown_decrease.tres" id="1_tqh5n"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_xyo8p"]
+
+[resource]
+script = ExtResource("1_xyo8p")
+modifier_data = ExtResource("1_tqh5n")
+fallback_xp = 800
+rarity = 3
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

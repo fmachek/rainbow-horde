@@ -5,17 +5,20 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 	"Pistol": [
 		preload("uid://dq5kcm1k4j7iy"), # damage
 		preload("uid://cgmehqky8owrv"), # projectile speed
-		preload("uid://sjnpmas58i3v") # pierce
+		preload("uid://sjnpmas58i3v"), # pierce
+		preload("uid://dvmwjd5mqtlb6") # cooldown decrease
 	],
 	"Shotgun": [
 		preload("uid://dhnyet7jf3ih3"), # damage
 		preload("uid://djmfqvqmjj5kp"), # projectile amount + spread,
-		preload("uid://cb5rbquu3gsfr") # pierce
+		preload("uid://cb5rbquu3gsfr"), # pierce
+		preload("uid://bmseweynxv81c") # cooldown decrease
 	],
 	"Rocket Launcher": [
 		preload("uid://boo4fwjbr70a5"), # damage
 		preload("uid://c8kkwrm7bjgy6"), # explosion radius
-		preload("uid://cdjf08qg5ptge") # projectile speed
+		preload("uid://cdjf08qg5ptge"), # projectile speed
+		preload("uid://owmlqg28oeyb"), # cooldown decrease
 	]
 }
 

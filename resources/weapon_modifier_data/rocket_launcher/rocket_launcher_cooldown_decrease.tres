@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://bs5uyh265ub20"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_1uip5"]
+[ext_resource type="Resource" uid="uid://cg4d37urs4j0r" path="res://resources/weapon_data/base_data/rocket_launcher.tres" id="2_v2qpg"]
+
+[resource]
+script = ExtResource("1_1uip5")
+target_weapon_data = ExtResource("2_v2qpg")
+variable_modifications = Dictionary[String, float]({
+"cooldown": -0.2
+})
+modifier_scene_uid = "uid://cap6keesh1pfr"
+is_unique = true
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"
