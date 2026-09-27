@@ -46,7 +46,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 100
-theme_override_constants/margin_top = 100
+theme_override_constants/margin_top = 140
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 100
 
@@ -56,13 +56,13 @@ theme_override_constants/separation = 50
 
 [node name="GameNameLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1225136368]
 layout_mode = 2
-theme_override_constants/outline_size = 32
-theme_override_font_sizes/font_size = 64
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 48
 text = "Rainbow Horde"
 horizontal_alignment = 1
 
 [node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=324375015]
-custom_minimum_size = Vector2(250, 0)
+custom_minimum_size = Vector2(230, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 20
@@ -73,8 +73,11 @@ layout_mode = 2
 size_flags_horizontal = 5
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_1g8jr")
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
 text = "Start game"
 
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1958013442]
@@ -83,8 +86,11 @@ layout_mode = 2
 size_flags_horizontal = 5
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_1g8jr")
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
 text = "Exit game"
 
 [node name="VersionLabelContainer" type="MarginContainer" parent="." unique_id=1414674694]
@@ -105,8 +111,8 @@ theme_override_constants/margin_bottom = 20
 [node name="VersionLabel" type="Label" parent="VersionLabelContainer" unique_id=32746279]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/outline_size = 16
-theme_override_font_sizes/font_size = 32
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
 text = "v?.?.?"
 
 [node name="DisclaimerContainer" type="MarginContainer" parent="." unique_id=1805257667]
