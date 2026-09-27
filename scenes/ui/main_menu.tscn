@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://c3c5kqwstntwd" path="res://resources/themes/main_theme.tres" id="1_1g8jr"]
 [ext_resource type="Script" uid="uid://bg6sa8j6s125k" path="res://scripts/ui/main_menu/main_menu.gd" id="2_m1kxf"]
 [ext_resource type="Script" uid="uid://ctcf5woao6wri" path="res://scripts/ui/menu_background.gd" id="3_x2yvf"]
+[ext_resource type="Texture2D" uid="uid://dsclrb3d7qpsa" path="res://assets/ui/icons/warning.png" id="4_m1kxf"]
 
 [node name="MainMenu" type="Control" unique_id=2059663929]
 process_mode = 3
@@ -107,3 +108,79 @@ layout_mode = 2
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 32
 text = "v?.?.?"
+
+[node name="DisclaimerContainer" type="MarginContainer" parent="." unique_id=1805257667]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -59.0
+offset_right = 130.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DisclaimerContainer" unique_id=1711760730]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DisclaimerContainer/VBoxContainer" unique_id=1334859506]
+layout_mode = 2
+theme_override_constants/margin_left = -7
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DisclaimerContainer/VBoxContainer/MarginContainer" unique_id=245815769]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DisclaimerContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=390161950]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("4_m1kxf")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="DisclaimerContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1281395048]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Disclaimer"
+
+[node name="Label" type="Label" parent="DisclaimerContainer/VBoxContainer" unique_id=1611411908]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.80784315, 0.80784315, 1)
+theme_override_constants/outline_size = 8
+text = "This version of the game uses placeholder assets. Visuals are not final."
+autowrap_mode = 2
+
+[node name="AuthorContainer" type="MarginContainer" parent="." unique_id=492620715]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.5
+offset_top = -40.0
+offset_right = 96.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="AuthorContainer" unique_id=1602209865]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="AuthorContainer/HBoxContainer" unique_id=1654227556]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.80784315, 0.80784315, 1)
+theme_override_constants/outline_size = 8
+text = "Made by"
+
+[node name="AuthorNameLabel" type="LinkButton" parent="AuthorContainer/HBoxContainer" unique_id=1255092612]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80784315, 0.80784315, 0.80784315, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+text = "František Machek"
+underline = 1
+uri = "https://github.com/fmachek"
