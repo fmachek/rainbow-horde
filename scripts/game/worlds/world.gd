@@ -12,7 +12,7 @@ func _ready() -> void:
 	SignalBus.player_died.connect(pause.call_deferred)
 	SignalBus.projectile_spawned.connect(add_child.call_deferred)
 	SignalBus.generated_reward_options.connect(pause.unbind(1).call_deferred)
-	SignalBus.selected_reward.connect(resume.unbind(1))
+	SignalBus.selected_reward.connect(resume.unbind(2))
 
 
 func pause() -> void:

@@ -46,7 +46,7 @@ signal unlocked_weapon(weapon: Weapon)
 
 #region UI
 signal reward_ui_accepted()
-signal selected_reward(reward: Reward)
+signal selected_reward(reward: Reward, is_fallback: bool)
 #endregion
 
 #endregion

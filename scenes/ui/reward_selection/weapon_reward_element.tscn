@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="2_rqsyb"]
 
 [node name="WeaponRewardElement" type="PanelContainer" unique_id=775773949]
-custom_minimum_size = Vector2(150, 250)
-custom_maximum_size = Vector2(150, -1)
+custom_minimum_size = Vector2(200, 300)
+custom_maximum_size = Vector2(200, 300)
 offset_right = 175.0
 offset_bottom = 244.0
 theme_override_styles/panel = ExtResource("1_ntlxd")
@@ -97,16 +97,28 @@ theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer" unique_id=1985745048]
+[node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer/BottomContainer" unique_id=589406000]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer" unique_id=1985745048]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 8
 disabled = true
 text = "Select"
 
+[node name="SalvageButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer" unique_id=814763087]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+disabled = true
+text = "Salvage for %d XP"
+
 [node name="EnableTimer" type="Timer" parent="." unique_id=998401392]
 one_shot = true
 autostart = true
 
-[connection signal="pressed" from="VBoxContainer/BottomContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/SalvageButton" to="." method="_on_salvage_button_pressed"]
 [connection signal="timeout" from="EnableTimer" to="." method="_on_enable_timer_timeout"]

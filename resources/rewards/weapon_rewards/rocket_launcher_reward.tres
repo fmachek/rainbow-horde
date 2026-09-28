@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_7oo5b")
 weapon_data = ExtResource("2_8ctp5")
-fallback_xp = 400
+fallback_xp = 200
 rarity = 2
 metadata/_custom_type_script = "uid://bhkygq3vs1pjt"

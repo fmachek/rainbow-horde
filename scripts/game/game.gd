@@ -49,7 +49,7 @@ func _ready() -> void:
 	SignalBus.character_died.connect(_on_character_died)
 	SignalBus.player_died.connect(disable_key_pausing)
 	SignalBus.selected_reward.connect(give_reward)
-	SignalBus.selected_reward.connect(_generate_waiting_reward.unbind(1))
+	SignalBus.selected_reward.connect(_generate_waiting_reward.unbind(2))
 	SignalBus.reward_ui_accepted.connect(_generate_waiting_reward)
 	rewards_waiting_changed.connect(SignalBus.rewards_waiting_changed.emit)
 	generated_reward_options.connect(SignalBus.generated_reward_options.emit)
@@ -115,8 +115,11 @@ func generate_rewards() -> void:
 		generated_reward_options.emit(selected_rewards)
 
 
-func give_reward(reward: Reward) -> void:
-	if reward is WeaponReward:
+func give_reward(reward: Reward, is_fallback: bool) -> void:
+	if is_fallback:
+		var fallback_xp: int = reward.fallback_xp
+		player_character.level.current_xp += fallback_xp
+	elif reward is WeaponReward:
 		give_weapon_reward(reward)
 	elif reward is ModifierReward:
 		give_modifier_reward(reward)

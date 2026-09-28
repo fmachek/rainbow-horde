@@ -1,14 +1,16 @@
 class_name WeaponRewardElement
 extends PanelContainer
 
-signal selected()
+signal selected(is_fallback: bool)
 
-const FALLBACK_TEXT: String = "You already own this weapon. If you select it, " + \
-		"you will gain %d XP instead."
+const FALLBACK_TEXT: String = "You already own this weapon. You can only salvage " + \
+		"it for %d XP."
 const DAMAGE_TEXT: String = "Base damage: %d"
 const COOLDOWN_TEXT: String = "Cooldown: %0.2f sec"
 
 var weapon_reward: WeaponReward
+
+var can_select: bool = true
 
 #region onready variables
 @onready var name_label: Label = %WeaponNameLabel
@@ -18,6 +20,7 @@ var weapon_reward: WeaponReward
 @onready var cooldown_label: Label = %CooldownLabel
 @onready var fallback_label: Label = %FallbackLabel
 @onready var select_button: Button = %SelectButton
+@onready var salvage_button: Button = %SalvageButton
 #endregion
 
 
@@ -26,7 +29,9 @@ func _ready() -> void:
 		return
 	load_weapon_reward(weapon_reward)
 	if Game.is_weapon_unlocked(weapon_reward.weapon_data):
+		can_select = false
 		show_fallback()
+	salvage_button.text = "Salvage for %d XP" % weapon_reward.fallback_xp
 
 
 func load_weapon_reward(reward: WeaponReward) -> void:
@@ -47,9 +52,16 @@ func show_fallback() -> void:
 
 
 func _on_select_button_pressed() -> void:
-	selected.emit()
+	selected.emit(false)
+
+
+func _on_salvage_button_pressed() -> void:
+	selected.emit(true)
 
 
 func _on_enable_timer_timeout() -> void:
-	select_button.disabled = false
-	select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if can_select:
+		select_button.disabled = false
+		select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	salvage_button.disabled = false
+	salvage_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

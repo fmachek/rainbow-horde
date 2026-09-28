@@ -1,7 +1,7 @@
 class_name ModifierRewardElement
 extends PanelContainer
 
-signal selected()
+signal selected(is_fallback: bool)
 
 var modifier_reward: ModifierReward
 
@@ -10,14 +10,15 @@ var modifier_reward: ModifierReward
 @onready var description_label: Label = %DescriptionLabel
 @onready var stat_mod_label: Label = %StatModLabel
 @onready var unique_label: Label = %UniqueLabel
-@onready var fallback_label: Label = %FallbackLabel
 @onready var select_button: Button = %SelectButton
+@onready var salvage_button: Button = %SalvageButton
 
 
 func _ready() -> void:
 	if not modifier_reward:
 		return
 	load_modifier_reward(modifier_reward)
+	salvage_button.text = "Salvage for %d XP" % modifier_reward.fallback_xp
 
 
 func load_modifier_reward(reward: ModifierReward) -> void:
@@ -54,14 +55,16 @@ func get_variable_name(target_var: String) -> String:
 	return output.strip_edges()
 
 
-func show_fallback() -> void:
-	pass
-
-
 func _on_select_button_pressed() -> void:
-	selected.emit()
+	selected.emit(false)
+
+
+func _on_salvage_button_pressed() -> void:
+	selected.emit(true)
 
 
 func _on_enable_timer_timeout() -> void:
 	select_button.disabled = false
 	select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	salvage_button.disabled = false
+	salvage_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

@@ -1,7 +1,7 @@
 extends Control
 
 signal accepted_rewards()
-signal selected_reward(reward: Reward)
+signal selected_reward(reward: Reward, is_fallback: bool)
 
 const WEAPON_REWARD_ELEMENT_SCENE: PackedScene = preload(
 	"res://scenes/ui/reward_selection/weapon_reward_element.tscn"
@@ -52,14 +52,14 @@ func load_modifier_option(option: ModifierReward) -> void:
 	element.selected.connect(select_reward.bind(option))
 
 
-func select_reward(reward: Reward) -> void:
+func select_reward(is_fallback: bool, reward: Reward) -> void:
 	if not reward in loaded_rewards:
 		return
 	for child in reward_container.get_children():
 		child.queue_free()
 	loaded_rewards.clear()
 	hide()
-	selected_reward.emit(reward)
+	selected_reward.emit(reward, is_fallback)
 
 
 func _on_generated_reward_options(options: Array[Reward]) -> void:
