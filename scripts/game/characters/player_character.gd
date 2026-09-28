@@ -39,6 +39,9 @@ func _physics_process(_delta: float):
 	get_input()
 	move_and_slide()
 	if _is_holding_shoot_input:
+		if not Input.is_action_pressed("shoot"):
+			_is_holding_shoot_input = false
+			return
 		if is_instance_valid(weapon):
 			_update_weapon_direction()
 			weapon.fire()
