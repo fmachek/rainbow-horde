@@ -1,6 +1,6 @@
 # Rainbow Horde
 
-Rainbow Horde is a game in a very early stage of development. As of now, it is basically only a prototype.
+Rainbow Horde is a game in a very early stage of development. As of now, it is basically only a prototype and uses placeholder assets.
 
 ## Theme
 
@@ -8,11 +8,13 @@ The main idea is all about positioning. There are 4 zones, each of which has a d
 
 There are 4 zones: RED, BLUE, GREEN and YELLOW.
 
-The vision for the game currently is that it should have some aspects of the roguelike genre.
+Every 10 kills, the player gets to choose a reward. Options include weapons and weapon modifiers. Weapon modifiers can do something simple, such as increasing your damage, but they can also do something more interesting, for example make your weapon apply a damage over time effect.
+
+The main goal is straightforward: defeat as many enemies as possible.
 
 ## Technology used
 
-* Godot Engine 4.7
+* [**Godot Engine**](https://godotengine.org/) 4.7
 * GDScript
 
 ## Third party assets
