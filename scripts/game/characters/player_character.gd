@@ -9,6 +9,8 @@ const AttackColor = ColorArea.AttackColor
 
 var attack_color := AttackColor.NONE: set = set_attack_color
 
+var _is_holding_shoot_input: bool = false
+
 @onready var color_detection_area: Area2D = get_node("ColorDetectionArea")
 @onready var color_particles: CPUParticles2D = get_node("ColorParticles")
 @onready var color_sprite: Sprite2D = get_node("ColorSprite")
@@ -36,14 +38,21 @@ func _physics_process(_delta: float):
 	_update_weapon_direction()
 	get_input()
 	move_and_slide()
+	if _is_holding_shoot_input:
+		if is_instance_valid(weapon):
+			_update_weapon_direction()
+			weapon.fire()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.is_action_pressed("shoot"):
+		if event.is_action_pressed("shoot") and not _is_holding_shoot_input:
+			_is_holding_shoot_input = true
 			if is_instance_valid(weapon):
 				_update_weapon_direction()
 				weapon.fire()
+		elif event.is_action_released("shoot") and _is_holding_shoot_input:
+			_is_holding_shoot_input = false
 		elif event.is_action_pressed("drop_weapon"):
 			drop_weapon()
 
