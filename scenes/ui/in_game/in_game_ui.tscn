@@ -222,7 +222,6 @@ horizontal_alignment = 1
 [node name="XPBar" parent="MarginContainer/BottomCenterContainer/LevelContainer" unique_id=836590259 instance=ExtResource("7_ndrpu")]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
 
 [node name="RushStartInfoContainer" type="VBoxContainer" parent="." unique_id=712871305]
 visible = false
