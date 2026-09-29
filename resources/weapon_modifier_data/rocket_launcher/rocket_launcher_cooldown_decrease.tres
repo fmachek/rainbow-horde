@@ -7,7 +7,7 @@
 script = ExtResource("1_1uip5")
 target_weapon_data = ExtResource("2_v2qpg")
 variable_modifications = Dictionary[String, float]({
-"cooldown": -0.2
+"cooldown": 0.3
 })
 modifier_scene_uid = "uid://cap6keesh1pfr"
 is_unique = true

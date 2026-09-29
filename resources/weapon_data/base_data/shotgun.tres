@@ -9,5 +9,5 @@ name = "Shotgun"
 description = "Fires a cone of bullets."
 rarity = 1
 icon = ExtResource("1_ly7de")
-base_cooldown = 0.5
+base_cooldown = 0.75
 base_damage = 15
