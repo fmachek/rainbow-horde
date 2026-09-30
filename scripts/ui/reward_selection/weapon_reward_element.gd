@@ -7,6 +7,8 @@ const FALLBACK_TEXT: String = "You already own this weapon. You can only salvage
 		"it for %d XP."
 const DAMAGE_TEXT: String = "Base damage: %d"
 const COOLDOWN_TEXT: String = "Cooldown: %0.2f sec"
+const BONUS_DAMAGE_TEXT: String = "Original base damage was %d." + \
+		" %d damage was added based on your kill count."
 
 var weapon_reward: WeaponReward
 
@@ -18,6 +20,7 @@ var can_select: bool = true
 @onready var description_label: Label = %WeaponDescriptionLabel
 @onready var damage_label: Label = %DamageLabel
 @onready var cooldown_label: Label = %CooldownLabel
+@onready var bonus_damage_label: Label = %BonusDamageLabel
 @onready var fallback_label: Label = %FallbackLabel
 @onready var select_button: Button = %SelectButton
 @onready var salvage_button: Button = %SalvageButton
@@ -42,8 +45,13 @@ func load_weapon_reward(reward: WeaponReward) -> void:
 	var rarity_color: Color = Weapon.RARITY_COLORS[reward.rarity]
 	name_label.add_theme_color_override("font_color", rarity_color)
 	get_theme_stylebox("panel").bg_color = Color(rarity_color, 0.1)
-	damage_label.text = DAMAGE_TEXT % weapon_data.base_damage
+	var damage_after_bonus: int = weapon_data.base_damage * reward.base_damage_multiplier
+	damage_label.text = DAMAGE_TEXT % (damage_after_bonus)
 	cooldown_label.text = COOLDOWN_TEXT % weapon_data.base_cooldown
+	if reward.base_damage_multiplier != 1.0:
+		var bonus_damage: int = damage_after_bonus - weapon_data.base_damage
+		bonus_damage_label.text = BONUS_DAMAGE_TEXT % [weapon_data.base_damage, bonus_damage]
+		bonus_damage_label.show()
 
 
 func show_fallback() -> void:

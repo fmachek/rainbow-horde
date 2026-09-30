@@ -111,6 +111,8 @@ func generate_rewards() -> void:
 		var reward: Reward = reward_pool.pick_random()
 		reward_pool.erase(reward)
 		selected_rewards.append(reward)
+		if reward is WeaponReward:
+			reward.base_damage_multiplier = 1.0 + (0.25 * (kill_count / 20))
 	if len(selected_rewards) > 0:
 		generated_reward_options.emit(selected_rewards)
 
@@ -134,6 +136,7 @@ func give_weapon_reward(reward: WeaponReward) -> void:
 	var weapon_scene_uid: String = Weapon.WEAPON_SCENE_UIDS[weapon_data.name]
 	var weapon_scene: PackedScene = load(weapon_scene_uid)
 	var weapon: Weapon = weapon_scene.instantiate()
+	(func(): weapon.base_damage *= reward.base_damage_multiplier).call_deferred()
 	unlocked_weapons.append(weapon)
 	unlocked_weapon.emit(weapon)
 	if is_instance_valid(player_character):

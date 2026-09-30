@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="2_rqsyb"]
 
 [node name="WeaponRewardElement" type="PanelContainer" unique_id=775773949]
-custom_minimum_size = Vector2(200, 300)
-custom_maximum_size = Vector2(200, 300)
+custom_minimum_size = Vector2(200, 350)
+custom_maximum_size = Vector2(200, 350)
 offset_right = 175.0
 offset_bottom = 244.0
 theme_override_styles/panel = ExtResource("1_ntlxd")
@@ -75,6 +75,17 @@ text = "Cooldown: 10 sec"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="BonusDamageLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer2" unique_id=2001245233]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 10
+text = "Original base damage was %d. %d damage was added based on your kill count."
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="BottomContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1794377538]
 layout_mode = 2
 size_flags_vertical = 3
@@ -94,6 +105,7 @@ size_flags_vertical = 1
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 10
+text = "asdasdadd"
 horizontal_alignment = 1
 autowrap_mode = 2
 
