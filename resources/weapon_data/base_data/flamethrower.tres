@@ -7,6 +7,7 @@
 script = ExtResource("1_17grh")
 name = "Flamethrower"
 description = "Lights enemies on fire."
+rarity = 3
 icon = ExtResource("1_yuh2d")
 base_cooldown = 0.05
 base_damage = 30
