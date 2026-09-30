@@ -21,6 +21,12 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://c8kkwrm7bjgy6"), # explosion radius
 		preload("uid://cdjf08qg5ptge"), # projectile speed
 		preload("uid://owmlqg28oeyb"), # cooldown decrease
+	],
+	"Flamethrower": [
+		preload("uid://dd63hislr2tu5"), # damage
+		preload("uid://duh0qjyj8gc1u"), # cooldown decrease
+		preload("uid://dkc7a7kmucv8a"), # pierce
+		preload("uid://cbs7ss6tp0sla") # spread decrease
 	]
 }
 

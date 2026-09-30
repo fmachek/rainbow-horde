@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://b8admyo55wx3w"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_7bggs"]
+[ext_resource type="Resource" uid="uid://dgpa61x8x5pux" path="res://resources/weapon_data/base_data/flamethrower.tres" id="2_pxm6c"]
+
+[resource]
+script = ExtResource("1_7bggs")
+target_weapon_data = ExtResource("2_pxm6c")
+variable_modifications = Dictionary[String, float]({
+"cooldown": -0.015
+})
+modifier_scene_uid = "uid://p6a6edr3rh6f"
+is_unique = true
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

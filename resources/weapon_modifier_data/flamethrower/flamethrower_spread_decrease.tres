@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://bpa6kle7wsb77"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_l4hde"]
+[ext_resource type="Resource" uid="uid://dgpa61x8x5pux" path="res://resources/weapon_data/base_data/flamethrower.tres" id="2_416tn"]
+
+[resource]
+script = ExtResource("1_l4hde")
+target_weapon_data = ExtResource("2_416tn")
+variable_modifications = Dictionary[String, float]({
+"projectile_spread": -25.0
+})
+modifier_scene_uid = "uid://nig6hih1c3ay"
+is_unique = true
+description = "Light your enemies on fire from far away reliably!"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

@@ -1,13 +1,18 @@
 class_name DamageOverTimeEffect
 extends Node
 
+signal started()
+signal ended()
+
 @export var damage_per_tick: int = 1
 @export var total_ticks: int = 5
 @export var time_per_tick: float = 0.5
+@export var effect_scene: PackedScene
 
 var crit_chance: float = 0.0
 var damage_multiplier: float = 1.0
 var target_character: Character
+var attack_color: ColorArea.AttackColor
 
 var _current_tick: int = 0
 
@@ -19,6 +24,13 @@ func _ready() -> void:
 		return
 	tick_timer.wait_time = time_per_tick
 	tick_timer.start()
+	started.emit()
+	if effect_scene:
+		var effect: DoTParticles = effect_scene.instantiate()
+		effect.dot = self
+		effect.lifetime = time_per_tick
+		effect.color = ColorArea.SPRITE_COLORS[attack_color].lightened(0.5)
+		target_character.add_child(effect)
 
 
 func deal_damage() -> void:
@@ -35,4 +47,5 @@ func _on_tick_timer_timeout() -> void:
 		if _current_tick < total_ticks:
 			tick_timer.start()
 		else:
+			ended.emit()
 			queue_free()

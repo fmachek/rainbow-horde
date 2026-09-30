@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://t1mvi664k7u4"]
+
+[ext_resource type="PackedScene" uid="uid://msttd670w4h6" path="res://scenes/game/attacks/dot_effects/damage_over_time_effect.tscn" id="1_nqybs"]
+[ext_resource type="PackedScene" uid="uid://dku473ays3bbv" path="res://scenes/game/attacks/dot_effects/fire/fire_dot_particles.tscn" id="2_3715y"]
+
+[node name="FlamethrowerFire" unique_id=1713154578 instance=ExtResource("1_nqybs")]
+effect_scene = ExtResource("2_3715y")
