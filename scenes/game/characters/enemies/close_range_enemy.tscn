@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://cnwemsbndgkit" path="res://scripts/game/characters/enemies/close_range_enemy.gd" id="2_8w33c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p4qk5"]
-radius = 28.0
+radius = 20.0
 
 [node name="CloseRangeEnemy" unique_id=1273195373 instance=ExtResource("1_fhg6d")]
 script = ExtResource("2_8w33c")
-damage_range = 28.0
+damage_range = 20.0
 damage_tick = 0.5
 base_attack_damage = 30
 adds_to_kill_count = true
