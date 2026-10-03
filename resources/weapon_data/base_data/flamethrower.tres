@@ -10,5 +10,5 @@ description = "Lights enemies on fire."
 rarity = 3
 icon = ExtResource("1_yuh2d")
 base_cooldown = 0.05
-base_damage = 30
+base_damage = 40
 metadata/_custom_type_script = "uid://cn7yr4y2x7fod"
