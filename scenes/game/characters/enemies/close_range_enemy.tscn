@@ -9,11 +9,12 @@ radius = 28.0
 [node name="CloseRangeEnemy" unique_id=1273195373 instance=ExtResource("1_fhg6d")]
 script = ExtResource("2_8w33c")
 damage_range = 28.0
-damage_tick = 0.2
-base_attack_damage = 20
+damage_tick = 0.5
+base_attack_damage = 30
 adds_to_kill_count = true
-base_max_health = 50
-movement_speed = 175.0
+base_max_health = 35
+base_damage = 50
+movement_speed = 165.0
 
 [node name="CriticalChance" parent="Stats" parent_id_path=PackedInt32Array(1107725295) index="2" unique_id=2133575546]
 value = 0

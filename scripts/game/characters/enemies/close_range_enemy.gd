@@ -20,7 +20,7 @@ func _ready() -> void:
 	super()
 	damage_range_changed.connect(_update_damage_area_radius)
 	damage_tick_changed.connect(_update_damage_wait_time)
-	started_damaging.connect(damage_tick_timer.start)
+	started_damaging.connect(_on_started_damaging)
 	stopped_damaging.connect(damage_tick_timer.stop)
 	_update_damage_area_radius(damage_range)
 	_update_damage_wait_time(damage_tick)
@@ -72,8 +72,17 @@ func _on_damage_area_body_entered(body: Node2D) -> void:
 	var character: Character = body
 	if character.team == team:
 		return
-	# Enemy found => start damaging
-	_is_damaging = true
+	if damage_tick_timer.is_stopped():
+		# Enemy found => start damaging
+		_is_damaging = true
+	else:
+		await damage_tick_timer.timeout
+		_is_damaging = true
+
+
+func _on_started_damaging() -> void:
+	deal_damage()
+	damage_tick_timer.start()
 
 
 func _update_damage_area_radius(new_radius: float) -> void:

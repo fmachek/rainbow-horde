@@ -7,7 +7,8 @@ const AttackColor = ColorArea.AttackColor
 const LIGHT_SCENE: PackedScene = preload(
 	"res://scenes/game/characters/enemies/enemy_spawn_light.tscn"
 )
-const SPAWNS_PER_LEVEL_INCREASE: int = 2
+const SPAWNS_PER_LEVEL_INCREASE: int = 3
+const LEVEL_INCREASE_ON_RUSH: int = 3
 
 @export var enemy_scene: PackedScene
 @export var first_base_spawn_time: float = 5.0
@@ -96,6 +97,7 @@ func _create_light(attack_color: AttackColor, increase_time: float) -> void:
 
 
 func _on_rush_started() -> void:
+	enemy_level += SPAWNS_PER_LEVEL_INCREASE
 	spawn_time = base_spawn_time / 2.0
 	spawn_time_variability = base_spawn_time_variability / 4.0
 
