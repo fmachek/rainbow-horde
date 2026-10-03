@@ -9,6 +9,9 @@ const WEAPON_REWARD_ELEMENT_SCENE: PackedScene = preload(
 const MODIFIER_REWARD_ELEMENT_SCENE: PackedScene = preload(
 	"res://scenes/ui/reward_selection/modifier_reward_element.tscn"
 )
+const XP_REWARD_ELEMENT_SCENE: PackedScene = preload(
+	"res://scenes/ui/reward_selection/xp_reward_element.tscn"
+)
 const INFO_LABEL_TEXT: String = "You get a reward every %d kills."
 
 var loaded_rewards: Array[Reward] = []
@@ -36,6 +39,8 @@ func load_option(option: Reward) -> void:
 		load_weapon_option(option)
 	elif option is ModifierReward:
 		load_modifier_option(option)
+	else:
+		load_xp_option(option)
 
 
 func load_weapon_option(option: WeaponReward) -> void:
@@ -50,6 +55,13 @@ func load_modifier_option(option: ModifierReward) -> void:
 	element.modifier_reward = option
 	reward_container.add_child(element)
 	element.selected.connect(select_reward.bind(option))
+
+
+func load_xp_option(option: Reward) -> void:
+	var element: XPRewardElement = XP_REWARD_ELEMENT_SCENE.instantiate()
+	element.reward = option
+	reward_container.add_child(element)
+	element.selected.connect(select_reward.bind(false, option))
 
 
 func select_reward(is_fallback: bool, reward: Reward) -> void:

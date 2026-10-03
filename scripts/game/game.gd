@@ -15,12 +15,11 @@ const Rarity = Weapon.Rarity
 const REWARD_KILL_REQ: int = 10
 const OPTIONS_PER_REWARD: int = 3
 const REWARD_AMOUNT: int = 1
-# Chance of ADDING a reward to the drop pool based on its rarity.
-const REWARD_RARITY_CHANCES: Dictionary[Rarity, float] = {
-	Rarity.COMMON: 100.0,
-	Rarity.UNCOMMON: 50.0,
-	Rarity.RARE: 25.0,
-	Rarity.EPIC: 12.5
+const XP_REWARDS: Dictionary[Rarity, Reward] = {
+	Rarity.COMMON: preload("uid://t0u3j48e5006"),
+	Rarity.UNCOMMON: preload("uid://dfslim0gsj07n"),
+	Rarity.RARE: preload("uid://bn33kmbnn1gf6"),
+	Rarity.EPIC: preload("uid://dfbwx4ykyoojk")
 }
 
 static var unlocked_weapons: Array[Weapon] = []
@@ -29,6 +28,12 @@ static var unlocked_unique_modifier_data: Array[WeaponModifierData] = []
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
+var reward_rarity_thresholds: Dictionary[Rarity, float] = {
+	Rarity.COMMON: 100.0,
+	Rarity.UNCOMMON: 30.0,
+	Rarity.RARE: 15.0,
+	Rarity.EPIC: 5.0
+}
 
 # Disabled when the player dies
 var _handles_pause_key: bool = true
@@ -85,11 +90,8 @@ func resume() -> void:
 
 
 func generate_rewards() -> void:
-	var reward_pool: Array[Reward]
-	for weapon_reward: WeaponReward in Weapon.WEAPON_REWARDS.values():
-		var chance: float = REWARD_RARITY_CHANCES[weapon_reward.rarity]
-		if randf_range(0.0, 100.0) < chance:
-			reward_pool.append(weapon_reward)
+	var reward_pool: Array[Reward] = []
+	reward_pool.append_array(Weapon.WEAPON_REWARDS.values())
 	var unlocked_weapon_names: Array[String] = []
 	for weapon: Weapon in unlocked_weapons:
 		unlocked_weapon_names.append(weapon.weapon_data.name)
@@ -101,37 +103,51 @@ func generate_rewards() -> void:
 				if modifier_data.is_unique:
 					if modifier_data in unlocked_unique_modifier_data:
 						continue
-				var chance: float = REWARD_RARITY_CHANCES[reward.rarity]
-				if randf_range(0.0, 100.0) < chance:
-					reward_pool.append(reward)
+				reward_pool.append(reward)
 	var selected_rewards: Array[Reward] = []
 	for i in range(OPTIONS_PER_REWARD):
 		if reward_pool.is_empty():
 			break
-		var reward: Reward = reward_pool.pick_random()
-		reward_pool.erase(reward)
-		selected_rewards.append(reward)
-		if reward is WeaponReward:
-			reward.base_damage_multiplier = 1.0 + (0.25 * (float(kill_count) / 20.0))
+		var rand: float = randf_range(0.0, 100.0)
+		var rarity_thresholds: Array[float] = reward_rarity_thresholds.values()
+		rarity_thresholds.sort()
+		for threshold: float in rarity_thresholds:
+			if rand < threshold or threshold == 100.0:
+				var rarity: Rarity = reward_rarity_thresholds.find_key(threshold)
+				var rarity_pool: Array[Reward] = []
+				for reward: Reward in reward_pool:
+					if reward.rarity == rarity:
+						rarity_pool.append(reward)
+				if not rarity_pool.is_empty():
+					var reward: Reward = rarity_pool.pick_random()
+					reward_pool.erase(reward)
+					selected_rewards.append(reward)
+					if reward is WeaponReward:
+						reward.base_damage_multiplier = 1.0 + (0.25 * (float(kill_count) / 20.0))
+				else:
+					# Fallback XP reward for the rarity (empty pool)
+					var fallback_reward: Reward = XP_REWARDS[rarity]
+					selected_rewards.append(fallback_reward)
+				break
 	if len(selected_rewards) > 0:
 		generated_reward_options.emit(selected_rewards)
 
 
 func give_reward(reward: Reward, is_fallback: bool) -> void:
 	if is_fallback:
-		var fallback_xp: int = reward.fallback_xp
-		player_character.level.current_xp += fallback_xp
+		give_xp_reward(reward)
 	elif reward is WeaponReward:
 		give_weapon_reward(reward)
 	elif reward is ModifierReward:
 		give_modifier_reward(reward)
+	else:
+		give_xp_reward(reward)
 
 
 func give_weapon_reward(reward: WeaponReward) -> void:
 	var weapon_data: WeaponData = reward.weapon_data
 	if is_weapon_unlocked(weapon_data):
-		var fallback_xp: int = reward.fallback_xp
-		player_character.level.current_xp += fallback_xp
+		give_xp_reward(reward)
 		return
 	var weapon_scene_uid: String = Weapon.WEAPON_SCENE_UIDS[weapon_data.name]
 	var weapon_scene: PackedScene = load(weapon_scene_uid)
@@ -156,6 +172,11 @@ func give_modifier_reward(reward: ModifierReward) -> void:
 			if modifier_data.is_unique:
 				unlocked_unique_modifier_data.append(modifier_data)
 			return
+
+
+func give_xp_reward(reward: Reward) -> void:
+	var xp: int = reward.fallback_xp
+	player_character.level.current_xp += xp
 
 
 func set_kill_count(new_count: int) -> void:

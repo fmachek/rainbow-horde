@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bndh1r6i4kyuu"]
+
+[ext_resource type="StyleBox" uid="uid://d30s3mnbh1uac" path="res://styles/rewards/reward_panel.tres" id="1_nubq0"]
+[ext_resource type="Script" uid="uid://k0gxbiy7bmfo" path="res://scripts/ui/reward_selection/xp_reward_element.gd" id="2_3rpmg"]
+
+[node name="XPRewardElement" type="PanelContainer" unique_id=1628787008]
+custom_minimum_size = Vector2(200, 350)
+custom_maximum_size = Vector2(200, 350)
+theme_override_styles/panel = ExtResource("1_nubq0")
+script = ExtResource("2_3rpmg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1579125211]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=238430587]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="XPLabel" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=1760258135]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "+100 XP"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1710104617]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SelectButton" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=847300194]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+disabled = true
+text = "Select"
+
+[node name="EnableTimer" type="Timer" parent="." unique_id=933789088]
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="VBoxContainer/ButtonContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="timeout" from="EnableTimer" to="." method="_on_enable_timer_timeout"]

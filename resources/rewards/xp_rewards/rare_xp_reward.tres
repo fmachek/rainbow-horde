@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Reward" format=3 uid="uid://bn33kmbnn1gf6"]
+
+[ext_resource type="Script" uid="uid://b1esdkcavv2fl" path="res://scripts/game/rewards/reward.gd" id="1_cv5dk"]
+
+[resource]
+script = ExtResource("1_cv5dk")
+fallback_xp = 200
+rarity = 2
+metadata/_custom_type_script = "uid://b1esdkcavv2fl"
