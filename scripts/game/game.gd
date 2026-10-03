@@ -112,7 +112,7 @@ func generate_rewards() -> void:
 		reward_pool.erase(reward)
 		selected_rewards.append(reward)
 		if reward is WeaponReward:
-			reward.base_damage_multiplier = 1.0 + (0.25 * (kill_count / 20))
+			reward.base_damage_multiplier = 1.0 + (0.25 * (float(kill_count) / 20.0))
 	if len(selected_rewards) > 0:
 		generated_reward_options.emit(selected_rewards)
 
