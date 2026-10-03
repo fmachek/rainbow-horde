@@ -49,7 +49,7 @@ func _physics_process(_delta: float):
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.is_action_pressed("shoot") and not _is_holding_shoot_input:
+		if event.is_action_pressed("shoot") and not _is_holding_shoot_input and weapon:
 			_is_holding_shoot_input = true
 			if is_instance_valid(weapon):
 				_update_weapon_direction()
