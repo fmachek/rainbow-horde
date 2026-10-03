@@ -8,10 +8,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4qk5"]
 size = Vector2(0, 0)
 
-[sub_resource type="Gradient" id="Gradient_p4qk5"]
-offsets = PackedFloat32Array(0, 0.26778242, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
-
 [node name="PlayerCharacter" unique_id=1273195373 instance=ExtResource("1_w8711")]
 collision_layer = 66
 collision_mask = 17
@@ -36,23 +32,7 @@ position = Vector2(-4.9471855e-06, -1.1920929e-06)
 scale = Vector2(0.16666663, 0.16666666)
 texture = ExtResource("3_wcipe")
 
-[node name="ColorParticles" type="CPUParticles2D" parent="." index="6" unique_id=300143644]
-position = Vector2(0, 28)
-emitting = false
-lifetime = 0.75
-local_coords = true
-emission_shape = 3
-emission_rect_extents = Vector2(30, 0)
-direction = Vector2(0, -1)
-spread = 0.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 50.0
-initial_velocity_max = 75.0
-scale_amount_min = 5.0
-scale_amount_max = 7.0
-color_ramp = SubResource("Gradient_p4qk5")
-
-[node name="Hand" type="Node2D" parent="." index="7" unique_id=328406787]
+[node name="Hand" type="Node2D" parent="." index="6" unique_id=328406787]
 position = Vector2(19, 13)
 
 [node name="Pistol" parent="Hand" index="0" unique_id=1459032403 node_paths=PackedStringArray("holder") instance=ExtResource("4_rax4d")]

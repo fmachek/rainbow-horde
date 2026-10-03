@@ -12,7 +12,6 @@ var attack_color := AttackColor.NONE: set = set_attack_color
 var _is_holding_shoot_input: bool = false
 
 @onready var color_detection_area: Area2D = get_node("ColorDetectionArea")
-@onready var color_particles: CPUParticles2D = get_node("ColorParticles")
 @onready var color_sprite: Sprite2D = get_node("ColorSprite")
 @onready var hand: Node2D = get_node("Hand")
 @onready var weapon: Weapon = hand.get_node("Pistol")
@@ -28,7 +27,6 @@ func _ready() -> void:
 	died.connect(SignalBus.player_died.emit)
 	critical_chance_changed.connect(_update_weapon_crit_chance)
 	attack_color_changed.connect(_update_weapon_attack_color)
-	attack_color_changed.connect(_update_color_particles)
 	attack_color_changed.connect(_update_color_sprite)
 	_update_weapon_crit_chance(crit_chance.value)
 	SignalBus.player_character_ready.emit(self)
@@ -95,16 +93,6 @@ func drop_weapon() -> void:
 func set_attack_color(new_color: AttackColor) -> void:
 	attack_color = new_color
 	attack_color_changed.emit(new_color)
-
-
-func _update_color_particles(new_attack_color: AttackColor) -> void:
-	if new_attack_color == AttackColor.NONE:
-		color_particles.color = Color.TRANSPARENT
-		color_particles.emitting = false
-		return
-	var particle_color: Color = ColorArea.SPRITE_COLORS[new_attack_color]
-	color_particles.color = particle_color
-	color_particles.emitting = true
 
 
 func _update_color_sprite(new_attack_color: AttackColor) -> void:
