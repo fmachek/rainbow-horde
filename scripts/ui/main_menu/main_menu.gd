@@ -4,6 +4,7 @@ extends Control
 @onready var start_button: Button = %StartButton
 @onready var exit_button: Button = %ExitButton
 @onready var version_label: Label = %VersionLabel
+@onready var pre_release_label: Label = %PreReleaseLabel
 
 
 func _ready() -> void:
@@ -15,9 +16,13 @@ func _ready() -> void:
 func update_version_label() -> void:
 	var version: String = ProjectSettings.get_setting("application/config/version")
 	if version == null or version.is_empty():
-		print("Game doesn't have its version set. Hiding version label.")
+		pre_release_label.queue_free()
 		version_label.queue_free()
 		return
 	var version_text: String = "v%s" % version
-	print("Game version is %s." % version_text)
 	version_label.text = version_text
+	
+	if version.begins_with("0"):
+		pre_release_label.show()
+	else:
+		pre_release_label.queue_free()
