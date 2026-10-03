@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://xvqou2a1tgfd" path="res://scripts/ui/in_game/in_game_ui.gd" id="1_lgida"]
 [ext_resource type="Script" uid="uid://b7lr0pdhcww0q" path="res://scripts/ui/in_game/kill_count_label.gd" id="1_uyty4"]
 [ext_resource type="Script" uid="uid://dvgwqy27bxs2q" path="res://scripts/ui/in_game/area_swap_time_label.gd" id="2_4db6k"]
-[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="3_eeonk"]
 [ext_resource type="Script" uid="uid://8ja2y7mchkfg" path="res://scripts/ui/in_game/area_configuration_container.gd" id="3_qvqbd"]
 [ext_resource type="Texture2D" uid="uid://dmbse4gqg33g2" path="res://assets/ui/icons/mouse_left_outline.png" id="5_3nhwc"]
+[ext_resource type="Texture2D" uid="uid://56qe47im6hg7" path="res://assets/ui/icons/circle.png" id="5_kgkpg"]
 [ext_resource type="Texture2D" uid="uid://dci3unmcbafff" path="res://assets/ui/icons/mouse_scroll_outline.png" id="6_5y6qm"]
 [ext_resource type="PackedScene" uid="uid://iq52o46dfo2j" path="res://scenes/ui/in_game/xp_bar.tscn" id="7_ndrpu"]
 [ext_resource type="Script" uid="uid://fb0djrjxeepb" path="res://scripts/ui/in_game/level_container.gd" id="7_pfisd"]
@@ -108,37 +108,40 @@ theme_override_font_sizes/font_size = 16
 text = "Next zones:"
 horizontal_alignment = 1
 
-[node name="RectContainer" type="HBoxContainer" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer" unique_id=1126032470]
+[node name="RectContainer" type="GridContainer" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer" unique_id=2032463783]
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
-alignment = 1
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 2
 
 [node name="ZoneRect1" type="TextureRect" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer/RectContainer" unique_id=2019236326]
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("3_eeonk")
+texture = ExtResource("5_kgkpg")
 expand_mode = 3
 
 [node name="ZoneRect2" type="TextureRect" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer/RectContainer" unique_id=1872928794]
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("3_eeonk")
+texture = ExtResource("5_kgkpg")
 expand_mode = 3
 
 [node name="ZoneRect3" type="TextureRect" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer/RectContainer" unique_id=95889514]
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("3_eeonk")
+texture = ExtResource("5_kgkpg")
 expand_mode = 3
 
 [node name="ZoneRect4" type="TextureRect" parent="MarginContainer/TopCenterContainer/AreaConfigurationContainer/RectContainer" unique_id=736697575]
-custom_minimum_size = Vector2(16, 16)
+custom_minimum_size = Vector2(12, 12)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("3_eeonk")
+texture = ExtResource("5_kgkpg")
 expand_mode = 3
 
 [node name="BottomRightContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1786382411]

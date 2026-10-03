@@ -4,7 +4,7 @@ extends VBoxContainer
 const AttackColor = ColorArea.AttackColor
 const RECT_ALPHA: float = 0.5
 
-@onready var rect_container: HBoxContainer = get_node("RectContainer")
+@onready var rect_container: GridContainer = get_node("RectContainer")
 @onready var zone_rect_1: TextureRect = rect_container.get_node("ZoneRect1")
 @onready var zone_rect_2: TextureRect = rect_container.get_node("ZoneRect2")
 @onready var zone_rect_3: TextureRect = rect_container.get_node("ZoneRect3")
