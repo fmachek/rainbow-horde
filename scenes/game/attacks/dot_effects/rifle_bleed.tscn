@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d2cm83m050scw"]
+
+[ext_resource type="PackedScene" uid="uid://msttd670w4h6" path="res://scenes/game/attacks/dot_effects/damage_over_time_effect.tscn" id="1_7ga6e"]
+
+[node name="RifleBleed" unique_id=1713154578 instance=ExtResource("1_7ga6e")]
+damage_per_tick = 2

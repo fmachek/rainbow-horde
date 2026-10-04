@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://bpdci42xo50mt"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_qss2i"]
+[ext_resource type="Resource" uid="uid://bkaxte2riyfyj" path="res://resources/weapon_data/base_data/rifle.tres" id="2_lihf2"]
+
+[resource]
+script = ExtResource("1_qss2i")
+target_weapon_data = ExtResource("2_lihf2")
+variable_modifications = Dictionary[String, float]({
+"cooldown": -0.1
+})
+modifier_scene_uid = "uid://dqj5anjiqgb68"
+is_unique = true
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

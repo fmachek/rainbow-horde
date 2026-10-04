@@ -27,6 +27,7 @@ const OUTSIDE_RANGE_MODULATE: Color = Color(0.844, 0.384, 0.311, 1.0)
 
 const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
 	"Pistol": "uid://cvcvav5ijhmv0",
+	"Rifle": "uid://rtdqfgrxepvw",
 	"Shotgun": "uid://cwo4su5koaldv",
 	"Rocket Launcher": "uid://ole6sglvmt68",
 	"Flamethrower": "uid://otcylbmbfw58"
@@ -34,6 +35,7 @@ const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
 
 const WEAPON_DATA: Dictionary[String, WeaponData] = {
 	"Pistol": preload("res://resources/weapon_data/base_data/pistol.tres"),
+	"Rifle": preload("res://resources/weapon_data/base_data/rifle.tres"),
 	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres"),
 	"Rocket Launcher": preload("res://resources/weapon_data/base_data/rocket_launcher.tres"),
 	"Flamethrower": preload("res://resources/weapon_data/base_data/flamethrower.tres")
@@ -41,6 +43,7 @@ const WEAPON_DATA: Dictionary[String, WeaponData] = {
 
 const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 	"Pistol": preload("res://resources/rewards/weapon_rewards/pistol_reward.tres"),
+	"Rifle": preload("res://resources/rewards/weapon_rewards/rifle_reward.tres"),
 	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres"),
 	"Rocket Launcher": preload("res://resources/rewards/weapon_rewards/rocket_launcher_reward.tres"),
 	"Flamethrower": preload("res://resources/rewards/weapon_rewards/flamethrower_reward.tres")
@@ -75,6 +78,7 @@ var is_on_cooldown: bool = false: set = set_is_on_cooldown
 
 var _mouse_hovering: bool = false
 var _player_within_range: bool = false
+var _is_firing: bool = false
 
 #region onready variables
 @onready var modifiers: Node = get_node("Modifiers")
@@ -103,11 +107,13 @@ func _ready() -> void:
 
 
 func fire() -> bool:
-	if is_on_cooldown:
+	if is_on_cooldown or _is_firing:
 		return false
-	is_on_cooldown = true
-	_perform_action()
+	_is_firing = true
+	await _perform_action()
 	fired.emit()
+	_is_firing = false
+	is_on_cooldown = true
 	return true
 
 

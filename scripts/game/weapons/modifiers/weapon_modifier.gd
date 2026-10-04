@@ -9,6 +9,16 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://dvmwjd5mqtlb6"), # cooldown decrease
 		preload("uid://cxjt0tdgy7uv") # bleed
 	],
+	"Rifle": [
+		preload("uid://bx0d4a3xkamvc"), # damage
+		preload("uid://biir88dj23qer"), # fire rate
+		preload("uid://brhjoegaqoh22"), # projectile speed
+		preload("uid://y18rf8m77yy8"), # pierce
+		preload("uid://gybn8gpkpx3l"), # cooldown decrease
+		preload("uid://mgwbhy1bv3ch"), # bleed
+		preload("uid://e083d1nhafk3"), # spread decrease
+		preload("uid://hw4a2y6j04gl") # projectile amount
+	],
 	"Shotgun": [
 		preload("uid://dhnyet7jf3ih3"), # damage
 		preload("uid://djmfqvqmjj5kp"), # projectile amount + spread,

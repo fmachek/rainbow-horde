@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://imyvxy3oatbq"]
+
+[ext_resource type="Script" uid="uid://djygb33weh3rt" path="res://scripts/game/attacks/projectiles/listeners/projectile_dot_listener.gd" id="1_s1ltk"]
+[ext_resource type="PackedScene" uid="uid://d2cm83m050scw" path="res://scenes/game/attacks/dot_effects/rifle_bleed.tscn" id="2_2p24u"]
+
+[node name="RifleProjectileBleedListener" type="Node" unique_id=265288729]
+script = ExtResource("1_s1ltk")
+dot_scene = ExtResource("2_2p24u")
+metadata/_custom_type_script = "uid://djygb33weh3rt"

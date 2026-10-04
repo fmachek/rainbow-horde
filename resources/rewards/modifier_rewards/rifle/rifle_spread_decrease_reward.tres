@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://e083d1nhafk3"]
+
+[ext_resource type="Resource" uid="uid://ecq6pcqc5eu7" path="res://resources/weapon_modifier_data/rifle/rifle_spread_decrease.tres" id="1_3onnw"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_u8m1a"]
+
+[resource]
+script = ExtResource("1_u8m1a")
+modifier_data = ExtResource("1_3onnw")
+fallback_xp = 150
+rarity = 2
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

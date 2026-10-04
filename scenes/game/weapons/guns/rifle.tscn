@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://rtdqfgrxepvw"]
+
+[ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_l3378"]
+[ext_resource type="Script" uid="uid://dnlmqndloh5kd" path="res://scripts/game/weapons/guns/rifle.gd" id="2_b8kd1"]
+[ext_resource type="Resource" uid="uid://cg5hugc0b38n0" path="res://resources/weapon_data/gun_data/rifle.tres" id="2_tkgbp"]
+[ext_resource type="PackedScene" uid="uid://dkyylpm8euh04" path="res://scenes/game/attacks/projectiles/basic_projectile.tscn" id="3_b8kd1"]
+[ext_resource type="Resource" uid="uid://bkaxte2riyfyj" path="res://resources/weapon_data/base_data/rifle.tres" id="4_5uu6x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew3wh"]
+resource_local_to_scene = true
+bg_color = Color(0, 0.69411767, 0, 1)
+
+[node name="Rifle" unique_id=1459032403 instance=ExtResource("1_l3378")]
+script = ExtResource("2_b8kd1")
+fire_rate = 10
+gun_data = ExtResource("2_tkgbp")
+projectile_scene = ExtResource("3_b8kd1")
+weapon_data = ExtResource("4_5uu6x")
+
+[node name="Sprite2D" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="1" unique_id=267861727]
+modulate = Color(0.78039217, 0.78039217, 0.78039217, 1)
+position = Vector2(0, 0)
+scale = Vector2(0.68, 0.39999998)
+
+[node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
+theme_override_styles/fill = SubResource("StyleBoxFlat_ew3wh")
+
+[node name="FireTimer" type="Timer" parent="." index="7" unique_id=1866484285]
+
+[connection signal="holder_changed" from="." to="." method="_on_holder_changed"]
