@@ -10,7 +10,7 @@ const LIGHT_SCENE: PackedScene = preload(
 const SPAWNS_PER_LEVEL_INCREASE: int = 3
 const LEVEL_INCREASE_ON_RUSH: int = 3
 
-@export var enemy_scene: PackedScene
+@export var enemy_scenes: Array[PackedScene]
 @export var first_base_spawn_time: float = 5.0
 @export var first_spawn_time_variability: float = 4.0
 @export var base_spawn_time: float = 10.0
@@ -37,6 +37,7 @@ func _ready() -> void:
 
 
 func spawn_enemy() -> void:
+	var enemy_scene: PackedScene = enemy_scenes.pick_random()
 	var enemy: Enemy = enemy_scene.instantiate()
 	(func(): enemy.level.current_level = enemy_level).call_deferred()
 	enemy.global_position = global_position

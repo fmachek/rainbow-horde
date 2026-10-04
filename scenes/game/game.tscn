@@ -13,7 +13,9 @@
 [ext_resource type="Script" uid="uid://dnkir1diy5j4h" path="res://scripts/game/worlds/color_area_manager.gd" id="8_5jirj"]
 [ext_resource type="PackedScene" uid="uid://dm6llca2si57c" path="res://scenes/game/world/color_area.tscn" id="8_kp23o"]
 [ext_resource type="PackedScene" uid="uid://drtd44r52odj7" path="res://scenes/game/characters/enemies/enemy_spawner.tscn" id="11_5jirj"]
-[ext_resource type="PackedScene" uid="uid://spvhewulwyu3" path="res://scenes/game/characters/enemies/close_range_enemy.tscn" id="12_vaxfo"]
+[ext_resource type="PackedScene" uid="uid://spvhewulwyu3" path="res://scenes/game/characters/enemies/close_range_enemies/close_range_enemy.tscn" id="12_vaxfo"]
+[ext_resource type="PackedScene" uid="uid://c066d4pw4icsi" path="res://scenes/game/characters/enemies/close_range_enemies/fast_close_range_enemy.tscn" id="14_3xj4h"]
+[ext_resource type="PackedScene" uid="uid://brvqg3yri5ikx" path="res://scenes/game/characters/enemies/close_range_enemies/tanky_close_range_enemy.tscn" id="15_5v6r0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87uf6"]
 texture = ExtResource("5_bdhmt")
@@ -169,25 +171,25 @@ shape = SubResource("RectangleShape2D_vaxfo")
 
 [node name="EnemySpawner" parent="World/EnemySpawners" unique_id=505931251 instance=ExtResource("11_5jirj")]
 position = Vector2(-144, 324)
-enemy_scene = ExtResource("12_vaxfo")
+enemy_scenes = Array[PackedScene]([ExtResource("12_vaxfo"), ExtResource("14_3xj4h"), ExtResource("15_5v6r0")])
 base_spawn_time = 8.0
 
 [node name="EnemySpawner2" parent="World/EnemySpawners" unique_id=1342670273 instance=ExtResource("11_5jirj")]
 position = Vector2(1296, 324)
 rotation = 3.1415927
-enemy_scene = ExtResource("12_vaxfo")
+enemy_scenes = Array[PackedScene]([ExtResource("12_vaxfo"), ExtResource("14_3xj4h"), ExtResource("15_5v6r0")])
 base_spawn_time = 8.0
 
 [node name="EnemySpawner3" parent="World/EnemySpawners" unique_id=1889583704 instance=ExtResource("11_5jirj")]
 position = Vector2(576, -140)
 rotation = 1.5707964
-enemy_scene = ExtResource("12_vaxfo")
+enemy_scenes = Array[PackedScene]([ExtResource("12_vaxfo"), ExtResource("14_3xj4h"), ExtResource("15_5v6r0")])
 base_spawn_time = 8.0
 
 [node name="EnemySpawner4" parent="World/EnemySpawners" unique_id=1356827287 instance=ExtResource("11_5jirj")]
 position = Vector2(576, 788)
 rotation = -1.5707964
-enemy_scene = ExtResource("12_vaxfo")
+enemy_scenes = Array[PackedScene]([ExtResource("12_vaxfo"), ExtResource("14_3xj4h"), ExtResource("15_5v6r0")])
 base_spawn_time = 8.0
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="World" unique_id=1140968909]
