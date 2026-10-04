@@ -62,3 +62,12 @@ func fire_projectile_cone(amount: int, spread_angle: float, direction: Vector2) 
 		var projectile: Projectile = fire_projectile(dir)
 		projectiles.append(projectile)
 	return projectiles
+
+
+func fire_inaccurate_projectile(inaccuracy_spread: float, direction: Vector2) -> Projectile:
+	var random_angle: float = randf_range(
+		-inaccuracy_spread / 2,
+		inaccuracy_spread / 2
+	)
+	var proj_direction: Vector2 = direction.rotated(deg_to_rad(random_angle))
+	return fire_projectile(proj_direction)
