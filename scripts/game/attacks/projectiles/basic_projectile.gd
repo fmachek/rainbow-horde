@@ -1,7 +1,5 @@
 class_name BasicProjectile
 extends Projectile
-## Represents a type of [Projectile] which deals damage to [Character]s on hit and
-## explodes upon hitting a [TileMapLayer].
 
 
 func _ready() -> void:

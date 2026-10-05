@@ -70,13 +70,6 @@ func randomize_spawn_time() -> void:
 	spawn_timer.wait_time = new_spawn_time
 
 
-func _on_spawn_timer_timeout() -> void:
-	if not _has_triggered:
-		_has_triggered = true
-	randomize_spawn_time()
-	spawn_timer.start()
-
-
 func _pick_random_color() -> AttackColor:
 	var usable_colors: Array[AttackColor] = [
 		AttackColor.RED,
@@ -95,6 +88,13 @@ func _create_light(attack_color: AttackColor, increase_time: float) -> void:
 	add_child(light)
 	(func(): light.global_position = global_position).call_deferred()
 	light.play_tweens(increase_time)
+
+
+func _on_spawn_timer_timeout() -> void:
+	if not _has_triggered:
+		_has_triggered = true
+	randomize_spawn_time()
+	spawn_timer.start()
 
 
 func _on_rush_started() -> void:

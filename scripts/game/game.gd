@@ -11,6 +11,7 @@ signal generated_reward_options(options: Array[Reward])
 signal unlocked_weapon(weapon: Weapon)
 #endregion
 
+#region constants
 const Rarity = Weapon.Rarity
 const REWARD_KILL_REQ: int = 10
 const OPTIONS_PER_REWARD: int = 3
@@ -21,10 +22,13 @@ const XP_REWARDS: Dictionary[Rarity, Reward] = {
 	Rarity.RARE: preload("uid://bn33kmbnn1gf6"),
 	Rarity.EPIC: preload("uid://dfbwx4ykyoojk")
 }
+#endregion
 
+#region static vars
 static var unlocked_weapons: Array[Weapon] = []
 static var unlocked_modifiers: Array[WeaponModifier] = []
 static var unlocked_unique_modifier_data: Array[WeaponModifierData] = []
+#endregion
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
@@ -89,6 +93,7 @@ func resume() -> void:
 	resumed_game.emit()
 
 
+# This method could probably be split up...
 func generate_rewards() -> void:
 	var reward_pool: Array[Reward] = []
 	reward_pool.append_array(Weapon.WEAPON_REWARDS.values())

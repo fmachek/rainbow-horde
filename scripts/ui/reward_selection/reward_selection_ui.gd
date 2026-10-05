@@ -3,6 +3,7 @@ extends Control
 signal accepted_rewards()
 signal selected_reward(reward: Reward, is_fallback: bool)
 
+#region constants
 const WEAPON_REWARD_ELEMENT_SCENE: PackedScene = preload(
 	"res://scenes/ui/reward_selection/weapon_reward_element.tscn"
 )
@@ -13,6 +14,7 @@ const XP_REWARD_ELEMENT_SCENE: PackedScene = preload(
 	"res://scenes/ui/reward_selection/xp_reward_element.tscn"
 )
 const INFO_LABEL_TEXT: String = "You get a reward every %d kills."
+#endregion
 
 var loaded_rewards: Array[Reward] = []
 

@@ -4,10 +4,10 @@ extends Node
 var projectile: Projectile
 
 
-func connect_to_projectile(projectile: Projectile) -> void:
-	self.projectile = projectile
-	projectile.add_child(self)
-	start_listening(projectile)
+func connect_to_projectile(proj: Projectile) -> void:
+	self.projectile = proj
+	proj.add_child(self)
+	start_listening(proj)
 
 
-@abstract func start_listening(projectile: Projectile) -> void
+@abstract func start_listening(proj: Projectile) -> void

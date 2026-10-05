@@ -3,15 +3,16 @@ extends PanelContainer
 
 signal selected(is_fallback: bool)
 
+#region constants
 const FALLBACK_TEXT: String = "You already own this weapon. You can only salvage " + \
 		"it for %d XP."
 const DAMAGE_TEXT: String = "Base damage: %d"
 const COOLDOWN_TEXT: String = "Cooldown: %0.2f sec"
 const BONUS_DAMAGE_TEXT: String = "Original base damage was %d." + \
 		" %d damage was added based on your kill count."
+#endregion
 
 var weapon_reward: WeaponReward
-
 var can_select: bool = true
 
 #region onready variables

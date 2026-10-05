@@ -1,65 +1,30 @@
 class_name Projectile
 extends Node2D
-## Represents a projectile which travels in a direction.
-##
-## The projectile travels in a [member direction] at a certain [member speed].
-## When a body enters the projectile's [Area2D], the [signal hit_character] or
-## [signal hit_tile_map] signal is emitted, based on the type of body.[br][br]
-## The class contains the [method deal_damage] method. However, nothing triggers
-## it by default. The signals must be connected to it in specific projectile classes
-## extending this one. This allows the specific projectiles to have different behavior.
-## Perhaps not all projectiles should deal damage. The signals can also be connected to
-## other methods, for example [method explode].[br][br]
-## When creating a projectile, these properties should be set to ensure it behaves
-## correctly: [member team], [member speed], [member damage], [member crit_chance],
-## [member direction] and [member size].
 
 #region signals
-## Emitted when [member size] changes.
 signal size_changed(new_size: Vector2)
-## Emitted when [member speed] changes.
 signal speed_changed(new_speed: float)
-## Emitted when [member direction] changes.
 signal direction_changed(new_direction: Vector2)
-## Emitted when [member damage] changes.
 signal damage_changed(new_damage: int)
-## Emitted when [member crit_chance] changes.
 signal crit_chance_changed(new_chance: int)
-## Emitted when a [Character] collision is detected.
 signal hit_character(character: Character)
-## Emitted when a [TileMap] collision is detected.
 signal hit_tile_map(tile_map: TileMap)
-## Emitted when [member is_active] is set to [code]true[/code].
 signal became_active()
-## Emitted when [member is_active] is set to [code]false[/code].
 signal became_inactive()
-## Emitted when exploding.
 signal exploded()
 signal _current_collisions_changed(new_amount: int)
 #endregion
 
 #region variables
-## Says if the projectile is active. If a projectile is inactive, it can no longer
-## deal damage, travel etc.
 var is_active: bool = true: set = set_active
-## This variable should be set to a [enum Character.Team] based on which teams
-## can be hit. For example, if the player fires a projectile, this variable should be
-## set to [enum Character.Team.PLAYER]. In this case, all other teams could be hit.
 var team: Character.Team = Character.Team.ENEMY
 var attack_color := ColorArea.AttackColor.NONE
-## Travel speed of the projectile, cannot be negative.
 var speed: float = 1000.0: set = set_speed
-## Damage dealt by the projectile, cannot be negative.
 var damage: int = 20.0: set = set_damage
 var damage_multiplier: float = 1.0
-## Chance to deal critical damage, cannot be negative.
 var crit_chance: int = 5: set = set_crit_chance
-## Direction in which the projectile is traveling.
 var direction: Vector2 = Vector2(0, 1): set = set_direction
-## Size of the projectile. When it changes, the [CollisionShape2D] shape is
-## updated to match it.
 var size: Vector2 = Vector2(24, 10): set = set_size
-## Amount of [Character] collisions the projectile can handle before exploding.
 var max_collisions: int = 1
 
 var _current_collisions: int = 0: set = _set_current_collisions
@@ -88,7 +53,6 @@ func _physics_process(delta: float) -> void:
 		global_position += direction * speed * delta
 
 
-## Deals damage to a [Character].
 func deal_damage(character: Character) -> void:
 	if not is_active:
 		return
@@ -98,7 +62,6 @@ func deal_damage(character: Character) -> void:
 	character.take_damage(final_damage, crit_chance)
 
 
-## Explodes, becoming inactive and emitting [signal exploded].
 func explode() -> void:
 	if not is_active:
 		return
@@ -110,7 +73,6 @@ func explode() -> void:
 	queue_free()
 
 
-## Makes the [Area2D] unmonitorable and stops it from monitoring.
 func disable_area() -> void:
 	if not is_instance_valid(_area):
 		return

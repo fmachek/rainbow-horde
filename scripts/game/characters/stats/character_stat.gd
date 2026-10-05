@@ -1,25 +1,13 @@
 class_name CharacterStat
 extends Node
-## Represents a [Character]'s stat, which has a minimum, maximum and
-## current value.
-##
-## [member value] cannot be lower than [member minimum] or higher than
-## [member maximum].
 
-## Emitted when [member minimum] changes.
 signal minimum_changed(new_min: int)
-## Emitted when [member maximum] changes.
 signal maximum_changed(new_max: int)
-## Emitted when [member value] changes.
 signal value_changed(new_value: int)
 
-## Name of the stat.
 @export var stat_name: String = "Stat"
-## The stat cannot be lower than this value.
 @export var minimum: int = 0: set = set_minimum
-## The stat cannot exceed this value.
 @export var maximum: int = 100: set = set_maximum
-## Current value.
 @export var value: int: set = set_value
 
 

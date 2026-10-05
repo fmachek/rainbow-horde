@@ -1,7 +1,7 @@
 class_name Rifle
 extends Gun
 
-@export var fire_rate: int
+@export var fire_rate: int = 1
 
 @onready var fire_timer: Timer = $FireTimer
 
