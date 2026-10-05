@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c3ou1xcw7wcok" path="res://scenes/game/attacks/projectiles/projectile.tscn" id="1_lq6cc"]
 [ext_resource type="Script" uid="uid://cp76xenvngmds" path="res://scripts/game/attacks/projectiles/rocket/rocket.gd" id="2_sv8pw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lq6cc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji2ks"]
 size = Vector2(46, 20)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p4qk5"]
@@ -12,14 +12,13 @@ radius = 50.0
 
 [node name="Rocket" unique_id=1152262824 instance=ExtResource("1_lq6cc")]
 script = ExtResource("2_sv8pw")
-size = Vector2(46, 20)
 
 [node name="Sprite2D" parent="." index="0" unique_id=2127531805]
 position = Vector2(-1.1920929e-06, -3.5762787e-07)
 scale = Vector2(0.91999996, 0.39999995)
 
-[node name="ShapeCast2D" parent="." index="1" unique_id=1880067524]
-shape = SubResource("RectangleShape2D_lq6cc")
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1844788634) index="0" unique_id=612950604]
+shape = SubResource("RectangleShape2D_ji2ks")
 
 [node name="ExplosionArea" type="Area2D" parent="." index="2" unique_id=938801706]
 collision_layer = 0

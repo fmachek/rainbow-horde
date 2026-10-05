@@ -1,31 +1,65 @@
 class_name Projectile
 extends Node2D
+## Represents a projectile which travels in a direction.
+##
+## The projectile travels in a [member direction] at a certain [member speed].
+## When a body enters the projectile's [Area2D], the [signal hit_character] or
+## [signal hit_tile_map] signal is emitted, based on the type of body.[br][br]
+## The class contains the [method deal_damage] method. However, nothing triggers
+## it by default. The signals must be connected to it in specific projectile classes
+## extending this one. This allows the specific projectiles to have different behavior.
+## Perhaps not all projectiles should deal damage. The signals can also be connected to
+## other methods, for example [method explode].[br][br]
+## When creating a projectile, these properties should be set to ensure it behaves
+## correctly: [member team], [member speed], [member damage], [member crit_chance],
+## [member direction] and [member size].
 
 #region signals
+## Emitted when [member size] changes.
 signal size_changed(new_size: Vector2)
+## Emitted when [member speed] changes.
 signal speed_changed(new_speed: float)
+## Emitted when [member direction] changes.
 signal direction_changed(new_direction: Vector2)
+## Emitted when [member damage] changes.
 signal damage_changed(new_damage: int)
+## Emitted when [member crit_chance] changes.
 signal crit_chance_changed(new_chance: int)
+## Emitted when a [Character] collision is detected.
 signal hit_character(character: Character)
+## Emitted when a [TileMap] collision is detected.
 signal hit_tile_map(tile_map: TileMap)
+## Emitted when [member is_active] is set to [code]true[/code].
 signal became_active()
+## Emitted when [member is_active] is set to [code]false[/code].
 signal became_inactive()
+## Emitted when exploding.
 signal exploded()
 signal _current_collisions_changed(new_amount: int)
 #endregion
 
 #region variables
-@export var size: Vector2 = Vector2(24, 10): set = set_size
-
+## Says if the projectile is active. If a projectile is inactive, it can no longer
+## deal damage, travel etc.
 var is_active: bool = true: set = set_active
+## This variable should be set to a [enum Character.Team] based on which teams
+## can be hit. For example, if the player fires a projectile, this variable should be
+## set to [enum Character.Team.PLAYER]. In this case, all other teams could be hit.
 var team: Character.Team = Character.Team.ENEMY
 var attack_color := ColorArea.AttackColor.NONE
+## Travel speed of the projectile, cannot be negative.
 var speed: float = 1000.0: set = set_speed
+## Damage dealt by the projectile, cannot be negative.
 var damage: int = 20.0: set = set_damage
 var damage_multiplier: float = 1.0
+## Chance to deal critical damage, cannot be negative.
 var crit_chance: int = 5: set = set_crit_chance
+## Direction in which the projectile is traveling.
 var direction: Vector2 = Vector2(0, 1): set = set_direction
+## Size of the projectile. When it changes, the [CollisionShape2D] shape is
+## updated to match it.
+var size: Vector2 = Vector2(24, 10): set = set_size
+## Amount of [Character] collisions the projectile can handle before exploding.
 var max_collisions: int = 1
 
 var _current_collisions: int = 0: set = _set_current_collisions
@@ -33,14 +67,16 @@ var _can_deal_damage: bool = true
 var _characters_hit: Array[Character]
 #endregion
 
+@onready var _area: Area2D = get_node("Area2D")
+@onready var _col_shape: CollisionShape2D = _area.get_node("CollisionShape2D")
 @onready var _sprite: Sprite2D = get_node("Sprite2D")
-@onready var _shape_cast: ShapeCast2D = get_node("ShapeCast2D")
 
 
 func _ready() -> void:
 	size_changed.connect(_update_shape)
 	direction_changed.connect(func(dir: Vector2): look_at(global_position + dir))
-	exploded.connect(disable_shape_cast)
+	_area.body_entered.connect(_on_body_entered)
+	exploded.connect(disable_area.call_deferred)
 	_current_collisions_changed.connect(_on_current_collisions_changed)
 	_update_shape(size)
 	look_at(global_position + direction)
@@ -49,21 +85,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_active:
-		var target_pos: Vector2 = position + direction * speed * delta
-		_shape_cast.target_position = _shape_cast.to_local(target_pos)
-		_shape_cast.force_shapecast_update()
-		if _shape_cast.is_colliding():
-			var collider = _shape_cast.get_collider(0)
-			if collider is Character:
-				var handled: bool = _handle_character_hit(collider)
-				if handled:
-					return
-			elif collider is TileMapLayer:
-				_handle_tile_map_hit(collider)
-				return
-		position = target_pos
+		global_position += direction * speed * delta
 
 
+## Deals damage to a [Character].
 func deal_damage(character: Character) -> void:
 	if not is_active:
 		return
@@ -73,6 +98,7 @@ func deal_damage(character: Character) -> void:
 	character.take_damage(final_damage, crit_chance)
 
 
+## Explodes, becoming inactive and emitting [signal exploded].
 func explode() -> void:
 	if not is_active:
 		return
@@ -84,10 +110,12 @@ func explode() -> void:
 	queue_free()
 
 
-func disable_shape_cast() -> void:
-	if not is_instance_valid(_shape_cast):
+## Makes the [Area2D] unmonitorable and stops it from monitoring.
+func disable_area() -> void:
+	if not is_instance_valid(_area):
 		return
-	_shape_cast.enabled = false
+	_area.monitorable = false
+	_area.monitoring = false
 
 
 #region setters
@@ -141,13 +169,13 @@ func _set_current_collisions(new_amount: int) -> void:
 
 
 func _update_shape(new_shape_size: Vector2) -> void:
-	if not is_instance_valid(_shape_cast):
+	if not is_instance_valid(_col_shape):
 		return
-	if not _shape_cast.shape:
+	if not _col_shape.shape:
 		return
-	if not _shape_cast.shape is RectangleShape2D:
-		_shape_cast.shape = RectangleShape2D.new()
-	var shape: RectangleShape2D = _shape_cast.shape
+	if not _col_shape.shape is RectangleShape2D:
+		_col_shape.shape = RectangleShape2D.new()
+	var shape: RectangleShape2D = _col_shape.shape
 	shape.size = new_shape_size
 
 
@@ -161,22 +189,21 @@ func _on_body_entered(body: Node2D) -> void:
 		_handle_tile_map_hit(body)
 
 
-func _handle_character_hit(character: Character) -> bool:
+func _handle_character_hit(character: Character) -> void:
 	if not is_active:
-		return false
+		return
 	if team == character.team:
-		return false
+		return
 	if _current_collisions == max_collisions:
-		return false
+		return
 	if character in _characters_hit:
-		return false
+		return
 	if character is Enemy:
 		if attack_color != character.receiving_attack_color:
-			return false
+			return
 	_characters_hit.append(character)
 	hit_character.emit(character)
 	_current_collisions += 1
-	return true
 
 
 func _handle_tile_map_hit(tile_map: TileMapLayer) -> void:
