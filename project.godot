@@ -16,13 +16,14 @@ run/main_scene="uid://djpnaggp7ti2i"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
-config/icon="uid://dw4253xvyqqw7"
+config/icon="uid://c8gdf2jwxhajp"
 config/windows_native_icon="res://assets/icons/icon.ico"
 
 [autoload]
 
 GameManager="*uid://c065vwjjyr164"
 SignalBus="*uid://hy4biblbsdu8"
+IconManager="*uid://cacqbagoeschv"
 
 [debug]
 
