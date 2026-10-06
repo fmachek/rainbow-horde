@@ -1,35 +1,32 @@
 [gd_scene format=3 uid="uid://c066d4pw4icsi"]
 
 [ext_resource type="PackedScene" uid="uid://spvhewulwyu3" path="res://scenes/game/characters/enemies/close_range_enemies/close_range_enemy.tscn" id="1_th4e5"]
-[ext_resource type="Script" uid="uid://b4l3qtpdkw6p7" path="res://scripts/game/characters/stats/character_stat.gd" id="2_v0rkl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0rkl"]
-size = Vector2(30, 30)
+size = Vector2(34, 34)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5oitb"]
-radius = 15.0
+radius = 17.0
 
 [node name="FastCloseRangeEnemy" unique_id=1273195373 instance=ExtResource("1_th4e5")]
-damage_range = 15.0
+damage_range = 17.0
 base_max_health = 20
-movement_speed = 200.0
-
-[node name="CriticalChance" parent="Stats" parent_id_path=PackedInt32Array(1107725295) index="2" unique_id=2133575546]
-script = ExtResource("2_v0rkl")
+base_damage = 25
+movement_speed = 190.0
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1236890807]
 shape = SubResource("RectangleShape2D_v0rkl")
 
 [node name="Sprite2D" parent="." index="3" unique_id=1161878549]
-position = Vector2(7.1525574e-07, 7.1525574e-07)
-scale = Vector2(0.59999996, 0.59999996)
+position = Vector2(-8.34465e-07, -1.9669533e-06)
+scale = Vector2(0.67999995, 0.67999995)
 
 [node name="CollisionShape2D" parent="DamageArea" parent_id_path=PackedInt32Array(1900344700) index="0" unique_id=372439896]
 shape = SubResource("CircleShape2D_5oitb")
 
 [node name="InfoContainer" parent="." index="8" unique_id=109922390]
-offset_top = 16.0
-offset_bottom = 33.0
+offset_top = 18.0
+offset_bottom = 35.0
 
 [node name="HealthBar" parent="InfoContainer/HealthBarMask" parent_id_path=PackedInt32Array(1818374493) index="0" unique_id=156816429]
-custom_minimum_size = Vector2(22, 8)
+custom_minimum_size = Vector2(26, 8)
