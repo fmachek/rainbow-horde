@@ -42,10 +42,10 @@ func _physics_process(_delta: float) -> void:
 
 func _scale_stats(new_level: int) -> void:
 	var health_mult: float = Game.difficulty.enemy_health_multiplier
-	health.maximum = base_max_health + (base_max_health / 4) * (new_level - 1) * health_mult
+	health.maximum = (base_max_health + (base_max_health / 4) * (new_level - 1)) * health_mult
 	health.current = health.maximum
 	var damage_mult: float = Game.difficulty.enemy_damage_multiplier
-	damage.value = base_damage + (base_damage / 4) * (new_level - 1) * damage_mult
+	damage.value = (base_damage + (base_damage / 4) * (new_level - 1)) * damage_mult
 	var speed_mult: float = Game.difficulty.enemy_speed_multiplier
 	movement_speed *= speed_mult
 
