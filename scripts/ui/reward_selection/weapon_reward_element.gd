@@ -43,7 +43,7 @@ func load_weapon_reward(reward: WeaponReward) -> void:
 	name_label.text = weapon_data.name
 	icon.texture = weapon_data.icon
 	description_label.text = weapon_data.description
-	var rarity_color: Color = Weapon.RARITY_COLORS[reward.rarity]
+	var rarity_color: Color = RarityManager.RARITY_COLORS[reward.rarity]
 	name_label.add_theme_color_override("font_color", rarity_color)
 	get_theme_stylebox("panel").bg_color = Color(rarity_color, 0.1)
 	var damage_after_bonus: int = weapon_data.base_damage * reward.base_damage_multiplier

@@ -1,7 +1,7 @@
 class_name Reward
 extends Resource
 
-const Rarity = Weapon.Rarity
+const Rarity = RarityManager.Rarity
 
 @export var fallback_xp: int
 @export var rarity: Rarity

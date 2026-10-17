@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func load_reward(reward: Reward) -> void:
-	var reward_rarity_color: Color = Weapon.RARITY_COLORS[reward.rarity]
+	var reward_rarity_color: Color = RarityManager.RARITY_COLORS[reward.rarity]
 	get_theme_stylebox("panel").bg_color = Color(reward_rarity_color, 0.1)
 	xp_label.text = "+%d XP" % reward.fallback_xp
 

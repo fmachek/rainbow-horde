@@ -12,7 +12,7 @@ signal unlocked_weapon(weapon: Weapon)
 #endregion
 
 #region constants
-const Rarity = Weapon.Rarity
+const Rarity = RarityManager.Rarity
 const REWARD_KILL_REQ: int = 10
 const OPTIONS_PER_REWARD: int = 3
 const REWARD_AMOUNT: int = 1
@@ -33,11 +33,11 @@ static var difficulty: GameDifficulty = preload("res://resources/difficulty/norm
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
-var reward_rarity_thresholds: Dictionary[Weapon.Rarity, float] = {
-	Weapon.Rarity.COMMON: 100.0,
-	Weapon.Rarity.UNCOMMON: 30.0,
-	Weapon.Rarity.RARE: 15.0,
-	Weapon.Rarity.EPIC: 5.0
+var reward_rarity_thresholds: Dictionary[Rarity, float] = {
+	Rarity.COMMON: 100.0,
+	Rarity.UNCOMMON: 30.0,
+	Rarity.RARE: 15.0,
+	Rarity.EPIC: 5.0
 }
 
 # Disabled when the player dies

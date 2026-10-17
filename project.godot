@@ -24,6 +24,7 @@ config/windows_native_icon="res://assets/icons/icon.ico"
 GameManager="*uid://c065vwjjyr164"
 SignalBus="*uid://hy4biblbsdu8"
 IconManager="*uid://cacqbagoeschv"
+RarityManager="*uid://blqtr8omnlx15"
 
 [debug]
 

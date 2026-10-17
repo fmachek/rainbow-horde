@@ -1,7 +1,7 @@
 class_name WeaponData
 extends Resource
 
-const Rarity = Weapon.Rarity
+const Rarity = RarityManager.Rarity
 
 @export var name: String
 @export var description: String

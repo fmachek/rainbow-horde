@@ -1,13 +1,6 @@
 class_name Weapon
 extends Node2D
 
-enum Rarity {
-	COMMON,
-	UNCOMMON,
-	RARE,
-	EPIC
-}
-
 #region signals
 signal cooldown_started(duration: float)
 signal cooldown_ended()
@@ -19,6 +12,7 @@ signal holder_changed(new_holder: Character)
 #endregion
 
 #region constants
+const Rarity = RarityManager.Rarity
 const AttackColor = ColorArea.AttackColor
 const DEFAULT_AIM_DIRECTION: Vector2 = Vector2(1, 0)
 const MOUSE_HOVER_MODULATE: Color = Color(0.5, 0.5, 0.5, 1.0)
@@ -47,13 +41,6 @@ const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres"),
 	"Rocket Launcher": preload("res://resources/rewards/weapon_rewards/rocket_launcher_reward.tres"),
 	"Flamethrower": preload("res://resources/rewards/weapon_rewards/flamethrower_reward.tres")
-}
-
-const RARITY_COLORS: Dictionary[Rarity, Color] = {
-	Rarity.COMMON: Color.GRAY,
-	Rarity.UNCOMMON: Color.GREEN,
-	Rarity.RARE: Color.BLUE,
-	Rarity.EPIC: Color.PURPLE
 }
 #endregion
 
@@ -102,7 +89,7 @@ func _ready() -> void:
 	name_label.text = weapon_data.name
 	name_label.add_theme_color_override(
 		"font_color",
-		RARITY_COLORS[weapon_data.rarity]
+		RarityManager.RARITY_COLORS[weapon_data.rarity]
 	)
 
 
