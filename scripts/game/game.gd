@@ -33,12 +33,7 @@ static var difficulty: GameDifficulty = preload("res://resources/difficulty/norm
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
-var reward_rarity_thresholds: Dictionary[Rarity, float] = {
-	Rarity.COMMON: 100.0,
-	Rarity.UNCOMMON: 30.0,
-	Rarity.RARE: 15.0,
-	Rarity.EPIC: 5.0
-}
+var reward_rarity_thresholds: Dictionary[Rarity, float]
 
 # Disabled when the player dies
 var _handles_pause_key: bool = true
@@ -71,6 +66,7 @@ func _ready() -> void:
 	unlocked_weapons.clear()
 	unlocked_modifiers.clear()
 	unlocked_unique_modifier_data.clear()
+	reward_rarity_thresholds = difficulty.reward_rarity_thresholds
 	if player_character.weapon:
 		unlocked_weapons.append(player_character.weapon)
 	kill_count_changed.emit(kill_count) # For UI to detect
