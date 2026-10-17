@@ -26,6 +26,12 @@ func _ready() -> void:
 	load_difficulties()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.is_pressed() and event.keycode == KEY_ESCAPE:
+			SignalBus.pressed_menu_button.emit()
+
+
 func set_difficulty(difficulty: GameDifficulty) -> void:
 	if difficulty == selected_difficulty:
 		return
