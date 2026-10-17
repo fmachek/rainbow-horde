@@ -13,7 +13,8 @@ var difficulties: Array[GameDifficulty] = [
 ]
 var selected_difficulty: GameDifficulty = difficulties[1]: set = set_difficulty
 
-@onready var difficulty_container: HBoxContainer = %DifficultyContainer
+@onready var difficulty_container: VBoxContainer = %DifficultyContainer
+@onready var difficulty_info_label: Label = %DifficultyInfoLabel
 @onready var start_button: Button = %StartButton
 @onready var menu_button: Button = %MenuButton
 
@@ -23,7 +24,9 @@ func _ready() -> void:
 		func(): SignalBus.pressed_start_game.emit(selected_difficulty)
 	)
 	menu_button.pressed.connect(SignalBus.pressed_menu_button.emit)
+	difficulty_changed.connect(load_difficulty_info)
 	load_difficulties()
+	load_difficulty_info(selected_difficulty)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -42,6 +45,13 @@ func set_difficulty(difficulty: GameDifficulty) -> void:
 func load_difficulties() -> void:
 	for difficulty: GameDifficulty in difficulties:
 		load_difficulty_element(difficulty)
+
+
+func load_difficulty_info(diff: GameDifficulty) -> void:
+	difficulty_info_label.text = "x%0.2f Enemy health\nx%0.2f Enemy damage\nx%0.2f Enemy movement speed" % \
+			[diff.enemy_health_multiplier, diff.enemy_damage_multiplier, \
+			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time \
+			+ "\n" + diff.extra_description
 
 
 func load_difficulty_element(difficulty: GameDifficulty) -> void:

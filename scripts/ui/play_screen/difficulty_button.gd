@@ -14,10 +14,6 @@ func _ready() -> void:
 
 func load_difficulty(diff: GameDifficulty) -> void:
 	text = diff.name
-	tooltip_text = "x%0.2f Enemy health\nx%0.2f Enemy damage\nx%0.2f Enemy movement speed" % \
-			[diff.enemy_health_multiplier, diff.enemy_damage_multiplier, \
-			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time \
-			+ "\n" + diff.extra_description
 	set_font_color(diff.color)
 	highlight.get_theme_stylebox("panel").border_color = diff.color
 
