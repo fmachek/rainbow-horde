@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://6qspy3fnv34r"]
+
+[ext_resource type="PackedScene" uid="uid://msttd670w4h6" path="res://scenes/game/attacks/dot_effects/damage_over_time_effect.tscn" id="1_77xn8"]
+
+[node name="MachineGunBleed" unique_id=1713154578 instance=ExtResource("1_77xn8")]

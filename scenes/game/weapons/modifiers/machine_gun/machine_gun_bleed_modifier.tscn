@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cy3rd23u6ftvc"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_d5sav"]
+[ext_resource type="Script" uid="uid://cljljvo2jtjk1" path="res://scripts/game/weapons/modifiers/listening_modifier.gd" id="2_5htie"]
+[ext_resource type="PackedScene" uid="uid://cbuhijb0frl63" path="res://scenes/game/weapons/listeners/machine_gun_bleed_listener.tscn" id="3_5htie"]
+[ext_resource type="Resource" uid="uid://dgggkw3l5wn1g" path="res://resources/weapon_modifier_data/machine_gun/machine_gun_bleed_modifier.tres" id="4_niib4"]
+
+[node name="MachineGunBleedModifier" unique_id=884137360 instance=ExtResource("1_d5sav")]
+script = ExtResource("2_5htie")
+weapon_listener_scene = ExtResource("3_5htie")
+modifier_data = ExtResource("4_niib4")

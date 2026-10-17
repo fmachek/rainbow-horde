@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://dgggkw3l5wn1g"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_i1bat"]
+[ext_resource type="Resource" uid="uid://ccs27dv0nob8o" path="res://resources/weapon_data/base_data/machine_gun.tres" id="2_6we1n"]
+
+[resource]
+script = ExtResource("1_i1bat")
+target_weapon_data = ExtResource("2_6we1n")
+modifier_scene_uid = "uid://cy3rd23u6ftvc"
+is_unique = true
+description = "Your bullets make enemies bleed, dealing damage over time."
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

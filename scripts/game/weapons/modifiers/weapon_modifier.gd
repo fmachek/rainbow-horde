@@ -32,6 +32,13 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://cdjf08qg5ptge"), # projectile speed
 		preload("uid://owmlqg28oeyb"), # cooldown decrease
 	],
+	"Machine Gun": [
+		preload("uid://5y23mu7chlol"), # damage
+		preload("uid://due8poqiufy8g"), # projectile speed
+		preload("uid://cuvgvlbwwaevt"), # pierce
+		preload("uid://jdh7ed5wqbbs"), # cooldown decrease
+		preload("uid://dejf6qrsekv5o") # bleed
+	],
 	"Flamethrower": [
 		preload("uid://dd63hislr2tu5"), # damage
 		preload("uid://duh0qjyj8gc1u"), # cooldown decrease

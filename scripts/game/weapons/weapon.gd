@@ -8,7 +8,7 @@ signal fired()
 signal aim_direction_changed(new_direction: Vector2)
 signal attack_color_changed(new_color: AttackColor)
 signal mouse_pressed()
-signal holder_changed(new_holder: Character)
+signal holder_changed(old_holder: Character, new_holder: Character)
 #endregion
 
 #region constants
@@ -24,6 +24,7 @@ const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
 	"Rifle": "uid://rtdqfgrxepvw",
 	"Shotgun": "uid://cwo4su5koaldv",
 	"Rocket Launcher": "uid://ole6sglvmt68",
+	"Machine Gun": "uid://c7681mhm3bcum",
 	"Flamethrower": "uid://otcylbmbfw58"
 }
 
@@ -32,6 +33,7 @@ const WEAPON_DATA: Dictionary[String, WeaponData] = {
 	"Rifle": preload("res://resources/weapon_data/base_data/rifle.tres"),
 	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres"),
 	"Rocket Launcher": preload("res://resources/weapon_data/base_data/rocket_launcher.tres"),
+	"Machine Gun": preload("res://resources/weapon_data/base_data/machine_gun.tres"),
 	"Flamethrower": preload("res://resources/weapon_data/base_data/flamethrower.tres")
 }
 
@@ -40,6 +42,7 @@ const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 	"Rifle": preload("res://resources/rewards/weapon_rewards/rifle_reward.tres"),
 	"Shotgun": preload("res://resources/rewards/weapon_rewards/shotgun_reward.tres"),
 	"Rocket Launcher": preload("res://resources/rewards/weapon_rewards/rocket_launcher_reward.tres"),
+	"Machine Gun": preload("res://resources/rewards/weapon_rewards/machine_gun_reward.tres"),
 	"Flamethrower": preload("res://resources/rewards/weapon_rewards/flamethrower_reward.tres")
 }
 #endregion
@@ -80,8 +83,8 @@ var _is_firing: bool = false
 
 func _ready() -> void:
 	cooldown_started.connect(_on_cooldown_started)
-	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(1))
-	holder_changed.connect(name_label.hide.unbind(1))
+	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(2))
+	holder_changed.connect(name_label.hide.unbind(2))
 	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
 	cooldown = weapon_data.base_cooldown
 	base_damage = weapon_data.base_damage
@@ -150,8 +153,9 @@ func set_is_on_cooldown(new_value: bool) -> void:
 func set_holder(new_holder: Character) -> void:
 	if holder == new_holder:
 		return
+	var old_holder = holder
 	holder = new_holder
-	holder_changed.emit(new_holder)
+	holder_changed.emit(old_holder, new_holder)
 #endregion
 
 

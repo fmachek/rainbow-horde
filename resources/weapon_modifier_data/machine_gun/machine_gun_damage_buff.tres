@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://cmbuulib2f47d"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_07mo7"]
+[ext_resource type="Resource" uid="uid://ccs27dv0nob8o" path="res://resources/weapon_data/base_data/machine_gun.tres" id="2_sljqw"]
+
+[resource]
+script = ExtResource("1_07mo7")
+target_weapon_data = ExtResource("2_sljqw")
+variable_modifications = Dictionary[String, float]({
+"base_damage": 1.0
+})
+modifier_scene_uid = "uid://c1sj7skfdyf24"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://d12jvkm3rf4mp"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_p4fr4"]
+[ext_resource type="Resource" uid="uid://ccs27dv0nob8o" path="res://resources/weapon_data/base_data/machine_gun.tres" id="2_7q80j"]
+
+[resource]
+script = ExtResource("1_p4fr4")
+target_weapon_data = ExtResource("2_7q80j")
+variable_modifications = Dictionary[String, float]({
+"projectile_speed": 150.0
+})
+modifier_scene_uid = "uid://dcd2f2pop0d3i"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ccs27dv0nob8o"]
+
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_vtsrl"]
+[ext_resource type="Script" uid="uid://cn7yr4y2x7fod" path="res://scripts/game/weapons/weapon_data.gd" id="2_d8bge"]
+
+[resource]
+script = ExtResource("2_d8bge")
+name = "Machine Gun"
+description = "Fires bullets rapidly, but decreases the user's movement speed."
+rarity = 2
+icon = ExtResource("1_vtsrl")
+base_cooldown = 0.05
+base_damage = 6
+metadata/_custom_type_script = "uid://cn7yr4y2x7fod"

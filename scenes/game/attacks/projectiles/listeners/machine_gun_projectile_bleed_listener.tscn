@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://nxf7r3jvycd7"]
+
+[ext_resource type="Script" uid="uid://djygb33weh3rt" path="res://scripts/game/attacks/projectiles/listeners/projectile_dot_listener.gd" id="1_tctnr"]
+[ext_resource type="PackedScene" uid="uid://6qspy3fnv34r" path="res://scenes/game/attacks/dot_effects/machine_gun_bleed.tscn" id="2_452ek"]
+
+[node name="MachineGunProjectileBleedListener" type="Node" unique_id=1360229261]
+script = ExtResource("1_tctnr")
+dot_scene = ExtResource("2_452ek")
+metadata/_custom_type_script = "uid://djygb33weh3rt"

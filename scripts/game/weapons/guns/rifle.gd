@@ -20,7 +20,7 @@ func _perform_action() -> void:
 			await fire_timer.timeout
 
 
-func _on_holder_changed(new_holder: Character) -> void:
+func _on_holder_changed(_old_holder: Character, new_holder: Character) -> void:
 	if not new_holder:
 		await fire_timer.tree_entered
 		fire_timer.stop()

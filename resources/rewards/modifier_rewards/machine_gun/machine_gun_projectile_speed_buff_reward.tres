@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://due8poqiufy8g"]
+
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_1fi0u"]
+[ext_resource type="Resource" uid="uid://d12jvkm3rf4mp" path="res://resources/weapon_modifier_data/machine_gun/machine_gun_projectile_speed_buff.tres" id="1_ck67l"]
+
+[resource]
+script = ExtResource("1_1fi0u")
+modifier_data = ExtResource("1_ck67l")
+fallback_xp = 50
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bo6maw38kh80h"]
+
+[ext_resource type="PackedScene" uid="uid://dkyylpm8euh04" path="res://scenes/game/attacks/projectiles/basic_projectile.tscn" id="1_pwykr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opvjn"]
+size = Vector2(14, 4)
+
+[node name="MachineGunProjectile" unique_id=1152262824 instance=ExtResource("1_pwykr")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=2127531805]
+position = Vector2(2.3841858e-07, -5.9604645e-08)
+scale = Vector2(0.28, 0.07999999)
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(1844788634) index="0" unique_id=612950604]
+shape = SubResource("RectangleShape2D_opvjn")
