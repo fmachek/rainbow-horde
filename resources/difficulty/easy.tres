@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GameDifficulty" format=3 uid="uid://dbcoh1mgf2b2x"]
+
+[ext_resource type="Script" uid="uid://b3ej0n4wvr6v3" path="res://scripts/game/difficulty/game_difficulty.gd" id="1_hlras"]
+
+[resource]
+script = ExtResource("1_hlras")
+name = "Easy"
+index = 1
+enemy_health_multiplier = 0.75
+enemy_damage_multiplier = 0.75
+enemy_speed_multiplier = 0.9
+zone_swap_time = 30.0
+metadata/_custom_type_script = "uid://b3ej0n4wvr6v3"

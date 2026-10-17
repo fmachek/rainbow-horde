@@ -105,7 +105,6 @@ collision_enabled = false
 
 [node name="ColorAreaManager" type="Node2D" parent="World" unique_id=1810834347]
 script = ExtResource("8_5jirj")
-swap_time = 30.0
 
 [node name="RedArea" parent="World/ColorAreaManager" unique_id=2097648629 instance=ExtResource("8_kp23o")]
 process_mode = 3

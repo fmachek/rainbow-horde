@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dxt3nw8yath68"]
+
+[ext_resource type="Script" uid="uid://b6k36qafvpoum" path="res://scripts/ui/play_screen/play_ui.gd" id="1_o6qbi"]
+[ext_resource type="Script" uid="uid://ctcf5woao6wri" path="res://scripts/ui/menu_background.gd" id="1_td7dk"]
+[ext_resource type="Theme" uid="uid://c3c5kqwstntwd" path="res://resources/themes/main_theme.tres" id="2_ruwex"]
+
+[node name="PlayUI" type="Control" unique_id=1100489921]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o6qbi")
+
+[node name="MenuBackground" type="ColorRect" parent="." unique_id=807858726]
+modulate = Color(0, 0, 1, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_td7dk")
+
+[node name="Overlay" type="ColorRect" parent="MenuBackground" unique_id=1619581984]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=638526687]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1993042464]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1275659976]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1312185200]
+layout_mode = 2
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 32
+text = "Game difficulty"
+horizontal_alignment = 1
+
+[node name="DifficultyContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=201919221]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=127682613]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1500622768]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 5
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_ruwex")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Start game"
+
+[node name="MenuButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=537196292]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 5
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_ruwex")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Back to menu"

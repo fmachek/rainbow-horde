@@ -7,7 +7,7 @@ extends Node
 #region game essentials
 signal paused_game()
 signal resumed_game()
-signal pressed_start_game()
+signal pressed_start_game(selected_difficulty: GameDifficulty)
 signal pressed_play()
 signal pressed_exit_game()
 signal pressed_pause()

@@ -4,11 +4,12 @@ extends Node2D
 signal time_until_swap_changed(new_value: float)
 signal area_configuration_generated(next_config: Array[ColorArea])
 
-@export var swap_time: float = 10.0
 @export var area_1_position := Vector2(16.0, 20.0)
 @export var area_2_position := Vector2(576.0, 20.0)
 @export var area_3_position := Vector2(16.0, 324.0)
 @export var area_4_position := Vector2(576.0, 324.0)
+
+var swap_time: float
 
 var area_positions: Array[Vector2] = [
 	area_1_position,
@@ -41,6 +42,7 @@ func _ready() -> void:
 	)
 	time_until_swap_changed.connect(_on_time_until_swap_changed)
 	area_configuration_generated.connect(SignalBus.area_configuration_generated.emit)
+	swap_time = Game.difficulty.zone_swap_time
 	time_until_swap = swap_time
 	print_configuration()
 	move_configuration()

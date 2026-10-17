@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameDifficulty" format=3 uid="uid://c7ecmkincje7"]
+
+[ext_resource type="Script" uid="uid://b3ej0n4wvr6v3" path="res://scripts/game/difficulty/game_difficulty.gd" id="1_k6kuj"]
+
+[resource]
+script = ExtResource("1_k6kuj")
+name = "Hard"
+index = 3
+enemy_health_multiplier = 1.25
+enemy_damage_multiplier = 1.25
+enemy_speed_multiplier = 1.1
+zone_swap_time = 10.0
+reward_rarity_thresholds = Dictionary[int, float]({
+0: 100.0,
+1: 60.0,
+2: 30.0,
+3: 10.0
+})
+extra_description = "Higher chance for better rewards"
+metadata/_custom_type_script = "uid://b3ej0n4wvr6v3"

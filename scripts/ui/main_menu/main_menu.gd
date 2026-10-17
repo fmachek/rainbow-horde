@@ -1,14 +1,14 @@
 class_name MainMenu
 extends Control
 
-@onready var start_button: Button = %StartButton
+@onready var play_button: Button = %PlayButton
 @onready var exit_button: Button = %ExitButton
 @onready var version_label: Label = %VersionLabel
 @onready var pre_release_label: Label = %PreReleaseLabel
 
 
 func _ready() -> void:
-	start_button.pressed.connect(SignalBus.pressed_start_game.emit)
+	play_button.pressed.connect(SignalBus.pressed_play.emit)
 	exit_button.pressed.connect(SignalBus.pressed_exit_game.emit)
 	update_version_label()
 

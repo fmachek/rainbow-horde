@@ -28,15 +28,16 @@ const XP_REWARDS: Dictionary[Rarity, Reward] = {
 static var unlocked_weapons: Array[Weapon] = []
 static var unlocked_modifiers: Array[WeaponModifier] = []
 static var unlocked_unique_modifier_data: Array[WeaponModifierData] = []
+static var difficulty: GameDifficulty = preload("res://resources/difficulty/normal.tres")
 #endregion
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
-var reward_rarity_thresholds: Dictionary[Rarity, float] = {
-	Rarity.COMMON: 100.0,
-	Rarity.UNCOMMON: 30.0,
-	Rarity.RARE: 15.0,
-	Rarity.EPIC: 5.0
+var reward_rarity_thresholds: Dictionary[Weapon.Rarity, float] = {
+	Weapon.Rarity.COMMON: 100.0,
+	Weapon.Rarity.UNCOMMON: 30.0,
+	Weapon.Rarity.RARE: 15.0,
+	Weapon.Rarity.EPIC: 5.0
 }
 
 # Disabled when the player dies
