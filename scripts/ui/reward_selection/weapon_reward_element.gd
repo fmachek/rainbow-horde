@@ -51,8 +51,9 @@ func load_weapon_reward(reward: WeaponReward) -> void:
 	cooldown_label.text = COOLDOWN_TEXT % weapon_data.base_cooldown
 	if reward.base_damage_multiplier != 1.0:
 		var bonus_damage: int = damage_after_bonus - weapon_data.base_damage
-		bonus_damage_label.text = BONUS_DAMAGE_TEXT % [weapon_data.base_damage, bonus_damage]
-		bonus_damage_label.show()
+		if bonus_damage > 0:
+			bonus_damage_label.text = BONUS_DAMAGE_TEXT % [weapon_data.base_damage, bonus_damage]
+			bonus_damage_label.show()
 
 
 func show_fallback() -> void:
