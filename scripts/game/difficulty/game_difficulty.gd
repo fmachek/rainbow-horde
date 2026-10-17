@@ -5,6 +5,7 @@ const Rarity = RarityManager.Rarity
 
 @export var name: String
 @export var index: int
+@export var color: Color
 
 @export var enemy_health_multiplier: float
 @export var enemy_damage_multiplier: float

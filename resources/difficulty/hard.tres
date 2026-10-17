@@ -6,6 +6,7 @@
 script = ExtResource("1_k6kuj")
 name = "Hard"
 index = 3
+color = Color(1, 0.49803922, 0, 1)
 enemy_health_multiplier = 1.25
 enemy_damage_multiplier = 1.25
 enemy_speed_multiplier = 1.1

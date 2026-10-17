@@ -6,6 +6,7 @@
 script = ExtResource("1_hlras")
 name = "Easy"
 index = 1
+color = Color(0, 1, 0, 1)
 enemy_health_multiplier = 0.75
 enemy_damage_multiplier = 0.75
 enemy_speed_multiplier = 0.9

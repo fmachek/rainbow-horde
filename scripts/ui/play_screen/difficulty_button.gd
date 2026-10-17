@@ -18,6 +18,16 @@ func load_difficulty(diff: GameDifficulty) -> void:
 			[diff.enemy_health_multiplier, diff.enemy_damage_multiplier, \
 			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time \
 			+ "\n" + diff.extra_description
+	set_font_color(diff.color)
+	highlight.get_theme_stylebox("panel").border_color = diff.color
+
+
+func set_font_color(color: Color) -> void:
+	add_theme_color_override("font_color", color)
+	add_theme_color_override("font_focus_color", color)
+	add_theme_color_override("font_pressed_color", color)
+	add_theme_color_override("font_hover_color", color)
+	add_theme_color_override("font_hover_pressed_color", color)
 
 
 func handle_difficulty_change(new_diff: GameDifficulty) -> void:

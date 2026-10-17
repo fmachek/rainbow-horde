@@ -1,6 +1,7 @@
 [gd_resource type="StyleBoxFlat" format=3 uid="uid://fv1d3jf0tspy"]
 
 [resource]
+resource_local_to_scene = true
 bg_color = Color(1, 1, 1, 0)
 draw_center = false
 border_width_left = 2
