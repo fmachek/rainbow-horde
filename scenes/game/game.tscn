@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://spvhewulwyu3" path="res://scenes/game/characters/enemies/close_range_enemies/close_range_enemy.tscn" id="12_vaxfo"]
 [ext_resource type="PackedScene" uid="uid://c066d4pw4icsi" path="res://scenes/game/characters/enemies/close_range_enemies/fast_close_range_enemy.tscn" id="14_3xj4h"]
 [ext_resource type="PackedScene" uid="uid://brvqg3yri5ikx" path="res://scenes/game/characters/enemies/close_range_enemies/tanky_close_range_enemy.tscn" id="15_5v6r0"]
-[ext_resource type="PackedScene" uid="uid://cwo4su5koaldv" path="res://scenes/game/weapons/guns/shotgun.tscn" id="21_4vuph"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_87uf6"]
 texture = ExtResource("5_bdhmt")
@@ -219,9 +218,6 @@ position = Vector2(576, 324)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=975376505]
 position = Vector2(576, 324)
 zoom = Vector2(0.8, 0.8)
-
-[node name="Shotgun" parent="." unique_id=1459032403 instance=ExtResource("21_4vuph")]
-position = Vector2(573, 399)
 
 [connection signal="rush_ended" from="World/RushManager" to="World/EnemySpawners/EnemySpawner" method="_on_rush_ended"]
 [connection signal="rush_ended" from="World/RushManager" to="World/EnemySpawners/EnemySpawner2" method="_on_rush_ended"]
