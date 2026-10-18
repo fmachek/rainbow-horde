@@ -1,9 +1,16 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://8270o0sggak"]
 
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_rrp8w"]
 [ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_tck38"]
 
 [resource]
 script = ExtResource("1_tck38")
 projectile_speed = 750.0
 projectile_amount = 1
+name = "Rocket Launcher"
+description = "Fires a rocket which explodes on impact, dealing damage in an area."
+rarity = 2
+icon = ExtResource("1_rrp8w")
+base_cooldown = 1.25
+base_damage = 100
 metadata/_custom_type_script = "uid://bdqbxi6b882kj"

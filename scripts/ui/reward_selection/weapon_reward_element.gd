@@ -21,6 +21,7 @@ var can_select: bool = true
 @onready var description_label: Label = %WeaponDescriptionLabel
 @onready var damage_label: Label = %DamageLabel
 @onready var cooldown_label: Label = %CooldownLabel
+@onready var extra_stat_label: Label = %ExtraStatLabel
 @onready var bonus_damage_label: Label = %BonusDamageLabel
 @onready var fallback_label: Label = %FallbackLabel
 @onready var select_button: Button = %SelectButton
@@ -54,6 +55,20 @@ func load_weapon_reward(reward: WeaponReward) -> void:
 		if bonus_damage > 0:
 			bonus_damage_label.text = BONUS_DAMAGE_TEXT % [weapon_data.base_damage, bonus_damage]
 			bonus_damage_label.show()
+	if weapon_data is GunData:
+		var proj_amount: int = weapon_data.projectile_amount
+		var proj_string: String
+		if proj_amount == 1:
+			proj_string = "%d projectile per cast"
+		else:
+			proj_string = "%d projectiles per cast"
+		extra_stat_label.text = proj_string % weapon_data.projectile_amount
+		extra_stat_label.show()
+		var max_ammo: int = weapon_data.max_ammo
+		var reload_time: float = weapon_data.reload_time
+		if max_ammo > 0 and reload_time > 0.0:
+			extra_stat_label.text += ("\n%d max ammo" % max_ammo) + \
+					"\n" + str(reload_time) + " sec reload"
 
 
 func show_fallback() -> void:

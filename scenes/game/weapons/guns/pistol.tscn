@@ -1,21 +1,19 @@
 [gd_scene format=3 uid="uid://cvcvav5ijhmv0"]
 
 [ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_mg6ch"]
-[ext_resource type="Resource" uid="uid://cirlnycdjfpg1" path="res://resources/weapon_data/base_data/pistol.tres" id="3_3we3t"]
 [ext_resource type="Resource" uid="uid://ctr01uu2vcqg7" path="res://resources/weapon_data/gun_data/pistol.tres" id="3_65eju"]
 [ext_resource type="PackedScene" uid="uid://dkyylpm8euh04" path="res://scenes/game/attacks/projectiles/basic_projectile.tscn" id="4_pn18u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dafan"]
 radius = 20.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dafan"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3we3t"]
 resource_local_to_scene = true
 bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="Pistol" unique_id=1459032403 instance=ExtResource("1_mg6ch")]
-gun_data = ExtResource("3_65eju")
 projectile_scene = ExtResource("4_pn18u")
-weapon_data = ExtResource("3_3we3t")
+weapon_data = ExtResource("3_65eju")
 
 [node name="Sprite2D" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="1" unique_id=267861727]
 modulate = Color(0.7792914, 0.7792914, 0.7792913, 1)
@@ -27,4 +25,4 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_dafan")
 
 [node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
-theme_override_styles/fill = SubResource("StyleBoxFlat_dafan")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3we3t")

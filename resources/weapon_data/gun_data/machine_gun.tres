@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://b21sjpwv14e8p"]
 
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_e1lw3"]
 [ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_x7vw0"]
 
 [resource]
@@ -7,4 +8,12 @@ script = ExtResource("1_x7vw0")
 projectile_speed = 1000.0
 projectile_amount = 1
 projectile_spread = 20.0
+max_ammo = 200
+reload_time = 3.0
+name = "Machine Gun"
+description = "Fires bullets rapidly, but decreases the user's movement speed."
+rarity = 2
+icon = ExtResource("1_e1lw3")
+base_cooldown = 0.05
+base_damage = 6
 metadata/_custom_type_script = "uid://bdqbxi6b882kj"

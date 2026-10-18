@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_mo3dt"]
 [ext_resource type="Resource" uid="uid://ctay2fe7ggjaq" path="res://resources/weapon_data/gun_data/shotgun.tres" id="2_0t0bg"]
 [ext_resource type="PackedScene" uid="uid://dkyylpm8euh04" path="res://scenes/game/attacks/projectiles/basic_projectile.tscn" id="3_qplxd"]
-[ext_resource type="Resource" uid="uid://14ft4c8bl4oe" path="res://resources/weapon_data/base_data/shotgun.tres" id="4_q621m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avq7d"]
+resource_local_to_scene = true
+bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="Shotgun" unique_id=1459032403 instance=ExtResource("1_mo3dt")]
-gun_data = ExtResource("2_0t0bg")
 projectile_scene = ExtResource("3_qplxd")
-weapon_data = ExtResource("4_q621m")
+weapon_data = ExtResource("2_0t0bg")
 
 [node name="MuzzleSprite" parent="Body/Muzzle" parent_id_path=PackedInt32Array(734325452) index="0" unique_id=1785047112]
 position = Vector2(0, -2.3841858e-07)
@@ -18,3 +20,6 @@ scale = Vector2(0.15, 0.32)
 modulate = Color(0.78039217, 0.78039217, 0.78039217, 1)
 position = Vector2(0, 0)
 scale = Vector2(0.68, 0.52)
+
+[node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
+theme_override_styles/fill = SubResource("StyleBoxFlat_avq7d")

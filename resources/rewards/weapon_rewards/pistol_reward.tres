@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponReward" format=3 uid="uid://bl5lx7eyg6f5s"]
 
 [ext_resource type="Script" uid="uid://bhkygq3vs1pjt" path="res://scripts/game/rewards/weapon_reward.gd" id="1_12e6u"]
-[ext_resource type="Resource" uid="uid://cirlnycdjfpg1" path="res://resources/weapon_data/base_data/pistol.tres" id="2_8xxpy"]
+[ext_resource type="Resource" uid="uid://ctr01uu2vcqg7" path="res://resources/weapon_data/gun_data/pistol.tres" id="2_8xxpy"]
 
 [resource]
 script = ExtResource("1_12e6u")

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://cc1p4ug7sa3ac"]
 
 [ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_5qc7f"]
-[ext_resource type="Resource" uid="uid://14ft4c8bl4oe" path="res://resources/weapon_data/base_data/shotgun.tres" id="2_x7bhv"]
+[ext_resource type="Resource" uid="uid://ctay2fe7ggjaq" path="res://resources/weapon_data/gun_data/shotgun.tres" id="2_x7bhv"]
 
 [resource]
 script = ExtResource("1_5qc7f")

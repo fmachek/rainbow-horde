@@ -1,8 +1,16 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://ctr01uu2vcqg7"]
 
 [ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_klf03"]
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_po7q1"]
 
 [resource]
 script = ExtResource("1_klf03")
 projectile_speed = 1000.0
 projectile_amount = 1
+max_ammo = 20
+reload_time = 2.0
+name = "Pistol"
+description = "Fires a bullet."
+icon = ExtResource("1_po7q1")
+base_cooldown = 0.35
+base_damage = 30

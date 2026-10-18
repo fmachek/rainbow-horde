@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://by1o0ltt1bv40"]
 
 [ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_u8rf8"]
-[ext_resource type="Resource" uid="uid://dgpa61x8x5pux" path="res://resources/weapon_data/base_data/flamethrower.tres" id="2_4xhow"]
+[ext_resource type="Resource" uid="uid://drnk1wq3072rt" path="res://resources/weapon_data/gun_data/flamethrower.tres" id="2_4xhow"]
 
 [resource]
 script = ExtResource("1_u8rf8")

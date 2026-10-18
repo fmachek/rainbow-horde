@@ -29,12 +29,12 @@ const WEAPON_SCENE_UIDS: Dictionary[String, String] = {
 }
 
 const WEAPON_DATA: Dictionary[String, WeaponData] = {
-	"Pistol": preload("res://resources/weapon_data/base_data/pistol.tres"),
-	"Rifle": preload("res://resources/weapon_data/base_data/rifle.tres"),
-	"Shotgun": preload("res://resources/weapon_data/base_data/shotgun.tres"),
-	"Rocket Launcher": preload("res://resources/weapon_data/base_data/rocket_launcher.tres"),
-	"Machine Gun": preload("res://resources/weapon_data/base_data/machine_gun.tres"),
-	"Flamethrower": preload("res://resources/weapon_data/base_data/flamethrower.tres")
+	"Pistol": preload("res://resources/weapon_data/gun_data/pistol.tres"),
+	"Rifle": preload("res://resources/weapon_data/gun_data/rifle.tres"),
+	"Shotgun": preload("res://resources/weapon_data/gun_data/shotgun.tres"),
+	"Rocket Launcher": preload("res://resources/weapon_data/gun_data/rocket_launcher.tres"),
+	"Machine Gun": preload("res://resources/weapon_data/gun_data/machine_gun.tres"),
+	"Flamethrower": preload("res://resources/weapon_data/gun_data/flamethrower.tres")
 }
 
 const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
@@ -64,7 +64,7 @@ var aim_direction: Vector2 = DEFAULT_AIM_DIRECTION: set = set_aim_direction
 var attack_color: AttackColor = AttackColor.NONE: set = set_attack_color
 var team: Character.Team = Character.Team.PLAYER
 
-var is_on_cooldown: bool = false: set = set_is_on_cooldown
+var is_on_cooldown: bool = false
 
 var _mouse_hovering: bool = false
 var _player_within_range: bool = false
@@ -86,6 +86,7 @@ func _ready() -> void:
 	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(2))
 	holder_changed.connect(name_label.hide.unbind(2))
 	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
+	fired.connect(start_cooldown)
 	cooldown = weapon_data.base_cooldown
 	base_damage = weapon_data.base_damage
 	cooldown_timer.wait_time = cooldown
@@ -101,10 +102,19 @@ func fire() -> bool:
 		return false
 	_is_firing = true
 	await _perform_action()
-	fired.emit()
 	_is_firing = false
-	is_on_cooldown = true
+	fired.emit()
 	return true
+
+
+func start_cooldown() -> void:
+	is_on_cooldown = true
+	cooldown_started.emit(cooldown)
+
+
+func end_cooldown() -> void:
+	is_on_cooldown = false
+	cooldown_ended.emit()
 
 
 func apply_modifier(modifier: WeaponModifier) -> void:
@@ -140,16 +150,6 @@ func set_attack_color(new_color: AttackColor) -> void:
 	attack_color_changed.emit(new_color)
 
 
-func set_is_on_cooldown(new_value: bool) -> void:
-	if new_value == is_on_cooldown:
-		return
-	is_on_cooldown = new_value
-	if new_value:
-		cooldown_started.emit(cooldown)
-	else:
-		cooldown_ended.emit()
-
-
 func set_holder(new_holder: Character) -> void:
 	if holder == new_holder:
 		return
@@ -165,7 +165,7 @@ func _perform_action() -> void:
 
 
 func _on_cooldown_timer_timeout() -> void:
-	is_on_cooldown = false
+	end_cooldown()
 
 
 func _on_cooldown_started(cd: float) -> void:

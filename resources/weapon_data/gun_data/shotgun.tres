@@ -1,9 +1,18 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://ctay2fe7ggjaq"]
 
 [ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_ark4v"]
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_uohbk"]
 
 [resource]
 script = ExtResource("1_ark4v")
 projectile_speed = 1000.0
 projectile_amount = 5
 projectile_spread = 30.0
+max_ammo = 30
+reload_time = 2.0
+name = "Shotgun"
+description = "Fires a cone of bullets."
+rarity = 1
+icon = ExtResource("1_uohbk")
+base_cooldown = 0.75
+base_damage = 15

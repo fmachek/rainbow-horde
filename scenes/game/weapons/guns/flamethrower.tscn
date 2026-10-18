@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_aj1yq"]
 [ext_resource type="Resource" uid="uid://drnk1wq3072rt" path="res://resources/weapon_data/gun_data/flamethrower.tres" id="2_0mlw7"]
 [ext_resource type="Script" uid="uid://c1ot8vt35nlgc" path="res://scripts/game/weapons/guns/flamethrower.gd" id="2_c3fcb"]
-[ext_resource type="Resource" uid="uid://dgpa61x8x5pux" path="res://resources/weapon_data/base_data/flamethrower.tres" id="2_finkq"]
 [ext_resource type="PackedScene" uid="uid://cbwghp5bd4nu7" path="res://scenes/game/attacks/projectiles/flamethrower/flamethrower_projectile.tscn" id="4_c3fcb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3fcb"]
@@ -14,9 +13,8 @@ bg_color = Color(0, 0.69411767, 0, 1)
 script = ExtResource("2_c3fcb")
 fire_ticks = 10
 time_per_tick = 0.5
-gun_data = ExtResource("2_0mlw7")
 projectile_scene = ExtResource("4_c3fcb")
-weapon_data = ExtResource("2_finkq")
+weapon_data = ExtResource("2_0mlw7")
 
 [node name="Sprite2D" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="1" unique_id=267861727]
 modulate = Color(0.78039217, 0.78039217, 0.78039217, 1)

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://dbsxqq5lh3y1s"]
 
 [ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_e46g0"]
-[ext_resource type="Resource" uid="uid://cirlnycdjfpg1" path="res://resources/weapon_data/base_data/pistol.tres" id="2_idvu5"]
+[ext_resource type="Resource" uid="uid://ctr01uu2vcqg7" path="res://resources/weapon_data/gun_data/pistol.tres" id="2_idvu5"]
 
 [resource]
 script = ExtResource("1_e46g0")

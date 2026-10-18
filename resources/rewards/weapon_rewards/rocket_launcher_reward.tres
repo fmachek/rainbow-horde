@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponReward" format=3 uid="uid://dbqrnx0uet0xd"]
 
 [ext_resource type="Script" uid="uid://bhkygq3vs1pjt" path="res://scripts/game/rewards/weapon_reward.gd" id="1_7oo5b"]
-[ext_resource type="Resource" uid="uid://cg4d37urs4j0r" path="res://resources/weapon_data/base_data/rocket_launcher.tres" id="2_8ctp5"]
+[ext_resource type="Resource" uid="uid://8270o0sggak" path="res://resources/weapon_data/gun_data/rocket_launcher.tres" id="2_8ctp5"]
 
 [resource]
 script = ExtResource("1_7oo5b")

@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://k0gxbiy7bmfo" path="res://scripts/ui/reward_selection/xp_reward_element.gd" id="2_3rpmg"]
 
 [node name="XPRewardElement" type="PanelContainer" unique_id=1628787008]
-custom_minimum_size = Vector2(200, 350)
-custom_maximum_size = Vector2(200, 350)
+custom_minimum_size = Vector2(220, 400)
+custom_maximum_size = Vector2(220, 400)
 theme_override_styles/panel = ExtResource("1_nubq0")
 script = ExtResource("2_3rpmg")
 

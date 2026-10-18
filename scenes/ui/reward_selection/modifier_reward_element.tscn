@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://82ii4t5dtlqx" path="res://scripts/ui/reward_selection/modifier_reward_element.gd" id="2_e0ccu"]
 
 [node name="ModifierRewardElement" type="PanelContainer" unique_id=1628787008]
-custom_minimum_size = Vector2(200, 350)
-custom_maximum_size = Vector2(200, 350)
+custom_minimum_size = Vector2(220, 400)
+custom_maximum_size = Vector2(220, 400)
 theme_override_styles/panel = ExtResource("1_rxrxf")
 script = ExtResource("2_e0ccu")
 

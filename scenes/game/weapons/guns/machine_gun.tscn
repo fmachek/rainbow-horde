@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c7681mhm3bcum"]
 
 [ext_resource type="PackedScene" uid="uid://dfr0wdyog5qyv" path="res://scenes/game/weapons/guns/gun.tscn" id="1_quw3v"]
-[ext_resource type="Resource" uid="uid://ccs27dv0nob8o" path="res://resources/weapon_data/base_data/machine_gun.tres" id="2_3jcs3"]
 [ext_resource type="Script" uid="uid://d20cnbv3o25ap" path="res://scripts/game/weapons/guns/machine_gun.gd" id="2_km54c"]
 [ext_resource type="Resource" uid="uid://b21sjpwv14e8p" path="res://resources/weapon_data/gun_data/machine_gun.tres" id="2_nitue"]
 [ext_resource type="PackedScene" uid="uid://bo6maw38kh80h" path="res://scenes/game/attacks/projectiles/machine_gun/machine_gun_projectile.tscn" id="4_km54c"]
@@ -9,16 +8,15 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_quw3v"]
 radius = 26.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jcs3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km54c"]
 resource_local_to_scene = true
 bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="MachineGun" unique_id=1459032403 instance=ExtResource("1_quw3v")]
 script = ExtResource("2_km54c")
 speed_debuff = 50
-gun_data = ExtResource("2_nitue")
 projectile_scene = ExtResource("4_km54c")
-weapon_data = ExtResource("2_3jcs3")
+weapon_data = ExtResource("2_nitue")
 
 [node name="Muzzle" parent="Body" parent_id_path=PackedInt32Array(2131133054) index="0" unique_id=734325452]
 position = Vector2(25, 0)
@@ -32,7 +30,7 @@ scale = Vector2(1, 0.44000003)
 shape = SubResource("CircleShape2D_quw3v")
 
 [node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
-theme_override_styles/fill = SubResource("StyleBoxFlat_3jcs3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_km54c")
 
 [connection signal="holder_changed" from="." to="." method="_on_holder_changed"]
 [connection signal="speed_debuff_changed" from="." to="." method="_on_speed_debuff_changed"]

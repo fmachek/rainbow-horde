@@ -1,10 +1,19 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://drnk1wq3072rt"]
 
 [ext_resource type="Script" uid="uid://bdqbxi6b882kj" path="res://scripts/game/weapons/guns/gun_data.gd" id="1_50lgk"]
+[ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_xwve6"]
 
 [resource]
 script = ExtResource("1_50lgk")
 projectile_speed = 750.0
 projectile_amount = 1
 projectile_spread = 45.0
+max_ammo = 75
+reload_time = 2.0
+name = "Flamethrower"
+description = "Lights enemies on fire."
+rarity = 3
+icon = ExtResource("1_xwve6")
+base_cooldown = 0.05
+base_damage = 40
 metadata/_custom_type_script = "uid://bdqbxi6b882kj"
