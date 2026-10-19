@@ -58,7 +58,7 @@ func start_cooldown() -> void:
 
 
 func start_reloading() -> void:
-	if is_reloading:
+	if is_reloading or current_ammo == max_ammo:
 		return
 	is_on_cooldown = true
 	is_reloading = true
