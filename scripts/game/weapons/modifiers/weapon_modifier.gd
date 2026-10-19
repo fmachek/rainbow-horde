@@ -7,7 +7,8 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://cgmehqky8owrv"), # projectile speed
 		preload("uid://sjnpmas58i3v"), # pierce
 		preload("uid://dvmwjd5mqtlb6"), # cooldown decrease
-		preload("uid://cxjt0tdgy7uv") # bleed
+		preload("uid://cxjt0tdgy7uv"), # bleed
+		preload("uid://cihnxlkiu8uax"), # ammo
 	],
 	"Rifle": [
 		preload("uid://bx0d4a3xkamvc"), # damage
@@ -17,14 +18,16 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://gybn8gpkpx3l"), # cooldown decrease
 		preload("uid://mgwbhy1bv3ch"), # bleed
 		preload("uid://e083d1nhafk3"), # spread decrease
-		preload("uid://hw4a2y6j04gl") # projectile amount
+		preload("uid://hw4a2y6j04gl"), # projectile amount
+		preload("uid://d4brjyab1tc7l"), # ammo
 	],
 	"Shotgun": [
 		preload("uid://dhnyet7jf3ih3"), # damage
 		preload("uid://djmfqvqmjj5kp"), # projectile amount + spread,
 		preload("uid://cb5rbquu3gsfr"), # pierce
 		preload("uid://bmseweynxv81c"), # cooldown decrease
-		preload("uid://12w5hdcbh3da") # bleed
+		preload("uid://12w5hdcbh3da"), # bleed
+		preload("uid://d4emmu1l77pkq"), # ammo
 	],
 	"Rocket Launcher": [
 		preload("uid://boo4fwjbr70a5"), # damage
@@ -37,13 +40,15 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://due8poqiufy8g"), # projectile speed
 		preload("uid://cuvgvlbwwaevt"), # pierce
 		preload("uid://jdh7ed5wqbbs"), # cooldown decrease
-		preload("uid://dejf6qrsekv5o") # bleed
+		preload("uid://dejf6qrsekv5o"), # bleed
+		preload("uid://dvnr3nxa3kvbd"), # ammo
 	],
 	"Flamethrower": [
 		preload("uid://dd63hislr2tu5"), # damage
 		preload("uid://duh0qjyj8gc1u"), # cooldown decrease
 		preload("uid://dkc7a7kmucv8a"), # pierce
-		preload("uid://cbs7ss6tp0sla") # spread decrease
+		preload("uid://cbs7ss6tp0sla"), # spread decrease
+		preload("uid://drecg7r5lf2m4"), # ammo
 	]
 }
 
