@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://b6hijxje1c3w5"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_dkla3"]
+[ext_resource type="Resource" uid="uid://cg5hugc0b38n0" path="res://resources/weapon_data/gun_data/rifle.tres" id="2_016fl"]
+
+[resource]
+script = ExtResource("1_dkla3")
+target_weapon_data = ExtResource("2_016fl")
+variable_modifications = Dictionary[String, float]({
+"reload_time": -1.0
+})
+modifier_scene_uid = "uid://drg15g3lxbqfj"
+is_unique = true
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"
