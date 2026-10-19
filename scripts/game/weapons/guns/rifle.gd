@@ -21,6 +21,7 @@ func _perform_action() -> void:
 
 
 func _on_holder_changed(_old_holder: Character, new_holder: Character) -> void:
+	super(_old_holder, new_holder)
 	if not new_holder:
 		await fire_timer.tree_entered
 		fire_timer.stop()

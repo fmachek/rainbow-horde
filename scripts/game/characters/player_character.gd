@@ -46,16 +46,17 @@ func _physics_process(_delta: float):
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.is_action_pressed("shoot") and not _is_holding_shoot_input and weapon:
-			_is_holding_shoot_input = true
-			if is_instance_valid(weapon):
-				_update_weapon_direction()
-				weapon.fire()
-		elif event.is_action_released("shoot") and _is_holding_shoot_input:
-			_is_holding_shoot_input = false
-		elif event.is_action_pressed("drop_weapon"):
-			drop_weapon()
+	if event.is_action_pressed("shoot") and not _is_holding_shoot_input and weapon:
+		_is_holding_shoot_input = true
+		if is_instance_valid(weapon):
+			_update_weapon_direction()
+			weapon.fire()
+	elif event.is_action_released("shoot") and _is_holding_shoot_input:
+		_is_holding_shoot_input = false
+	if event.is_action_pressed("drop_weapon"):
+		drop_weapon()
+	if event.is_action_pressed("reload") and is_instance_valid(weapon):
+		weapon.start_reloading()
 
 
 func get_input() -> void:

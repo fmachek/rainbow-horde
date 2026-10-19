@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://dci3unmcbafff" path="res://assets/ui/icons/mouse_scroll_outline.png" id="6_5y6qm"]
 [ext_resource type="PackedScene" uid="uid://iq52o46dfo2j" path="res://scenes/ui/in_game/xp_bar.tscn" id="7_ndrpu"]
 [ext_resource type="Script" uid="uid://fb0djrjxeepb" path="res://scripts/ui/in_game/level_container.gd" id="7_pfisd"]
+[ext_resource type="Script" uid="uid://dal2l6cpkwbjo" path="res://scripts/ui/in_game/control_container.gd" id="8_n15f1"]
+[ext_resource type="Texture2D" uid="uid://b3ti7yuv5nuee" path="res://assets/ui/icons/keyboard_r_outline.png" id="8_utb7n"]
 [ext_resource type="Script" uid="uid://dwubym12mcqrj" path="res://scripts/ui/in_game/rush_start_info_container.gd" id="10_kgkpg"]
 
 [node name="InGameUI" type="Control" unique_id=1143177210]
@@ -144,22 +146,23 @@ mouse_filter = 2
 texture = ExtResource("5_kgkpg")
 expand_mode = 3
 
-[node name="BottomRightContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1786382411]
+[node name="ControlContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1786382411]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_constants/separation = 0
 alignment = 1
+script = ExtResource("8_n15f1")
 
-[node name="ShootControl" type="VBoxContainer" parent="MarginContainer/BottomRightContainer" unique_id=1677372430]
+[node name="ShootControl" type="VBoxContainer" parent="MarginContainer/ControlContainer" unique_id=1677372430]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/BottomRightContainer/ShootControl" unique_id=1582003318]
+[node name="Label" type="Label" parent="MarginContainer/ControlContainer/ShootControl" unique_id=1582003318]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.80899817, 1)
 theme_override_constants/outline_size = 8
@@ -167,7 +170,7 @@ theme_override_font_sizes/font_size = 16
 text = "Shoot"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/BottomRightContainer/ShootControl" unique_id=806770550]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ControlContainer/ShootControl" unique_id=806770550]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -176,14 +179,14 @@ mouse_filter = 2
 texture = ExtResource("5_3nhwc")
 expand_mode = 3
 
-[node name="DropControl" type="VBoxContainer" parent="MarginContainer/BottomRightContainer" unique_id=740591170]
+[node name="DropControl" type="VBoxContainer" parent="MarginContainer/ControlContainer" unique_id=740591170]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/BottomRightContainer/DropControl" unique_id=402925963]
+[node name="Label" type="Label" parent="MarginContainer/ControlContainer/DropControl" unique_id=402925963]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.80899817, 1)
 theme_override_constants/outline_size = 8
@@ -191,13 +194,37 @@ theme_override_font_sizes/font_size = 16
 text = "Drop"
 horizontal_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/BottomRightContainer/DropControl" unique_id=1561920606]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ControlContainer/DropControl" unique_id=1561920606]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 texture = ExtResource("6_5y6qm")
+expand_mode = 3
+
+[node name="ReloadControl" type="VBoxContainer" parent="MarginContainer/ControlContainer" unique_id=334955074]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/ControlContainer/ReloadControl" unique_id=1194120767]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.80899817, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "Reload"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/ControlContainer/ReloadControl" unique_id=1082759701]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("8_utb7n")
 expand_mode = 3
 
 [node name="BottomCenterContainer" type="MarginContainer" parent="MarginContainer" unique_id=118846828]

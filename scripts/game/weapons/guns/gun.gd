@@ -50,14 +50,22 @@ func _perform_action() -> void:
 
 
 func start_cooldown() -> void:
-	is_on_cooldown = true
-	var duration: float = cooldown
 	if max_ammo > 0 and reload_time > 0.0:
 		if current_ammo == 0:
-			is_reloading = true
-			duration = reload_time
-			cooldown_ended.connect(reload)
-	cooldown_started.emit(duration)
+			start_reloading()
+			return
+	super.start_cooldown()
+
+
+func start_reloading() -> void:
+	if is_reloading:
+		return
+	is_on_cooldown = true
+	is_reloading = true
+	if not cooldown_timer.is_stopped():
+		cooldown_timer.stop()
+	cooldown_ended.connect(reload)
+	cooldown_started.emit(reload_time)
 
 
 func reload() -> void:

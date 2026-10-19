@@ -19,6 +19,7 @@ func set_speed_debuff(new_debuff: int) -> void:
 
 
 func _on_holder_changed(old_holder: Character, new_holder: Character) -> void:
+	super(old_holder, new_holder)
 	if is_instance_valid(new_holder):
 		new_holder.movement_speed -= speed_debuff
 	if is_instance_valid(old_holder):

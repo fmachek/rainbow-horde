@@ -177,10 +177,10 @@ func _on_cooldown_started(cd: float) -> void:
 
 func _on_holder_changed(_old: Character, new: Character) -> void:
 	if new == null:
-		if not cooldown_timer.paused:
+		if is_on_cooldown and not cooldown_timer.paused:
 			cooldown_timer.paused = true
 			paused_cooldown.emit()
-	elif new != null and get_current_cooldown() != 0.0:
+	elif new != null and is_on_cooldown:
 		if cooldown_timer.paused:
 			cooldown_timer.paused = false
 			resumed_cooldown.emit()

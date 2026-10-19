@@ -25,8 +25,9 @@ func _on_weapon_attack_color_changed(new_color: ColorArea.AttackColor) -> void:
 
 
 func _on_weapon_paused_cooldown() -> void:
-	if _tween.is_running():
-		_tween.pause()
+	if _tween:
+		if _tween.is_running():
+			_tween.pause()
 
 
 func _on_weapon_resumed_cooldown() -> void:

@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_quw3v"]
 radius = 26.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km54c"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ywi1k"]
 resource_local_to_scene = true
 bg_color = Color(0, 0.69411767, 0, 1)
 
@@ -30,7 +30,6 @@ scale = Vector2(1, 0.44000003)
 shape = SubResource("CircleShape2D_quw3v")
 
 [node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
-theme_override_styles/fill = SubResource("StyleBoxFlat_km54c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ywi1k")
 
-[connection signal="holder_changed" from="." to="." method="_on_holder_changed"]
 [connection signal="speed_debuff_changed" from="." to="." method="_on_speed_debuff_changed"]
