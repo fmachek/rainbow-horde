@@ -9,6 +9,8 @@ signal aim_direction_changed(new_direction: Vector2)
 signal attack_color_changed(new_color: AttackColor)
 signal mouse_pressed()
 signal holder_changed(old_holder: Character, new_holder: Character)
+signal paused_cooldown()
+signal resumed_cooldown()
 #endregion
 
 #region constants
@@ -87,6 +89,7 @@ func _ready() -> void:
 	holder_changed.connect(name_label.hide.unbind(2))
 	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
 	fired.connect(start_cooldown)
+	holder_changed.connect(_on_holder_changed)
 	cooldown = weapon_data.base_cooldown
 	base_damage = weapon_data.base_damage
 	cooldown_timer.wait_time = cooldown
@@ -170,6 +173,17 @@ func _on_cooldown_timer_timeout() -> void:
 
 func _on_cooldown_started(cd: float) -> void:
 	cooldown_timer.start(cd)
+
+
+func _on_holder_changed(_old: Character, new: Character) -> void:
+	if new == null:
+		if not cooldown_timer.paused:
+			cooldown_timer.paused = true
+			paused_cooldown.emit()
+	elif new != null and get_current_cooldown() != 0.0:
+		if cooldown_timer.paused:
+			cooldown_timer.paused = false
+			resumed_cooldown.emit()
 
 
 #region pickup methods

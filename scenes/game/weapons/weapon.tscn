@@ -78,6 +78,8 @@ script = ExtResource("6_71843")
 [connection signal="attack_color_changed" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_attack_color_changed"]
 [connection signal="cooldown_ended" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_cooldown_ended"]
 [connection signal="cooldown_started" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_cooldown_started"]
+[connection signal="paused_cooldown" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_paused_cooldown"]
+[connection signal="resumed_cooldown" from="." to="CooldownBarMask/CooldownBar" method="_on_weapon_resumed_cooldown"]
 [connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]
 [connection signal="input_event" from="PickUpArea" to="." method="_on_pick_up_area_input_event"]
 [connection signal="mouse_entered" from="PickUpArea" to="." method="_on_pick_up_area_mouse_entered"]

@@ -15,6 +15,8 @@ var max_ammo: int: set = set_max_ammo
 var current_ammo: int: set = set_current_ammo
 var reload_time: float
 
+var is_reloading: bool = false
+
 @onready var muzzle: Node2D = body.get_node("Muzzle")
 @onready var ammo_label: Label = %AmmoLabel
 
@@ -52,12 +54,14 @@ func start_cooldown() -> void:
 	var duration: float = cooldown
 	if max_ammo > 0 and reload_time > 0.0:
 		if current_ammo == 0:
+			is_reloading = true
 			duration = reload_time
 			cooldown_ended.connect(reload)
 	cooldown_started.emit(duration)
 
 
 func reload() -> void:
+	is_reloading = false
 	current_ammo = max_ammo
 	if cooldown_ended.is_connected(reload):
 		cooldown_ended.disconnect(reload)
