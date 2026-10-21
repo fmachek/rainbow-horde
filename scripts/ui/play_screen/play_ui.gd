@@ -44,10 +44,12 @@ func load_difficulties() -> void:
 
 
 func load_difficulty_info(diff: GameDifficulty) -> void:
-	difficulty_info_label.text = "x%0.2f Enemy health\nx%0.2f Enemy damage\nx%0.2f Enemy movement speed" % \
+	var label_text: String = "x%0.2f Enemy health\nx%0.2f Enemy damage\nx%0.2f Enemy movement speed" % \
 			[diff.enemy_health_multiplier, diff.enemy_damage_multiplier, \
-			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time \
-			+ "\n" + diff.extra_description
+			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time
+	for extra_desc: String in diff.extra_descriptions:
+		label_text += "\n" + extra_desc
+	difficulty_info_label.text = label_text.strip_edges()
 	var user_data: UserData = UserManager.user_data
 	if user_data:
 		if user_data.highscores:

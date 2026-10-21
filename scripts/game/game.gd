@@ -14,7 +14,6 @@ signal unlocked_weapon(weapon: Weapon)
 #region constants
 const Rarity = RarityManager.Rarity
 const REWARD_KILL_REQ: int = 10
-const OPTIONS_PER_REWARD: int = 3
 const REWARD_AMOUNT: int = 1
 const XP_REWARDS: Dictionary[Rarity, Reward] = {
 	Rarity.COMMON: preload("uid://t0u3j48e5006"),
@@ -38,6 +37,7 @@ static var difficulties: Array[GameDifficulty] = [
 
 var kill_count: int = 0: set = set_kill_count
 var rewards_waiting: int = 0: set = set_rewards_waiting
+var options_per_reward: int
 var reward_rarity_thresholds: Dictionary[Rarity, float]
 
 # Disabled when the player dies
@@ -73,6 +73,7 @@ func _ready() -> void:
 	unlocked_modifiers.clear()
 	unlocked_unique_modifier_data.clear()
 	reward_rarity_thresholds = difficulty.reward_rarity_thresholds
+	options_per_reward = difficulty.reward_choice_amount
 	if player_character.weapon:
 		unlocked_weapons.append(player_character.weapon)
 	kill_count_changed.emit(kill_count) # For UI to detect
@@ -113,7 +114,7 @@ func generate_rewards() -> void:
 						continue
 				reward_pool.append(reward)
 	var selected_rewards: Array[Reward] = []
-	for i in range(OPTIONS_PER_REWARD):
+	for i in range(options_per_reward):
 		if reward_pool.is_empty():
 			break
 		var rand: float = randf_range(0.0, 100.0)

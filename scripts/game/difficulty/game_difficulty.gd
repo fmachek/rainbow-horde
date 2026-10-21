@@ -18,5 +18,6 @@ const Rarity = RarityManager.Rarity
 	Rarity.RARE: 15.0,
 	Rarity.EPIC: 5.0
 }
+@export var reward_choice_amount: int
 
-@export var extra_description: String
+@export var extra_descriptions: Array[String]

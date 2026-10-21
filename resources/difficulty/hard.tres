@@ -17,5 +17,6 @@ reward_rarity_thresholds = Dictionary[int, float]({
 2: 30.0,
 3: 10.0
 })
-extra_description = "Higher chance for better rewards"
+reward_choice_amount = 4
+extra_descriptions = Array[String](["Higher chance for better rewards", "Extra reward choice"])
 metadata/_custom_type_script = "uid://b3ej0n4wvr6v3"
