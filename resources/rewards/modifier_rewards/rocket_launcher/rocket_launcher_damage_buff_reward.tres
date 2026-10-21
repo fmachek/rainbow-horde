@@ -6,6 +6,5 @@
 [resource]
 script = ExtResource("1_kbdua")
 modifier_data = ExtResource("1_vitk6")
-fallback_xp = 100
-rarity = 1
+fallback_xp = 50
 metadata/_custom_type_script = "uid://6l2hq6yi7mr6"
