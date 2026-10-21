@@ -10,7 +10,7 @@ radius = 17.0
 
 [node name="FastCloseRangeEnemy" unique_id=1273195373 instance=ExtResource("1_th4e5")]
 damage_range = 17.0
-base_max_health = 20
+base_max_health = 15
 base_damage = 25
 movement_speed = 190.0
 

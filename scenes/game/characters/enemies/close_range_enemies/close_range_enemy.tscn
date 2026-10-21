@@ -12,7 +12,7 @@ damage_range = 20.0
 damage_tick = 0.5
 base_attack_damage = 30
 adds_to_kill_count = true
-base_max_health = 35
+base_max_health = 25
 base_damage = 50
 movement_speed = 165.0
 

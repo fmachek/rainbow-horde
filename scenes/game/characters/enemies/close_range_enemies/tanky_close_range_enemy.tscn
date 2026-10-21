@@ -10,7 +10,7 @@ radius = 23.0
 
 [node name="TankyCloseRangeEnemy" unique_id=1273195373 instance=ExtResource("1_u0y81")]
 damage_range = 23.0
-base_max_health = 50
+base_max_health = 35
 movement_speed = 130.0
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1236890807]
