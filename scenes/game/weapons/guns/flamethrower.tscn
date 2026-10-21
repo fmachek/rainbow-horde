@@ -5,14 +5,14 @@
 [ext_resource type="Script" uid="uid://c1ot8vt35nlgc" path="res://scripts/game/weapons/guns/flamethrower.gd" id="2_c3fcb"]
 [ext_resource type="PackedScene" uid="uid://cbwghp5bd4nu7" path="res://scenes/game/attacks/projectiles/flamethrower/flamethrower_projectile.tscn" id="4_c3fcb"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3fcb"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hfj2b"]
 resource_local_to_scene = true
 bg_color = Color(0, 0.69411767, 0, 1)
 
 [node name="Flamethrower" unique_id=1459032403 instance=ExtResource("1_aj1yq")]
 script = ExtResource("2_c3fcb")
 fire_ticks = 10
-time_per_tick = 0.5
+time_per_tick = 1.0
 projectile_scene = ExtResource("4_c3fcb")
 weapon_data = ExtResource("2_0mlw7")
 
@@ -21,4 +21,4 @@ modulate = Color(0.78039217, 0.78039217, 0.78039217, 1)
 scale = Vector2(0.68, 0.52)
 
 [node name="CooldownBar" parent="CooldownBarMask" parent_id_path=PackedInt32Array(136867252) index="0" unique_id=2027329033]
-theme_override_styles/fill = SubResource("StyleBoxFlat_c3fcb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hfj2b")
