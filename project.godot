@@ -25,6 +25,7 @@ GameManager="*uid://c065vwjjyr164"
 SignalBus="*uid://hy4biblbsdu8"
 IconManager="*uid://cacqbagoeschv"
 RarityManager="*uid://blqtr8omnlx15"
+UserManager="*uid://dehjga5pfc5u6"
 
 [debug]
 

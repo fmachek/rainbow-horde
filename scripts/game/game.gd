@@ -29,6 +29,11 @@ static var unlocked_weapons: Array[Weapon] = []
 static var unlocked_modifiers: Array[WeaponModifier] = []
 static var unlocked_unique_modifier_data: Array[WeaponModifierData] = []
 static var difficulty: GameDifficulty = preload("res://resources/difficulty/normal.tres")
+static var difficulties: Array[GameDifficulty] = [
+	preload("res://resources/difficulty/easy.tres"),
+	preload("res://resources/difficulty/normal.tres"),
+	preload("res://resources/difficulty/hard.tres")
+]
 #endregion
 
 var kill_count: int = 0: set = set_kill_count
@@ -53,6 +58,7 @@ func _ready() -> void:
 	SignalBus.pressed_resume.connect(resume)
 	SignalBus.character_died.connect(_on_character_died)
 	SignalBus.player_died.connect(disable_key_pausing)
+	SignalBus.player_died.connect(_on_player_died)
 	SignalBus.selected_reward.connect(give_reward)
 	SignalBus.selected_reward.connect(_generate_waiting_reward.unbind(2))
 	SignalBus.reward_ui_accepted.connect(_generate_waiting_reward)
@@ -228,3 +234,7 @@ func _generate_waiting_reward() -> void:
 	if rewards_waiting > 0:
 		rewards_waiting -= 1
 		generate_rewards()
+
+
+func _on_player_died() -> void:
+	UserManager.save_kill_count(difficulty, kill_count)

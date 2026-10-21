@@ -99,7 +99,19 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="DifficultyInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=279662001]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1132443988]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="KillCountLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=874065211]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "Highest kill count reached: N"
+autowrap_mode = 2
+
+[node name="DifficultyInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=279662001]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1

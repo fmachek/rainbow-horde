@@ -6,15 +6,11 @@ signal difficulty_changed(new_difficulty: GameDifficulty)
 var difficulty_button_scene: PackedScene = preload(
 	"res://scenes/ui/play_screen/difficulty_button.tscn"
 )
-var difficulties: Array[GameDifficulty] = [
-	preload("res://resources/difficulty/easy.tres"),
-	preload("res://resources/difficulty/normal.tres"),
-	preload("res://resources/difficulty/hard.tres")
-]
-var selected_difficulty: GameDifficulty = difficulties[1]: set = set_difficulty
+var selected_difficulty: GameDifficulty = Game.difficulties[1]: set = set_difficulty
 
 @onready var difficulty_container: VBoxContainer = %DifficultyContainer
 @onready var difficulty_info_label: Label = %DifficultyInfoLabel
+@onready var kill_count_label: Label = %KillCountLabel
 @onready var start_button: Button = %StartButton
 @onready var menu_button: Button = %MenuButton
 
@@ -43,7 +39,7 @@ func set_difficulty(difficulty: GameDifficulty) -> void:
 
 
 func load_difficulties() -> void:
-	for difficulty: GameDifficulty in difficulties:
+	for difficulty: GameDifficulty in Game.difficulties:
 		load_difficulty_element(difficulty)
 
 
@@ -52,6 +48,12 @@ func load_difficulty_info(diff: GameDifficulty) -> void:
 			[diff.enemy_health_multiplier, diff.enemy_damage_multiplier, \
 			diff.enemy_speed_multiplier] + "\nZones swap every %d seconds" % diff.zone_swap_time \
 			+ "\n" + diff.extra_description
+	var user_data: UserData = UserManager.user_data
+	if user_data:
+		if user_data.highscores:
+			if diff in user_data.highscores.keys():
+				var kill_count: int = user_data.highscores[diff]
+				kill_count_label.text = "Highest kill count reached: %d" % kill_count
 
 
 func load_difficulty_element(difficulty: GameDifficulty) -> void:
