@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bvdlwig36wu6p"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_xcege"]
+[ext_resource type="Resource" uid="uid://dvltjyds3s87" path="res://resources/weapon_modifier_data/rocket_launcher/colors/red/rocket_launcher_red_damage_buff.tres" id="2_6jp41"]
+
+[node name="RocketLauncherRedDamageBuff" unique_id=884137360 instance=ExtResource("1_xcege")]
+modifier_data = ExtResource("2_6jp41")

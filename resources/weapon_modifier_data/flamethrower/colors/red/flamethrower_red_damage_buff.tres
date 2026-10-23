@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://ckwwtx3hqah4f"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_vjlfi"]
+[ext_resource type="Resource" uid="uid://drnk1wq3072rt" path="res://resources/weapon_data/gun_data/flamethrower.tres" id="2_gdoiw"]
+
+[resource]
+script = ExtResource("1_vjlfi")
+target_weapon_data = ExtResource("2_gdoiw")
+variable_modifications = Dictionary[String, float]({
+"bonus_red_damage": 20.0
+})
+modifier_scene_uid = "uid://bneglste6bdo"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

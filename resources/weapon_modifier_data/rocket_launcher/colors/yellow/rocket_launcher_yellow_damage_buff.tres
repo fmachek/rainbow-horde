@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://cx5jba4etsk8g"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_chanp"]
+[ext_resource type="Resource" uid="uid://8270o0sggak" path="res://resources/weapon_data/gun_data/rocket_launcher.tres" id="2_mfdcg"]
+
+[resource]
+script = ExtResource("1_chanp")
+target_weapon_data = ExtResource("2_mfdcg")
+variable_modifications = Dictionary[String, float]({
+"bonus_yellow_damage": 50.0
+})
+modifier_scene_uid = "uid://c7bm20ic2714y"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

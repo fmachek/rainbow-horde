@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://cqfbs60n6kiq0"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_3k7ts"]
+[ext_resource type="Resource" uid="uid://ctay2fe7ggjaq" path="res://resources/weapon_data/gun_data/shotgun.tres" id="2_rmbnw"]
+
+[resource]
+script = ExtResource("1_3k7ts")
+target_weapon_data = ExtResource("2_rmbnw")
+variable_modifications = Dictionary[String, float]({
+"bonus_green_damage": 10.0
+})
+modifier_scene_uid = "uid://c7b51qq122rxp"
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

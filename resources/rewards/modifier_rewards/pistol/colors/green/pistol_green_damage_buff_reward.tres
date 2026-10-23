@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://ci2wrck3wi8rp"]
+
+[ext_resource type="Resource" uid="uid://dcwpbt5l1qpqs" path="res://resources/weapon_modifier_data/pistol/colors/green/pistol_green_damage_buff.tres" id="1_8t4qj"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_oj7up"]
+
+[resource]
+script = ExtResource("1_oj7up")
+modifier_data = ExtResource("1_8t4qj")
+fallback_xp = 100
+rarity = 1
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

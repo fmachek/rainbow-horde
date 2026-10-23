@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btq2gt4cf1qok"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_gl6nd"]
+[ext_resource type="Resource" uid="uid://cgkt3uw7ufjwc" path="res://resources/weapon_modifier_data/rifle/colors/red/rifle_red_damage_buff.tres" id="2_qhe6c"]
+
+[node name="RifleRedDamageBuff" unique_id=884137360 instance=ExtResource("1_gl6nd")]
+modifier_data = ExtResource("2_qhe6c")

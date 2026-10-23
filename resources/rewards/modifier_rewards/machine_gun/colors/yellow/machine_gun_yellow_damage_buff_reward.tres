@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://dq5uag3l6q6um"]
+
+[ext_resource type="Resource" uid="uid://wfq0r5rcv0d" path="res://resources/weapon_modifier_data/machine_gun/colors/yellow/machine_gun_yellow_damage_buff.tres" id="1_p0l4y"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_xas8l"]
+
+[resource]
+script = ExtResource("1_xas8l")
+modifier_data = ExtResource("1_p0l4y")
+fallback_xp = 100
+rarity = 1
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

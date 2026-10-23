@@ -60,6 +60,11 @@ const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 var cooldown: float
 var base_damage: int
 
+var bonus_red_damage: int = 0
+var bonus_blue_damage: int = 0
+var bonus_green_damage: int = 0
+var bonus_yellow_damage: int = 0
+
 var crit_chance: int = 5
 
 var aim_direction: Vector2 = DEFAULT_AIM_DIRECTION: set = set_aim_direction
@@ -136,6 +141,18 @@ func aim_at(target_pos: Vector2) -> void:
 
 func get_current_cooldown() -> float:
 	return cooldown_timer.time_left
+
+
+func get_current_color_bonus_damage() -> int:
+	if attack_color == AttackColor.RED:
+		return bonus_red_damage
+	elif attack_color == AttackColor.GREEN:
+		return bonus_green_damage
+	elif attack_color == AttackColor.BLUE:
+		return bonus_blue_damage
+	elif attack_color == AttackColor.YELLOW:
+		return bonus_yellow_damage
+	return 0
 
 
 #region setters

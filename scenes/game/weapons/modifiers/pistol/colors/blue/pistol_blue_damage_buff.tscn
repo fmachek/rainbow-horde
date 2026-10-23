@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dajg5dsl35c3p"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_xxobe"]
+[ext_resource type="Resource" uid="uid://caypsrentb032" path="res://resources/weapon_modifier_data/pistol/colors/blue/pistol_blue_damage_buff.tres" id="2_t7yer"]
+
+[node name="PistolBlueDamageBuff" unique_id=884137360 instance=ExtResource("1_xxobe")]
+modifier_data = ExtResource("2_t7yer")
