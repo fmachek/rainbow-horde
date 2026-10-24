@@ -9,10 +9,7 @@ var _is_active: bool = false
 
 func start_listening(weapon: Weapon) -> void:
 	weapon.fired.connect(_modify_holder_movement_speed.bind(weapon))
-	weapon.holder_changed.connect(
-		func(old: Character, new: Character):
-			_on_weapon_holder_changed(weapon, old, new)
-	)
+	weapon.holder_changed.connect(_on_weapon_holder_changed)
 	_mod_timer.timeout.connect(_remove_mod.bind(weapon))
 
 
@@ -26,7 +23,7 @@ func _modify_holder_movement_speed(weapon: Weapon) -> void:
 	_mod_timer.start(mod_duration)
 
 
-func _on_weapon_holder_changed(weapon: Weapon, old: Character, new: Character) -> void:
+func _on_weapon_holder_changed(old: Character, new: Character) -> void:
 	if not is_instance_valid(new):
 		if is_instance_valid(old) and _is_active:
 			old.movement_speed -= movement_speed_mod
