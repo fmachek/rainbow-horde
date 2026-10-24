@@ -68,5 +68,7 @@ func save_kill_count(diff: GameDifficulty, count: int) -> void:
 		return
 	if not user_data.highscores:
 		return
+	if user_data.highscores[diff] >= count:
+		return
 	user_data.highscores[diff] = count
 	save_user_data()
