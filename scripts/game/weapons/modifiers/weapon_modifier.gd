@@ -14,6 +14,7 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://ci2wrck3wi8rp"), # green damage buff
 		preload("uid://162qnh0h7tcq"), # red damage buff
 		preload("uid://dvlc2mc0bgsjv"), # yellow damage buff
+		preload("uid://c46ljuqchunca"), # movement speed buff
 	],
 	"Rifle": [
 		preload("uid://bx0d4a3xkamvc"), # damage

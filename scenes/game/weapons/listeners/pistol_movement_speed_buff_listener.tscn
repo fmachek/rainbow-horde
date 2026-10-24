@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b013x0oin6smn"]
+
+[ext_resource type="PackedScene" uid="uid://cen76qd6cswi3" path="res://scenes/game/weapons/listeners/weapon_movement_speed_listener.tscn" id="1_x4btu"]
+
+[node name="PistolMovementSpeedBuffListener" unique_id=1431974258 instance=ExtResource("1_x4btu")]
+movement_speed_mod = 75.0
