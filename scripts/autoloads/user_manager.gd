@@ -25,7 +25,7 @@ func save_user_data() -> void:
 
 func load_user_data() -> void:
 	var config := ConfigFile.new()
-	var err = config.load_encrypted_pass("user://user_config.cfg", user_config_file_password)
+	var err = config.load_encrypted_pass(user_config_file_path, user_config_file_password)
 	if err != OK:
 		print("User config file failed to load.")
 		create_new_user()
