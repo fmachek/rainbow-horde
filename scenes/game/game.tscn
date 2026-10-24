@@ -211,8 +211,6 @@ color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(800, 420, 912, 420, 912, 532, 800, 532)
 
 [node name="PlayerCharacter" parent="World" unique_id=296669942 instance=ExtResource("5_lfrn8")]
-z_index = 0
-z_as_relative = true
 position = Vector2(576, 324)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=975376505]
