@@ -54,6 +54,7 @@ const MODIFIER_REWARDS: Dictionary[String, Array] = {
 		preload("uid://bjpbt6mxac05n"), # green damage buff
 		preload("uid://smelkpmswe53"), # red damage buff
 		preload("uid://jp5qaerl13yj"), # yellow damage buff
+		preload("uid://3k8mg1mpc1wc"), # fire
 	],
 	"Machine Gun": [
 		preload("uid://5y23mu7chlol"), # damage

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://myc1hkrh6ifr"]
+
+[ext_resource type="Script" uid="uid://2bsvq6o3aveo" path="res://scripts/game/attacks/projectiles/listeners/rocket_fire_listener.gd" id="1_lwv6r"]
+
+[node name="RocketFireListener" type="Node" unique_id=452702535]
+script = ExtResource("1_lwv6r")
+ground_fire_scene_uid = "uid://b1xr5pfi3k323"
+rocket_damage_divisor = 30
+fire_time_per_tick = 0.5
+metadata/_custom_type_script = "uid://2bsvq6o3aveo"

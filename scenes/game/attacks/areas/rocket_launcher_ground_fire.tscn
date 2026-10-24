@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b1xr5pfi3k323"]
+
+[ext_resource type="PackedScene" uid="uid://twj4e6ove6bj" path="res://scenes/game/attacks/areas/damage_area.tscn" id="1_077ni"]
+[ext_resource type="Script" uid="uid://cjkdbyrs5q0x3" path="res://scripts/game/attacks/areas/rocket_launcher_ground_fire.gd" id="2_i1oj5"]
+[ext_resource type="PackedScene" uid="uid://bsmmb555ydwsn" path="res://scenes/game/attacks/dot_effects/fire/rocket_launcher_fire_particles.tscn" id="2_n6f8e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i1oj5"]
+resource_local_to_scene = true
+
+[node name="RocketLauncherGroundFire" unique_id=793040620 instance=ExtResource("1_077ni")]
+z_index = 0
+z_as_relative = true
+script = ExtResource("2_i1oj5")
+damage_per_tick = 10
+
+[node name="FireParticles" parent="." index="0" unique_id=636426813 instance=ExtResource("2_n6f8e")]
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(179641060) index="0" unique_id=824046406]
+shape = SubResource("CircleShape2D_i1oj5")

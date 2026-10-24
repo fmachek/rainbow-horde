@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcraop7w01emh"]
+
+[ext_resource type="Script" uid="uid://sxlrljrecxic" path="res://scripts/game/weapons/listeners/rocket_launcher_fire_listener.gd" id="1_srydp"]
+[ext_resource type="PackedScene" uid="uid://myc1hkrh6ifr" path="res://scenes/game/attacks/projectiles/listeners/rocket_fire_listener.tscn" id="2_7r4yb"]
+
+[node name="RocketLauncherFireListener" type="Node" unique_id=1918031158]
+script = ExtResource("1_srydp")
+projectile_listener_scene = ExtResource("2_7r4yb")
+metadata/_custom_type_script = "uid://sxlrljrecxic"

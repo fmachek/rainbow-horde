@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponModifierData" format=3 uid="uid://dm5i5fcj778t"]
+
+[ext_resource type="Script" uid="uid://cnq1w22n46m1v" path="res://scripts/game/weapons/modifiers/weapon_modifier_data.gd" id="1_ee61j"]
+[ext_resource type="Resource" uid="uid://8270o0sggak" path="res://resources/weapon_data/gun_data/rocket_launcher.tres" id="2_6l6i7"]
+
+[resource]
+script = ExtResource("1_ee61j")
+target_weapon_data = ExtResource("2_6l6i7")
+modifier_scene_uid = "uid://cddg8pf3ynnvi"
+is_unique = true
+description = "Your rockets leave a burning area, dealing damage to enemies who step into it."
+metadata/_custom_type_script = "uid://cnq1w22n46m1v"

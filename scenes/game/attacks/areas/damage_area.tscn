@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://twj4e6ove6bj"]
+
+[ext_resource type="PackedScene" uid="uid://b0q0hl53chixj" path="res://scenes/game/attacks/areas/attack_area.tscn" id="1_6p2mb"]
+[ext_resource type="Script" uid="uid://dwelr6uxahpti" path="res://scripts/game/attacks/areas/damage_area.gd" id="2_0vds6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0vds6"]
+resource_local_to_scene = true
+
+[node name="DamageArea" unique_id=793040620 instance=ExtResource("1_6p2mb")]
+script = ExtResource("2_0vds6")
+
+[node name="CollisionShape2D" parent="Area2D" parent_id_path=PackedInt32Array(179641060) index="0" unique_id=824046406]
+shape = SubResource("CircleShape2D_0vds6")
+
+[node name="TickTimer" type="Timer" parent="." index="1" unique_id=762764052]
+one_shot = true
+
+[connection signal="timeout" from="TickTimer" to="." method="_on_tick_timer_timeout"]
