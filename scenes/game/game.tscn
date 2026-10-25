@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://rb7epslc0ony"]
 
 [ext_resource type="Script" uid="uid://dk0oi4m1ejwnm" path="res://scripts/game/game.gd" id="1_sul5r"]
+[ext_resource type="Script" uid="uid://d3b5lan5su2wm" path="res://scripts/game/rewards/drop_pool_manager.gd" id="2_5v6r0"]
 [ext_resource type="PackedScene" uid="uid://4cuwakix7s6m" path="res://scenes/ui/pause_ui.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://cdnttiyol0kor" path="res://scenes/ui/in_game/in_game_ui.tscn" id="2_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://buxx70f7nn1ej" path="res://scenes/ui/reward_selection/reward_selection_ui.tscn" id="4_vaxfo"]
@@ -56,6 +57,10 @@ agent_radius = 30.0
 [node name="Game" type="Node2D" unique_id=1258737548]
 process_mode = 3
 script = ExtResource("1_sul5r")
+
+[node name="DropPoolManager" type="Node" parent="." unique_id=1935743290 node_paths=PackedStringArray("game")]
+script = ExtResource("2_5v6r0")
+game = NodePath("..")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1663960459]
 process_mode = 1
@@ -217,6 +222,8 @@ position = Vector2(576, 324)
 position = Vector2(576, 324)
 zoom = Vector2(0.8, 0.8)
 
+[connection signal="unlocked_unique_weapon_modifier_reward" from="." to="DropPoolManager" method="_on_game_unlocked_unique_weapon_modifier_reward"]
+[connection signal="unlocked_weapon" from="." to="DropPoolManager" method="_on_game_unlocked_weapon"]
 [connection signal="rush_ended" from="World/RushManager" to="World/EnemySpawners/EnemySpawner" method="_on_rush_ended"]
 [connection signal="rush_ended" from="World/RushManager" to="World/EnemySpawners/EnemySpawner2" method="_on_rush_ended"]
 [connection signal="rush_ended" from="World/RushManager" to="World/EnemySpawners/EnemySpawner3" method="_on_rush_ended"]

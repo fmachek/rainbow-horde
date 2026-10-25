@@ -9,6 +9,7 @@ signal rewards_waiting_changed(old_amount: int, new_amount: int)
 signal reward_kill_count_reached(new_kill_count: int)
 signal generated_reward_options(options: Array[Reward])
 signal unlocked_weapon(weapon: Weapon)
+signal unlocked_unique_weapon_modifier_reward(reward: ModifierReward)
 #endregion
 
 #region constants
@@ -43,6 +44,7 @@ var reward_rarity_thresholds: Dictionary[Rarity, float]
 # Disabled when the player dies
 var _handles_pause_key: bool = true
 
+@onready var drop_pool_manager: DropPoolManager = get_node("DropPoolManager")
 @onready var world: Node2D = get_node("World")
 @onready var player_character: PlayerCharacter = world.get_node("PlayerCharacter")
 
@@ -97,49 +99,10 @@ func resume() -> void:
 	resumed_game.emit()
 
 
-# This method could probably be split up...
 func generate_rewards() -> void:
-	var reward_pool: Array[Reward] = []
-	reward_pool.append_array(Weapon.WEAPON_REWARDS.values())
-	var unlocked_weapon_names: Array[String] = []
-	for weapon: Weapon in unlocked_weapons:
-		unlocked_weapon_names.append(weapon.weapon_data.name)
-	for weapon_name: String in WeaponModifier.MODIFIER_REWARDS.keys():
-		if weapon_name in unlocked_weapon_names:
-			var modifier_rewards: Array = WeaponModifier.MODIFIER_REWARDS[weapon_name]
-			for reward: ModifierReward in modifier_rewards:
-				var modifier_data: WeaponModifierData = reward.modifier_data
-				if modifier_data.is_unique:
-					if modifier_data in unlocked_unique_modifier_data:
-						continue
-				reward_pool.append(reward)
-	var selected_rewards: Array[Reward] = []
-	for i in range(options_per_reward):
-		if reward_pool.is_empty():
-			break
-		var rand: float = randf_range(0.0, 100.0)
-		var rarity_thresholds: Array[float] = reward_rarity_thresholds.values()
-		rarity_thresholds.sort()
-		for threshold: float in rarity_thresholds:
-			if rand < threshold or threshold == 100.0:
-				var rarity: Rarity = reward_rarity_thresholds.find_key(threshold)
-				var rarity_pool: Array[Reward] = []
-				for reward: Reward in reward_pool:
-					if reward.rarity == rarity:
-						rarity_pool.append(reward)
-				if not rarity_pool.is_empty():
-					var reward: Reward = rarity_pool.pick_random()
-					reward_pool.erase(reward)
-					selected_rewards.append(reward)
-					if reward is WeaponReward:
-						reward.base_damage_multiplier = 1.0 + (0.25 * (float(kill_count) / 20.0))
-				else:
-					# Fallback XP reward for the rarity (empty pool)
-					var fallback_reward: Reward = XP_REWARDS[rarity]
-					selected_rewards.append(fallback_reward)
-				break
-	if len(selected_rewards) > 0:
-		generated_reward_options.emit(selected_rewards)
+	var generated_rewards: Array[Reward] = drop_pool_manager.generate_reward_options(options_per_reward)
+	if len(generated_rewards) > 0:
+		generated_reward_options.emit(generated_rewards)
 
 
 func give_reward(reward: Reward, is_fallback: bool) -> void:
@@ -180,6 +143,7 @@ func give_modifier_reward(reward: ModifierReward) -> void:
 			unlocked_modifiers.append(modifier)
 			if modifier_data.is_unique:
 				unlocked_unique_modifier_data.append(modifier_data)
+				unlocked_unique_weapon_modifier_reward.emit(reward)
 			return
 
 
