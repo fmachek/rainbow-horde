@@ -10,6 +10,6 @@ color = Color(0, 1, 0, 1)
 enemy_health_multiplier = 0.75
 enemy_damage_multiplier = 0.75
 enemy_speed_multiplier = 0.9
-zone_swap_time = 30.0
+zone_swap_time = 15.0
 reward_choice_amount = 3
 metadata/_custom_type_script = "uid://b3ej0n4wvr6v3"

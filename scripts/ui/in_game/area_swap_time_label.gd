@@ -3,7 +3,7 @@ extends Label
 
 const PRIMARY_FONT_COLOR: Color = Color.WHITE
 const SECONDARY_FONT_COLOR: Color = Color(1.0, 0.5, 0.0, 1.0)
-const COLOR_CHANGE_THRESHOLD: float = 5.0
+const COLOR_CHANGE_THRESHOLD: float = 3.0
 
 
 func _ready() -> void:
