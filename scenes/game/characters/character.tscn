@@ -34,11 +34,13 @@ script = ExtResource("4_i1gcx")
 stat_name = "Damage"
 maximum = 10000
 value = 100
+is_percentage_based = true
 
 [node name="CriticalChance" type="Node" parent="Stats" unique_id=2133575546]
 script = ExtResource("4_i1gcx")
 stat_name = "Critical Chance"
 value = 10
+is_percentage_based = true
 
 [node name="Level" type="Node" parent="." unique_id=364693443]
 script = ExtResource("4_2igd0")

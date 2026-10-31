@@ -12,6 +12,11 @@
 [ext_resource type="Script" uid="uid://dal2l6cpkwbjo" path="res://scripts/ui/in_game/control_container.gd" id="8_n15f1"]
 [ext_resource type="Texture2D" uid="uid://b3ti7yuv5nuee" path="res://assets/ui/icons/keyboard_r_outline.png" id="8_utb7n"]
 [ext_resource type="Script" uid="uid://dwubym12mcqrj" path="res://scripts/ui/in_game/rush_start_info_container.gd" id="10_kgkpg"]
+[ext_resource type="PackedScene" uid="uid://2200topqsf6u" path="res://scenes/ui/in_game/stat_panel/stat_panel.tscn" id="12_hdvbb"]
+[ext_resource type="Script" uid="uid://bvkeie6tu0oq4" path="res://scripts/ui/in_game/stat_panel/open_button.gd" id="13_mubq4"]
+[ext_resource type="StyleBox" uid="uid://copvh7dluy2qu" path="res://resources/themes/in_game_ui/regular_button/normal.tres" id="13_pyob8"]
+[ext_resource type="StyleBox" uid="uid://cda142gpw3xxw" path="res://resources/themes/in_game_ui/regular_button/pressed.tres" id="14_cbx02"]
+[ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="14_vyjny"]
 
 [node name="InGameUI" type="Control" unique_id=1143177210]
 layout_mode = 3
@@ -253,6 +258,35 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="BottomLeftContainer" type="MarginContainer" parent="MarginContainer" unique_id=1601600161]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="StatPanel" parent="MarginContainer/BottomLeftContainer" unique_id=1244958600 instance=ExtResource("12_hdvbb")]
+visible = false
+layout_mode = 2
+
+[node name="OpenButton" type="Button" parent="MarginContainer/BottomLeftContainer" unique_id=2033122726]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = ExtResource("13_pyob8")
+theme_override_styles/normal_mirrored = ExtResource("13_pyob8")
+theme_override_styles/pressed = ExtResource("14_cbx02")
+theme_override_styles/pressed_mirrored = ExtResource("14_cbx02")
+theme_override_styles/hover = ExtResource("14_vyjny")
+theme_override_styles/hover_mirrored = ExtResource("14_vyjny")
+theme_override_styles/hover_pressed = ExtResource("14_cbx02")
+theme_override_styles/hover_pressed_mirrored = ExtResource("14_cbx02")
+theme_override_styles/focus = ExtResource("14_vyjny")
+text = "View stats"
+script = ExtResource("13_mubq4")
+
 [node name="RushStartInfoContainer" type="VBoxContainer" parent="." unique_id=712871305]
 visible = false
 layout_mode = 0
@@ -285,4 +319,7 @@ horizontal_alignment = 1
 wait_time = 3.0
 one_shot = true
 
+[connection signal="closed" from="MarginContainer/BottomLeftContainer/StatPanel" to="MarginContainer/BottomLeftContainer/OpenButton" method="_on_stat_panel_closed"]
+[connection signal="opened" from="MarginContainer/BottomLeftContainer/StatPanel" to="MarginContainer/BottomLeftContainer/OpenButton" method="_on_stat_panel_opened"]
+[connection signal="pressed" from="MarginContainer/BottomLeftContainer/OpenButton" to="MarginContainer/BottomLeftContainer/StatPanel" method="_on_open_button_pressed"]
 [connection signal="timeout" from="RushStartInfoContainer/FadeTimer" to="RushStartInfoContainer" method="_on_fade_timer_timeout"]

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://bm6v5e4kjmna2"]
+
+[node name="StatPanelLabel" type="Label" unique_id=1181681509]
+theme_override_constants/outline_size = 8

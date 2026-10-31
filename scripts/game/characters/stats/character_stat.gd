@@ -9,6 +9,7 @@ signal value_changed(new_value: int)
 @export var minimum: int = 0: set = set_minimum
 @export var maximum: int = 100: set = set_maximum
 @export var value: int: set = set_value
+@export var is_percentage_based: bool
 
 
 func _ready() -> void:

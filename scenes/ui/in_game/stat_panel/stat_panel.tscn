@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://2200topqsf6u"]
+
+[ext_resource type="Script" uid="uid://kbjpj5lnuau8" path="res://scripts/ui/in_game/stat_panel/stat_panel.gd" id="1_0l1by"]
+[ext_resource type="StyleBox" uid="uid://ce4yp2r2m5o2m" path="res://resources/themes/in_game_ui/stat_panel/panel.tres" id="1_a7qxl"]
+[ext_resource type="StyleBox" uid="uid://b71dgq7ag6mx6" path="res://resources/themes/in_game_ui/stat_panel/close_button/normal.tres" id="3_n1vk1"]
+[ext_resource type="StyleBox" uid="uid://b5mtgbm3p6w2t" path="res://resources/themes/in_game_ui/stat_panel/close_button/hover.tres" id="4_qvbyg"]
+[ext_resource type="StyleBox" uid="uid://rualajngboip" path="res://resources/themes/in_game_ui/stat_panel/close_button/pressed.tres" id="4_rknxp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvbyg"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="StatPanel" type="PanelContainer" unique_id=1244958600]
+clip_contents = true
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_a7qxl")
+script = ExtResource("1_0l1by")
+
+[node name="Wrapper" type="PanelContainer" parent="." unique_id=245013609]
+clip_children = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qvbyg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Wrapper" unique_id=403298122]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Wrapper/MarginContainer" unique_id=899139561]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=450631202]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=1818031995]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="StatNameColumn" type="VBoxContainer" parent="Wrapper/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1038007792]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatValueColumn" type="VBoxContainer" parent="Wrapper/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1057024249]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="Wrapper" unique_id=662115329]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("3_n1vk1")
+theme_override_styles/normal_mirrored = ExtResource("3_n1vk1")
+theme_override_styles/pressed = ExtResource("4_rknxp")
+theme_override_styles/pressed_mirrored = ExtResource("4_rknxp")
+theme_override_styles/hover = ExtResource("4_qvbyg")
+theme_override_styles/hover_mirrored = ExtResource("4_qvbyg")
+theme_override_styles/hover_pressed = ExtResource("4_rknxp")
+theme_override_styles/hover_pressed_mirrored = ExtResource("4_rknxp")
+theme_override_styles/disabled = ExtResource("3_n1vk1")
+theme_override_styles/disabled_mirrored = ExtResource("3_n1vk1")
+theme_override_styles/focus = ExtResource("4_qvbyg")
+text = "X"
+
+[connection signal="pressed" from="Wrapper/CloseButton" to="." method="_on_close_button_pressed"]

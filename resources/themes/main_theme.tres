@@ -15,8 +15,12 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
-bg_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lu654"]
+bg_color = Color(0, 0, 0, 0.2509804)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [resource]
 Button/constants/outline_size = 12
@@ -31,4 +35,4 @@ Button/styles/normal = ExtResource("3_g21io")
 Button/styles/normal_mirrored = ExtResource("3_g21io")
 Button/styles/pressed = ExtResource("2_8gw6x")
 Button/styles/pressed_mirrored = ExtResource("2_8gw6x")
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_l6cm7")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_lu654")
