@@ -3,6 +3,7 @@
 [ext_resource type="StyleBox" uid="uid://ce4yp2r2m5o2m" path="res://resources/themes/in_game_ui/stat_panel/panel.tres" id="1_yin04"]
 [ext_resource type="Script" uid="uid://c1ejlcn0topsk" path="res://scripts/ui/in_game/salvage_panel/salvage_panel.gd" id="2_yjpvm"]
 [ext_resource type="StyleBox" uid="uid://b71dgq7ag6mx6" path="res://resources/themes/in_game_ui/stat_panel/close_button/normal.tres" id="3_8kddo"]
+[ext_resource type="Texture2D" uid="uid://b653ynkah6fkw" path="res://assets/ui/icons/info.svg" id="3_yjpvm"]
 [ext_resource type="StyleBox" uid="uid://rualajngboip" path="res://resources/themes/in_game_ui/stat_panel/close_button/pressed.tres" id="4_mkevx"]
 [ext_resource type="StyleBox" uid="uid://b5mtgbm3p6w2t" path="res://resources/themes/in_game_ui/stat_panel/close_button/hover.tres" id="5_hdnr8"]
 
@@ -47,6 +48,19 @@ layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "Salvaging"
 horizontal_alignment = 1
+
+[node name="InfoIcon" type="TextureRect" parent="Wrapper/MarginContainer/VBoxContainer/Label" unique_id=20430903]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 19.0
+offset_bottom = 20.0
+tooltip_text = "If you don't need a weapon anymore, you can 
+salvage it for XP. The amount of XP increases
+with each modifier applied to the weapon.
+You can unlock the weapon again later."
+mouse_default_cursor_shape = 16
+texture = ExtResource("3_yjpvm")
+expand_mode = 3
 
 [node name="HSeparator" type="HSeparator" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=1429189093]
 layout_mode = 2
