@@ -42,6 +42,8 @@ func load_modifier_reward(reward: ModifierReward) -> void:
 	if not modifier_data.description.is_empty():
 		description_label.text = modifier_data.description
 		description_label.show()
+	if modifier_data.variable_modifications.is_empty():
+		stat_mod_label.hide()
 
 
 func get_variable_name(target_var: String) -> String:

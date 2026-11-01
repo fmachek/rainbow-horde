@@ -3,10 +3,19 @@
 [ext_resource type="Texture2D" uid="uid://c6gf8fuibc2f0" path="res://assets/sprites/placeholder.png" id="1_5jrbn"]
 [ext_resource type="StyleBox" uid="uid://d30s3mnbh1uac" path="res://styles/rewards/reward_panel.tres" id="1_rxrxf"]
 [ext_resource type="Script" uid="uid://82ii4t5dtlqx" path="res://scripts/ui/reward_selection/modifier_reward_element.gd" id="2_e0ccu"]
+[ext_resource type="StyleBox" uid="uid://copvh7dluy2qu" path="res://resources/themes/in_game_ui/regular_button/normal.tres" id="4_18twh"]
+[ext_resource type="StyleBox" uid="uid://cda142gpw3xxw" path="res://resources/themes/in_game_ui/regular_button/pressed.tres" id="5_yb0f7"]
+[ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="6_v5ibr"]
+[ext_resource type="StyleBox" uid="uid://b6cumkhuhgasx" path="res://resources/themes/in_game_ui/regular_button/disabled.tres" id="7_ywcgy"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_xaq4n"]
+color = Color(1, 1, 1, 0.25)
+grow_begin = -2.0
+grow_end = -2.0
 
 [node name="ModifierRewardElement" type="PanelContainer" unique_id=1628787008]
-custom_minimum_size = Vector2(220, 400)
-custom_maximum_size = Vector2(220, 400)
+custom_minimum_size = Vector2(220, 430)
+custom_maximum_size = Vector2(220, 430)
 theme_override_styles/panel = ExtResource("1_rxrxf")
 script = ExtResource("2_e0ccu")
 
@@ -16,13 +25,13 @@ theme_override_constants/separation = 20
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1422161677]
 layout_mode = 2
-theme_override_constants/margin_left = 5
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 5
+theme_override_constants/margin_right = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=919896001]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=513713123]
 layout_mode = 2
@@ -42,6 +51,11 @@ layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "Weapon name"
 horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1083949422]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxLine_xaq4n")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1541653366]
 layout_mode = 2
@@ -63,6 +77,11 @@ theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=800696189]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxLine_xaq4n")
+
 [node name="BottomContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2147395816]
 layout_mode = 2
 size_flags_vertical = 3
@@ -71,8 +90,8 @@ alignment = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=1917879594]
 layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_right = 5
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
 
 [node name="UniqueLabel" type="Label" parent="VBoxContainer/BottomContainer/MarginContainer" unique_id=19458818]
 unique_name_in_owner = true
@@ -86,21 +105,50 @@ text = "This modifier is unique (you can only unlock it once)."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="ButtonContainer" type="VBoxContainer" parent="VBoxContainer/BottomContainer" unique_id=1710104617]
+[node name="ButtonContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=1659425673]
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
-[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer" unique_id=847300194]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/BottomContainer/ButtonContainer" unique_id=254909405]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SelectButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer/VBoxContainer" unique_id=847300194]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 8
+theme_override_styles/normal = ExtResource("4_18twh")
+theme_override_styles/normal_mirrored = ExtResource("4_18twh")
+theme_override_styles/pressed = ExtResource("5_yb0f7")
+theme_override_styles/pressed_mirrored = ExtResource("5_yb0f7")
+theme_override_styles/hover = ExtResource("6_v5ibr")
+theme_override_styles/hover_mirrored = ExtResource("6_v5ibr")
+theme_override_styles/hover_pressed = ExtResource("5_yb0f7")
+theme_override_styles/hover_pressed_mirrored = ExtResource("5_yb0f7")
+theme_override_styles/disabled = ExtResource("7_ywcgy")
+theme_override_styles/disabled_mirrored = ExtResource("7_ywcgy")
+theme_override_styles/focus = ExtResource("6_v5ibr")
 disabled = true
 text = "Select"
 
-[node name="SalvageButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer" unique_id=650611441]
+[node name="SalvageButton" type="Button" parent="VBoxContainer/BottomContainer/ButtonContainer/VBoxContainer" unique_id=650611441]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 8
+theme_override_styles/normal = ExtResource("4_18twh")
+theme_override_styles/normal_mirrored = ExtResource("4_18twh")
+theme_override_styles/pressed = ExtResource("5_yb0f7")
+theme_override_styles/pressed_mirrored = ExtResource("5_yb0f7")
+theme_override_styles/hover = ExtResource("6_v5ibr")
+theme_override_styles/hover_mirrored = ExtResource("6_v5ibr")
+theme_override_styles/hover_pressed = ExtResource("5_yb0f7")
+theme_override_styles/hover_pressed_mirrored = ExtResource("5_yb0f7")
+theme_override_styles/disabled = ExtResource("7_ywcgy")
+theme_override_styles/disabled_mirrored = ExtResource("7_ywcgy")
+theme_override_styles/focus = ExtResource("6_v5ibr")
 disabled = true
 text = "Salvage for %d XP"
 
@@ -108,6 +156,6 @@ text = "Salvage for %d XP"
 one_shot = true
 autostart = true
 
-[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/SelectButton" to="." method="_on_select_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/SalvageButton" to="." method="_on_salvage_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/VBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/BottomContainer/ButtonContainer/VBoxContainer/SalvageButton" to="." method="_on_salvage_button_pressed"]
 [connection signal="timeout" from="EnableTimer" to="." method="_on_enable_timer_timeout"]
