@@ -11,6 +11,8 @@ signal mouse_pressed()
 signal holder_changed(old_holder: Character, new_holder: Character)
 signal paused_cooldown()
 signal resumed_cooldown()
+signal salvage_value_changed(new_value: int)
+signal salvaged()
 #endregion
 
 #region constants
@@ -47,6 +49,13 @@ const WEAPON_REWARDS: Dictionary[String, WeaponReward] = {
 	"Machine Gun": preload("res://resources/rewards/weapon_rewards/machine_gun_reward.tres"),
 	"Flamethrower": preload("res://resources/rewards/weapon_rewards/flamethrower_reward.tres")
 }
+
+const BASE_RARITY_SALVAGE_VALUES: Dictionary[Rarity, int] = {
+	Rarity.COMMON: 50,
+	Rarity.UNCOMMON: 100,
+	Rarity.RARE: 150,
+	Rarity.EPIC: 200
+}
 #endregion
 
 @export var weapon_data: WeaponData
@@ -73,9 +82,12 @@ var team: Character.Team = Character.Team.PLAYER
 
 var is_on_cooldown: bool = false
 
+var salvage_value: int = 0: set = set_salvage_value
+
 var _mouse_hovering: bool = false
 var _player_within_range: bool = false
 var _is_firing: bool = false
+var _was_salvaged: bool = false
 
 #region onready variables
 @onready var modifiers: Node = get_node("Modifiers")
@@ -93,6 +105,7 @@ func _ready() -> void:
 	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(2))
 	holder_changed.connect(name_label.hide.unbind(2))
 	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
+	salvaged.connect(SignalBus.salvaged_weapon.emit.bind(self))
 	fired.connect(start_cooldown)
 	holder_changed.connect(_on_holder_changed)
 	cooldown = weapon_data.base_cooldown
@@ -103,6 +116,7 @@ func _ready() -> void:
 		"font_color",
 		RarityManager.RARITY_COLORS[weapon_data.rarity]
 	)
+	salvage_value = BASE_RARITY_SALVAGE_VALUES[weapon_data.rarity]
 
 
 func fire() -> bool:
@@ -137,6 +151,15 @@ func turn_to(direction: Vector2) -> void:
 func aim_at(target_pos: Vector2) -> void:
 	aim_direction = body.global_position.direction_to(target_pos)
 	turn_to(aim_direction)
+
+
+func salvage() -> bool:
+	if _was_salvaged:
+		return false
+	_was_salvaged = true
+	salvaged.emit()
+	queue_free()
+	return true
 
 
 func get_current_cooldown() -> float:
@@ -176,6 +199,15 @@ func set_holder(new_holder: Character) -> void:
 	var old_holder = holder
 	holder = new_holder
 	holder_changed.emit(old_holder, new_holder)
+
+
+func set_salvage_value(new_value: int) -> void:
+	if salvage_value == new_value:
+		return
+	if new_value < 0:
+		return
+	salvage_value = new_value
+	salvage_value_changed.emit(new_value)
 #endregion
 
 

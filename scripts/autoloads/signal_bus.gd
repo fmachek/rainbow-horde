@@ -64,6 +64,11 @@ signal rush_ended()
 signal death_fade_in_finished()
 #endregion
 
+#region weapon salvaging
+signal pressed_salvage_weapon(weapon: Weapon)
+signal salvaged_weapon(weapon: Weapon)
+#endregion
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS

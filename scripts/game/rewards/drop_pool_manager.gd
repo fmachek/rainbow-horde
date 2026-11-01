@@ -20,6 +20,7 @@ var drop_pool: Dictionary[Rarity, Array] = {
 
 
 func _ready() -> void:
+	SignalBus.salvaged_weapon.connect(_on_salvaged_weapon)
 	generate_initial_drop_pool.call_deferred()
 
 
@@ -82,3 +83,17 @@ func _on_game_unlocked_unique_weapon_modifier_reward(reward: ModifierReward) -> 
 	var rarity_pool: Array = drop_pool[rarity]
 	if reward in rarity_pool:
 		rarity_pool.erase(reward)
+
+
+func _on_salvaged_weapon(weapon: Weapon) -> void:
+	var weapon_data: WeaponData = weapon.weapon_data
+	for rarity: Rarity in drop_pool:
+		var rarity_pool: Array = drop_pool[rarity]
+		var new_pool: Array[Reward] = []
+		for reward: Reward in rarity_pool:
+			if reward is ModifierReward:
+				if reward.modifier_data.target_weapon_data != weapon_data:
+					new_pool.append(reward)
+			else:
+				new_pool.append(reward)
+		drop_pool[rarity] = new_pool

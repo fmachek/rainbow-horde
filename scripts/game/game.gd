@@ -64,6 +64,7 @@ func _ready() -> void:
 	SignalBus.selected_reward.connect(give_reward)
 	SignalBus.selected_reward.connect(_generate_waiting_reward.unbind(2))
 	SignalBus.reward_ui_accepted.connect(_generate_waiting_reward)
+	SignalBus.pressed_salvage_weapon.connect(_on_pressed_salvage_weapon)
 	rewards_waiting_changed.connect(SignalBus.rewards_waiting_changed.emit)
 	generated_reward_options.connect(SignalBus.generated_reward_options.emit)
 	unlocked_weapon.connect(SignalBus.unlocked_weapon.emit)
@@ -141,6 +142,7 @@ func give_modifier_reward(reward: ModifierReward) -> void:
 			var modifier: WeaponModifier = modifier_scene.instantiate()
 			weapon.apply_modifier(modifier)
 			unlocked_modifiers.append(modifier)
+			weapon.salvage_value += reward.fallback_xp / 4
 			if modifier_data.is_unique:
 				unlocked_unique_modifier_data.append(modifier_data)
 				unlocked_unique_weapon_modifier_reward.emit(reward)
@@ -203,3 +205,23 @@ func _generate_waiting_reward() -> void:
 
 func _on_player_died() -> void:
 	UserManager.save_kill_count(difficulty, kill_count)
+
+
+func _on_pressed_salvage_weapon(weapon: Weapon) -> void:
+	var value: int = weapon.salvage_value
+	if player_character.weapon == weapon:
+		player_character.drop_weapon()
+	if weapon.salvage():
+		unlocked_weapons.erase(weapon)
+		# The modifiers must also be removed from static arrays
+		var new_unlocked_array: Array[WeaponModifier] = []
+		for mod: WeaponModifier in unlocked_modifiers:
+			if mod.modifier_data.target_weapon_data != weapon.weapon_data:
+				new_unlocked_array.append(mod)
+		unlocked_modifiers = new_unlocked_array
+		var new_unique_array: Array[WeaponModifierData] = []
+		for mod: WeaponModifierData in unlocked_unique_modifier_data:
+			if mod.target_weapon_data != weapon.weapon_data:
+				new_unique_array.append(mod)
+		unlocked_unique_modifier_data = new_unique_array
+		player_character.level.current_xp += value

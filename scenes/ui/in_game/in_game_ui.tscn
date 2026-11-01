@@ -15,8 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://2200topqsf6u" path="res://scenes/ui/in_game/stat_panel/stat_panel.tscn" id="12_hdvbb"]
 [ext_resource type="Script" uid="uid://bvkeie6tu0oq4" path="res://scripts/ui/in_game/stat_panel/open_button.gd" id="13_mubq4"]
 [ext_resource type="StyleBox" uid="uid://copvh7dluy2qu" path="res://resources/themes/in_game_ui/regular_button/normal.tres" id="13_pyob8"]
+[ext_resource type="PackedScene" uid="uid://cd2b2korbsg46" path="res://scenes/ui/in_game/salvage_panel/salvage_panel.tscn" id="13_sfnl1"]
 [ext_resource type="StyleBox" uid="uid://cda142gpw3xxw" path="res://resources/themes/in_game_ui/regular_button/pressed.tres" id="14_cbx02"]
 [ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="14_vyjny"]
+[ext_resource type="Script" uid="uid://0lnfysilrvn3" path="res://scripts/ui/in_game/salvage_panel/open_button.gd" id="23_vaoxu"]
 
 [node name="InGameUI" type="Control" unique_id=1143177210]
 layout_mode = 3
@@ -267,8 +269,13 @@ theme_override_constants/separation = 10
 
 [node name="PanelContainer" type="HBoxContainer" parent="MarginContainer/BottomLeftContainer" unique_id=817414789]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="StatPanel" parent="MarginContainer/BottomLeftContainer/PanelContainer" unique_id=1244958600 instance=ExtResource("12_hdvbb")]
+visible = false
+layout_mode = 2
+
+[node name="SalvagePanel" parent="MarginContainer/BottomLeftContainer/PanelContainer" unique_id=1329525931 instance=ExtResource("13_sfnl1")]
 visible = false
 layout_mode = 2
 
@@ -296,6 +303,28 @@ theme_override_styles/focus = ExtResource("14_vyjny")
 toggle_mode = true
 text = "View stats"
 script = ExtResource("13_mubq4")
+
+[node name="SalvagePanelOpenButton" type="Button" parent="MarginContainer/BottomLeftContainer/ButtonContainer" unique_id=370574043]
+custom_minimum_size = Vector2(106, 0)
+custom_maximum_size = Vector2(106, -1)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = ExtResource("13_pyob8")
+theme_override_styles/normal_mirrored = ExtResource("13_pyob8")
+theme_override_styles/pressed = ExtResource("14_cbx02")
+theme_override_styles/pressed_mirrored = ExtResource("14_cbx02")
+theme_override_styles/hover = ExtResource("14_vyjny")
+theme_override_styles/hover_mirrored = ExtResource("14_vyjny")
+theme_override_styles/hover_pressed = ExtResource("14_cbx02")
+theme_override_styles/hover_pressed_mirrored = ExtResource("14_cbx02")
+theme_override_styles/focus = ExtResource("14_vyjny")
+toggle_mode = true
+text = "Salvaging"
+script = ExtResource("23_vaoxu")
 
 [node name="RushStartInfoContainer" type="VBoxContainer" parent="." unique_id=712871305]
 visible = false
@@ -331,5 +360,7 @@ one_shot = true
 
 [connection signal="closed" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_closed"]
 [connection signal="opened" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_opened"]
+[connection signal="closed" from="MarginContainer/BottomLeftContainer/PanelContainer/SalvagePanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" method="_on_salvage_panel_closed"]
 [connection signal="toggled" from="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" to="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" method="_on_open_button_toggled"]
+[connection signal="toggled" from="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" to="MarginContainer/BottomLeftContainer/PanelContainer/SalvagePanel" method="_on_open_button_toggled"]
 [connection signal="timeout" from="RushStartInfoContainer/FadeTimer" to="RushStartInfoContainer" method="_on_fade_timer_timeout"]
