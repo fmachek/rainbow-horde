@@ -8,8 +8,8 @@ signal regeneration_amount_changed(new: int)
 
 const MIN_REGEN_TICK: float = 0.1
 
+@export var health_regen: CharacterStat
 @export var regeneration_tick: float = 1.0: set = set_regeneration_tick
-@export var regeneration_amount: int = 1: set = set_regeneration_amount
 
 var maximum: int = 100: set = set_maximum
 var current: int = maximum: set = set_current
@@ -56,13 +56,6 @@ func set_regeneration_tick(new_value: float) -> void:
 		return
 	regeneration_tick = new_value
 	regeneration_tick_changed.emit(new_value)
-
-
-func set_regeneration_amount(new_value: int) -> void:
-	if new_value < 0:
-		return
-	regeneration_amount = new_value
-	regeneration_amount_changed.emit(new_value)
 #endregion
 
 
@@ -104,4 +97,4 @@ func _on_current_changed(new_current: int) -> void:
 func _on_regeneration_timer_timeout() -> void:
 	if current == 0:
 		return
-	current += regeneration_amount
+	current += health_regen.value
