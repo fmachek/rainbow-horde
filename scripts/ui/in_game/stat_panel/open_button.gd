@@ -2,8 +2,9 @@ extends Button
 
 
 func _on_stat_panel_opened() -> void:
-	hide()
+	text = "Hide stats"
 
 
 func _on_stat_panel_closed() -> void:
-	show()
+	text = "View stats"
+	set_pressed_no_signal(false)

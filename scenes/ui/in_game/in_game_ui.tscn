@@ -258,17 +258,26 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BottomLeftContainer" type="MarginContainer" parent="MarginContainer" unique_id=1601600161]
+[node name="BottomLeftContainer" type="VBoxContainer" parent="MarginContainer" unique_id=152328050]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 mouse_filter = 2
+theme_override_constants/separation = 10
 
-[node name="StatPanel" parent="MarginContainer/BottomLeftContainer" unique_id=1244958600 instance=ExtResource("12_hdvbb")]
+[node name="PanelContainer" type="HBoxContainer" parent="MarginContainer/BottomLeftContainer" unique_id=817414789]
+layout_mode = 2
+
+[node name="StatPanel" parent="MarginContainer/BottomLeftContainer/PanelContainer" unique_id=1244958600 instance=ExtResource("12_hdvbb")]
 visible = false
 layout_mode = 2
 
-[node name="OpenButton" type="Button" parent="MarginContainer/BottomLeftContainer" unique_id=2033122726]
+[node name="ButtonContainer" type="HBoxContainer" parent="MarginContainer/BottomLeftContainer" unique_id=575331674]
+layout_mode = 2
+
+[node name="StatPanelOpenButton" type="Button" parent="MarginContainer/BottomLeftContainer/ButtonContainer" unique_id=2033122726]
+custom_minimum_size = Vector2(106, 0)
+custom_maximum_size = Vector2(106, -1)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -284,6 +293,7 @@ theme_override_styles/hover_mirrored = ExtResource("14_vyjny")
 theme_override_styles/hover_pressed = ExtResource("14_cbx02")
 theme_override_styles/hover_pressed_mirrored = ExtResource("14_cbx02")
 theme_override_styles/focus = ExtResource("14_vyjny")
+toggle_mode = true
 text = "View stats"
 script = ExtResource("13_mubq4")
 
@@ -319,7 +329,7 @@ horizontal_alignment = 1
 wait_time = 3.0
 one_shot = true
 
-[connection signal="closed" from="MarginContainer/BottomLeftContainer/StatPanel" to="MarginContainer/BottomLeftContainer/OpenButton" method="_on_stat_panel_closed"]
-[connection signal="opened" from="MarginContainer/BottomLeftContainer/StatPanel" to="MarginContainer/BottomLeftContainer/OpenButton" method="_on_stat_panel_opened"]
-[connection signal="pressed" from="MarginContainer/BottomLeftContainer/OpenButton" to="MarginContainer/BottomLeftContainer/StatPanel" method="_on_open_button_pressed"]
+[connection signal="closed" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_closed"]
+[connection signal="opened" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_opened"]
+[connection signal="toggled" from="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" to="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" method="_on_open_button_toggled"]
 [connection signal="timeout" from="RushStartInfoContainer/FadeTimer" to="RushStartInfoContainer" method="_on_fade_timer_timeout"]

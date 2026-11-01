@@ -69,9 +69,12 @@ func _on_player_character_ready(plr: PlayerCharacter) -> void:
 			load_player_health(stat)
 
 
-func _on_open_button_pressed() -> void:
-	open()
-
-
 func _on_close_button_pressed() -> void:
 	close()
+
+
+func _on_open_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		open()
+	else:
+		close()
