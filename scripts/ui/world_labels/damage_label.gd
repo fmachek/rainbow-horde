@@ -3,6 +3,7 @@ extends Label
 
 const PLAYER_DMG_TAKEN_COLOR: Color = Color(0.95, 0.0, 0.0, 1.0)
 const ENEMY_DMG_TAKEN_COLOR: Color = Color(1.0, 1.0, 1.0, 1.0)
+const HEAL_COLOR: Color = Color(0.0, 1.0, 0.0, 1.0)
 const Y_MOVEMENT: float = -30.0
 const TWEEN_TIME: float = 1.0
 
@@ -19,6 +20,11 @@ func display_damage_taken(amount: int, is_crit: bool, character: Character) -> v
 		display_player_damage_taken(amount, is_crit)
 	else:
 		display_enemy_damage_taken(amount, is_crit)
+
+
+func display_heal(amount: int) -> void:
+	set_damage_text(amount, false)
+	add_theme_color_override("font_color", HEAL_COLOR)
 
 
 func display_player_damage_taken(amount: int, is_crit: bool) -> void:

@@ -12,9 +12,7 @@ radius = 2000.0
 [node name="Enemy" unique_id=1273195373 instance=ExtResource("1_4y8uf")]
 script = ExtResource("2_jiwdm")
 receiving_attack_color = 0
-
-[node name="Health" parent="Stats" parent_id_path=PackedInt32Array(1107725295) index="0" unique_id=42128647]
-regeneration_amount = 0
+heal_pickup_drop_chance = 10.0
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1236890807]
 shape = SubResource("RectangleShape2D_4y8uf")

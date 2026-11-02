@@ -5,6 +5,7 @@ extends CharacterBody2D
 signal died()
 signal critical_chance_changed(new_chance: int)
 signal took_damage(amount: int, was_crit: bool)
+signal healed(amount: int)
 signal level_changed(new_level: int)
 #endregion
 
@@ -70,6 +71,11 @@ func take_damage(amount: int, crit_chance: float) -> void:
 	var damage_taken: int = health.take_damage(amount)
 	print("%s took %d damage." % [name, damage_taken])
 	took_damage.emit(damage_taken, is_crit)
+
+
+func heal(amount: int) -> void:
+	health.current += amount
+	healed.emit(amount)
 
 
 func die() -> void:

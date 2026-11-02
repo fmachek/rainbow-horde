@@ -32,6 +32,7 @@ signal player_gained_xp(amount: int)
 
 signal player_character_ready(player_character: PlayerCharacter)
 signal player_died()
+signal player_healed(amount: int, player: PlayerCharacter)
 
 #endregion
 

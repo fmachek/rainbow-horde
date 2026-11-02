@@ -7,8 +7,11 @@ signal lost_target()
 const AttackColor = ColorArea.AttackColor
 
 @export var receiving_attack_color: AttackColor
+@export var heal_pickup_drop_chance: float = 10.0
 
 var target: Character: set = set_target
+
+var heal_pickup_scene: PackedScene = preload("uid://o35uw6lj6k1s")
 
 @onready var detection_area: Area2D = get_node("CharacterDetectionArea")
 @onready var nav_agent: NavigationAgent2D = get_node("NavigationAgent2D")
@@ -23,6 +26,7 @@ func _ready() -> void:
 	target_changed.connect(_connect_target_signals)
 	target_changed.connect(_check_target_existence)
 	lost_target.connect(_stop_following_target)
+	died.connect(_roll_for_heal_pickup)
 	
 	nav_agent.max_speed = movement_speed
 	sprite.modulate = ColorArea.SPRITE_COLORS[receiving_attack_color]
@@ -101,3 +105,15 @@ func _on_character_detection_area_body_entered(body: Node2D) -> void:
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
 	move_and_slide()
+
+
+func _roll_for_heal_pickup() -> void:
+	var rand: float = randf_range(0.0, 100.0)
+	if rand < heal_pickup_drop_chance:
+		_drop_heal_pickup.call_deferred()
+
+
+func _drop_heal_pickup() -> void:
+	var pickup: Node2D = heal_pickup_scene.instantiate()
+	pickup.global_position = global_position
+	get_parent().add_child(pickup)

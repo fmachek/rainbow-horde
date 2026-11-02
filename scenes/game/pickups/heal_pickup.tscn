@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://o35uw6lj6k1s"]
+
+[ext_resource type="Script" uid="uid://dgim14cbbv1b8" path="res://scripts/game/pickups/heal_pickup.gd" id="1_luxbj"]
+[ext_resource type="Texture2D" uid="uid://dmw1wfhe5b6to" path="res://assets/sprites/pickups/heal_pickup.svg" id="2_luxbj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2exp"]
+radius = 20.0
+
+[node name="HealPickup" type="Node2D" unique_id=124619604]
+script = ExtResource("1_luxbj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2077132827]
+modulate = Color(0, 1, 0, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_luxbj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1582944666]
+collision_layer = 32
+collision_mask = 64
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1336710039]
+shape = SubResource("CircleShape2D_h2exp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

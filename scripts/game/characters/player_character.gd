@@ -25,6 +25,7 @@ func _ready() -> void:
 	level.required_xp_changed.connect(SignalBus.player_required_xp_changed.emit)
 	level.gained_xp.connect(SignalBus.player_gained_xp.emit)
 	died.connect(SignalBus.player_died.emit)
+	healed.connect(SignalBus.player_healed.emit.bind(self))
 	critical_chance_changed.connect(_update_weapon_crit_chance)
 	attack_color_changed.connect(_update_weapon_attack_color)
 	attack_color_changed.connect(_update_color_sprite)
