@@ -8,7 +8,11 @@ extends Gun
 
 func _perform_action() -> void:
 	var fire_time: float = 1.0 / fire_rate
-	var amount: int = projectile_amount
+	var amount: int
+	if current_ammo >= projectile_amount:
+		amount = projectile_amount
+	else:
+		amount = current_ammo
 	var spread: float = projectile_spread
 	fire_timer.wait_time = fire_time
 	for i in range(amount):

@@ -95,16 +95,21 @@ func fire_projectile(direction: Vector2) -> Projectile:
 
 
 func fire_projectile_cone(amount: int, spread_angle: float, direction: Vector2) -> Array[Projectile]:
-	if amount <= 0:
+	var actual_amount: int
+	if current_ammo >= amount:
+		actual_amount = amount
+	else:
+		actual_amount = current_ammo
+	if actual_amount <= 0:
 		return []
-	if amount == 1:
+	if actual_amount == 1:
 		var projectile: Projectile = fire_projectile(direction)
 		return [projectile]
 	var center_angle: float = direction.angle()
 	var start_angle: float = center_angle - spread_angle / 2
 	var projectiles: Array[Projectile] = []
-	for i in range(amount):
-		var angle: float = start_angle + (spread_angle / (amount - 1)) * i
+	for i in range(actual_amount):
+		var angle: float = start_angle + (spread_angle / (actual_amount - 1)) * i
 		var dir: Vector2 = Vector2.from_angle(angle)
 		var projectile: Projectile = fire_projectile(dir)
 		projectiles.append(projectile)
