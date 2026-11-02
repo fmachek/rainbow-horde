@@ -90,18 +90,22 @@ func fire_projectile(direction: Vector2) -> Projectile:
 	projectile.global_position = muzzle.global_position
 	fired_projectile.emit(projectile)
 	SignalBus.projectile_spawned.emit(projectile)
-	current_ammo -= 1
+	if max_ammo > 0:
+		current_ammo -= 1
 	return projectile
 
 
 func fire_projectile_cone(amount: int, spread_angle: float, direction: Vector2) -> Array[Projectile]:
 	var actual_amount: int
-	if current_ammo >= amount:
-		actual_amount = amount
+	if max_ammo > 0:
+		if current_ammo >= amount:
+			actual_amount = amount
+		else:
+			actual_amount = current_ammo
+		if actual_amount <= 0:
+			return []
 	else:
-		actual_amount = current_ammo
-	if actual_amount <= 0:
-		return []
+		actual_amount = amount
 	if actual_amount == 1:
 		var projectile: Projectile = fire_projectile(direction)
 		return [projectile]
