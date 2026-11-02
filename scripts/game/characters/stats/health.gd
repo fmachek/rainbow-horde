@@ -39,7 +39,7 @@ func set_current(new_value: int) -> void:
 	if new_value < 0:
 		return
 	if new_value > maximum:
-		return
+		new_value = maximum
 	current = new_value
 	current_changed.emit(new_value)
 
