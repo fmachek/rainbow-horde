@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dqcfphj8sx1mc"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_o7pwc"]
+[ext_resource type="Resource" uid="uid://duvwjvxdahscl" path="res://resources/weapon_modifier_data/pistol/pistol_modifier_4.tres" id="2_70de8"]
+
+[node name="PistolModifier" unique_id=884137360 instance=ExtResource("1_o7pwc")]
+modifier_data = ExtResource("2_70de8")

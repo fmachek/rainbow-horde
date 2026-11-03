@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://dyex5x43qe88y"]
-
-[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_4e7m1"]
-[ext_resource type="Resource" uid="uid://dbsxqq5lh3y1s" path="res://resources/weapon_modifier_data/pistol/pistol_cooldown_decrease.tres" id="2_2l6sa"]
-
-[node name="PistolCooldownDecrease" unique_id=884137360 instance=ExtResource("1_4e7m1")]
-modifier_data = ExtResource("2_2l6sa")

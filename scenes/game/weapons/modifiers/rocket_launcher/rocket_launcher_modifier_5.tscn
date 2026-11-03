@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cddg8pf3ynnvi"]
+
+[ext_resource type="Script" uid="uid://dykmc4rkwpdy7" path="res://scripts/game/weapons/modifiers/rocket_launcher/rocket_launcher_fire_modifier.gd" id="1_wn8cl"]
+[ext_resource type="PackedScene" uid="uid://bcraop7w01emh" path="res://scenes/game/weapons/listeners/rocket_launcher_fire_listener.tscn" id="2_aeajw"]
+[ext_resource type="Resource" uid="uid://dm5i5fcj778t" path="res://resources/weapon_modifier_data/rocket_launcher/rocket_launcher_modifier_5.tres" id="3_wn8cl"]
+
+[node name="RocketLauncherModifier" type="Node" unique_id=1900949683]
+script = ExtResource("1_wn8cl")
+ground_fire_scene_uid = "uid://b1xr5pfi3k323"
+rocket_damage_divisor = 30
+fire_time_per_tick = 0.5
+fire_total_ticks = 20
+weapon_listener_scene = ExtResource("2_aeajw")
+modifier_data = ExtResource("3_wn8cl")
+metadata/_custom_type_script = "uid://cljljvo2jtjk1"

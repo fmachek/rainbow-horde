@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://cm28vlvpnjgvm"]
-
-[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_33o23"]
-[ext_resource type="Resource" uid="uid://cm6t5ifa8jj8i" path="res://resources/weapon_modifier_data/rifle/rifle_ammo_buff.tres" id="2_nkclh"]
-
-[node name="RifleAmmoBuff" unique_id=884137360 instance=ExtResource("1_33o23")]
-modifier_data = ExtResource("2_nkclh")

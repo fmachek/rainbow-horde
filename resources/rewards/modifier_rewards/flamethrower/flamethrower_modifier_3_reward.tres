@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://cbs7ss6tp0sla"]
+
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_5fqks"]
+[ext_resource type="Resource" uid="uid://bpa6kle7wsb77" path="res://resources/weapon_modifier_data/flamethrower/flamethrower_modifier_3.tres" id="1_uc010"]
+
+[resource]
+script = ExtResource("1_5fqks")
+modifier_data = ExtResource("1_uc010")
+fallback_xp = 200
+rarity = 3
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

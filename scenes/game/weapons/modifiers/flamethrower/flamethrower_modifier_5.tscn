@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dljirc7lcffo5"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_6y2rb"]
+[ext_resource type="Resource" uid="uid://dchaviguevl5" path="res://resources/weapon_modifier_data/flamethrower/flamethrower_modifier_5.tres" id="2_6811d"]
+
+[node name="FlamethrowerModifier" unique_id=884137360 instance=ExtResource("1_6y2rb")]
+modifier_data = ExtResource("2_6811d")

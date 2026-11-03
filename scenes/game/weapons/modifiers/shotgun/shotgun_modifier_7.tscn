@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dns65ucqlhd18"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_qc2fq"]
+[ext_resource type="Script" uid="uid://cljljvo2jtjk1" path="res://scripts/game/weapons/modifiers/listening_modifier.gd" id="2_jft3s"]
+[ext_resource type="PackedScene" uid="uid://caw8j14t7im8n" path="res://scenes/game/weapons/listeners/shotgun_bleed_listener.tscn" id="3_q8tkg"]
+[ext_resource type="Resource" uid="uid://trg2p7hj6p7m" path="res://resources/weapon_modifier_data/shotgun/shotgun_modifier_7.tres" id="4_ev3fh"]
+
+[node name="ShotgunModifier" unique_id=884137360 instance=ExtResource("1_qc2fq")]
+script = ExtResource("2_jft3s")
+weapon_listener_scene = ExtResource("3_q8tkg")
+modifier_data = ExtResource("4_ev3fh")

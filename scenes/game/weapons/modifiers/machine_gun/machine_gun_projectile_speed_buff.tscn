@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://dcd2f2pop0d3i"]
-
-[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_eiyey"]
-[ext_resource type="Resource" uid="uid://d12jvkm3rf4mp" path="res://resources/weapon_modifier_data/machine_gun/machine_gun_projectile_speed_buff.tres" id="2_ipbt8"]
-
-[node name="MachineGunProjectileSpeedBuff" unique_id=884137360 instance=ExtResource("1_eiyey")]
-modifier_data = ExtResource("2_ipbt8")

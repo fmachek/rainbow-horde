@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://cap6keesh1pfr"]
-
-[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_qhjth"]
-[ext_resource type="Resource" uid="uid://bs5uyh265ub20" path="res://resources/weapon_modifier_data/rocket_launcher/rocket_launcher_cooldown_decrease.tres" id="2_50umk"]
-
-[node name="RocketLauncherCooldownDecrease" unique_id=884137360 instance=ExtResource("1_qhjth")]
-modifier_data = ExtResource("2_50umk")

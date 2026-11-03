@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://beenl24486uir"]
+
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_0ogge"]
+[ext_resource type="Resource" uid="uid://8r56qqbc748t" path="res://resources/weapon_modifier_data/rifle/colors/blue/rifle_modifier_11.tres" id="1_lew8a"]
+
+[resource]
+script = ExtResource("1_0ogge")
+modifier_data = ExtResource("1_lew8a")
+fallback_xp = 100
+rarity = 1
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cwijwoht8sxha"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_wysj8"]
+[ext_resource type="Resource" uid="uid://dbvg086r8o786" path="res://resources/weapon_modifier_data/rifle/colors/yellow/rifle_modifier_14.tres" id="2_heyck"]
+
+[node name="RifleModifier" unique_id=884137360 instance=ExtResource("1_wysj8")]
+modifier_data = ExtResource("2_heyck")

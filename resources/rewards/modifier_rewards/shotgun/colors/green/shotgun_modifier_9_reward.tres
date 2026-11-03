@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://be0mq7l811nhv"]
+
+[ext_resource type="Resource" uid="uid://cqfbs60n6kiq0" path="res://resources/weapon_modifier_data/shotgun/colors/green/shotgun_modifier_9.tres" id="1_5uj3q"]
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_i8jxo"]
+
+[resource]
+script = ExtResource("1_i8jxo")
+modifier_data = ExtResource("1_5uj3q")
+fallback_xp = 100
+rarity = 1
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

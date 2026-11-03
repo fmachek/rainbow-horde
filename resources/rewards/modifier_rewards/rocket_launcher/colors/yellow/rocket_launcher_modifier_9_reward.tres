@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModifierReward" format=3 uid="uid://jp5qaerl13yj"]
+
+[ext_resource type="Script" uid="uid://6l2hq6yi7mr6" path="res://scripts/game/rewards/modifier_reward.gd" id="1_2mrua"]
+[ext_resource type="Resource" uid="uid://cx5jba4etsk8g" path="res://resources/weapon_modifier_data/rocket_launcher/colors/yellow/rocket_launcher_modifier_9.tres" id="1_dq4df"]
+
+[resource]
+script = ExtResource("1_2mrua")
+modifier_data = ExtResource("1_dq4df")
+fallback_xp = 100
+rarity = 1
+metadata/_custom_type_script = "uid://6l2hq6yi7mr6"

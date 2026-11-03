@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://ciaqvpgoo7euv"]
-
-[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_jc1g5"]
-[ext_resource type="Resource" uid="uid://cj5j7bx423ceh" path="res://resources/weapon_modifier_data/flamethrower/colors/green/flamethrower_green_damage_buff.tres" id="2_jejic"]
-
-[node name="FlamethrowerGreenDamageBuff" unique_id=884137360 instance=ExtResource("1_jc1g5")]
-modifier_data = ExtResource("2_jejic")

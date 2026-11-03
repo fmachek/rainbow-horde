@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://it1enmtq5tre"]
+
+[ext_resource type="PackedScene" uid="uid://c2ct82mg1h75x" path="res://scenes/game/weapons/modifiers/weapon_modifier.tscn" id="1_gmfkn"]
+[ext_resource type="Resource" uid="uid://c3kjb8r7bxw2d" path="res://resources/weapon_modifier_data/machine_gun/machine_gun_modifier_4.tres" id="2_gmfkn"]
+
+[node name="MachineGunModifier" unique_id=884137360 instance=ExtResource("1_gmfkn")]
+modifier_data = ExtResource("2_gmfkn")
