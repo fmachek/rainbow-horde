@@ -208,11 +208,14 @@ func _on_player_died() -> void:
 
 
 func _on_pressed_salvage_weapon(weapon: Weapon) -> void:
+	if len(unlocked_weapons) <= 1:
+		return
 	var value: int = weapon.salvage_value
 	if player_character.weapon == weapon:
 		player_character.drop_weapon()
 	if weapon.salvage():
 		unlocked_weapons.erase(weapon)
+		SignalBus.salvaged_weapon.emit(weapon)
 		# The modifiers must also be removed from static arrays
 		var new_unlocked_array: Array[WeaponModifier] = []
 		for mod: WeaponModifier in unlocked_modifiers:

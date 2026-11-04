@@ -105,7 +105,6 @@ func _ready() -> void:
 	holder_changed.connect((func(): body.modulate = NORMAL_MODULATE).unbind(2))
 	holder_changed.connect(name_label.hide.unbind(2))
 	mouse_pressed.connect(SignalBus.weapon_pick_up_pressed.emit.bind(self))
-	salvaged.connect(SignalBus.salvaged_weapon.emit.bind(self))
 	fired.connect(start_cooldown)
 	holder_changed.connect(_on_holder_changed)
 	cooldown = weapon_data.base_cooldown

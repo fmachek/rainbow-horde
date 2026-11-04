@@ -17,6 +17,9 @@ func _ready() -> void:
 	)
 	weapon.salvage_value_changed.connect(_update_salvage_value_button)
 	weapon.salvaged.connect(queue_free)
+	SignalBus.salvaged_weapon.connect(_check_unlocked_weapon_amount.unbind(1))
+	SignalBus.unlocked_weapon.connect(_check_unlocked_weapon_amount.unbind(1))
+	_check_unlocked_weapon_amount.call_deferred()
 
 
 func load_weapon(wp: Weapon) -> void:
@@ -30,3 +33,12 @@ func load_weapon(wp: Weapon) -> void:
 
 func _update_salvage_value_button(new_value: int) -> void:
 	salvage_button.text = "Salvage for %d XP" % new_value
+
+
+func _check_unlocked_weapon_amount() -> void:
+	if len(Game.unlocked_weapons) > 1:
+		salvage_button.disabled = false
+		salvage_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	else:
+		salvage_button.disabled = true
+		salvage_button.mouse_default_cursor_shape = Control.CURSOR_ARROW

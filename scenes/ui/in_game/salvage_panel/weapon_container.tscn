@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://copvh7dluy2qu" path="res://resources/themes/in_game_ui/regular_button/normal.tres" id="2_klqxs"]
 [ext_resource type="StyleBox" uid="uid://cda142gpw3xxw" path="res://resources/themes/in_game_ui/regular_button/pressed.tres" id="3_xvd5j"]
 [ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="4_ymjxy"]
+[ext_resource type="StyleBox" uid="uid://b6cumkhuhgasx" path="res://resources/themes/in_game_ui/regular_button/disabled.tres" id="6_xvd5j"]
 
 [node name="WeaponContainer" type="HBoxContainer" unique_id=792172017]
 mouse_filter = 2
@@ -36,7 +37,6 @@ text = "Weapon"
 [node name="SalvageButton" type="Button" parent="VBoxContainer" unique_id=965990424]
 unique_name_in_owner = true
 layout_mode = 2
-mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -50,5 +50,8 @@ theme_override_styles/hover = ExtResource("4_ymjxy")
 theme_override_styles/hover_mirrored = ExtResource("4_ymjxy")
 theme_override_styles/hover_pressed = ExtResource("3_xvd5j")
 theme_override_styles/hover_pressed_mirrored = ExtResource("3_xvd5j")
+theme_override_styles/disabled = ExtResource("6_xvd5j")
+theme_override_styles/disabled_mirrored = ExtResource("6_xvd5j")
 theme_override_styles/focus = ExtResource("4_ymjxy")
+disabled = true
 text = "Salvage for 100 XP"
