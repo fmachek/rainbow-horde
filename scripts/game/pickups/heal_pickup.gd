@@ -48,6 +48,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	_was_picked_up = true
 	heal_player(body)
 	_play_pickup_tween()
+	z_as_relative = false
+	z_index = 11
 
 
 func _play_pickup_tween() -> void:
