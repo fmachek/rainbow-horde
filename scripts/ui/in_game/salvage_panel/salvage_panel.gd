@@ -9,14 +9,15 @@ var weapon_container_scene: PackedScene = preload("uid://dt52y8a0u8tfc")
 
 
 func _ready() -> void:
-	SignalBus.player_character_ready.connect(_on_plr_ready)
+	SignalBus.player_character_ready.connect(_on_plr_ready.call_deferred)
 	SignalBus.unlocked_weapon.connect(load_weapon)
 
 
-func load_weapon(weapon: Weapon) -> void:
+func load_weapon(weapon: Weapon) -> WeaponContainer:
 	var container: WeaponContainer = weapon_container_scene.instantiate()
 	container.weapon = weapon
 	weapon_list.add_child(container)
+	return container
 
 
 func open() -> void:
@@ -31,7 +32,8 @@ func close() -> void:
 
 func _on_plr_ready(plr: PlayerCharacter) -> void:
 	if is_instance_valid(plr.weapon):
-		load_weapon(plr.weapon)
+		var container: WeaponContainer = load_weapon(plr.weapon)
+		container.equipped_label.show()
 
 
 func _on_close_button_pressed() -> void:

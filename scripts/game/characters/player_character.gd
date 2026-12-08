@@ -14,7 +14,7 @@ var _is_holding_shoot_input: bool = false
 @onready var color_detection_area: Area2D = get_node("ColorDetectionArea")
 @onready var color_sprite: Sprite2D = get_node("ColorSprite")
 @onready var hand: Node2D = get_node("Hand")
-@onready var weapon: Weapon = hand.get_node("Pistol")
+@onready var weapon: Weapon
 
 
 func _ready() -> void:
@@ -26,11 +26,14 @@ func _ready() -> void:
 	level.gained_xp.connect(SignalBus.player_gained_xp.emit)
 	died.connect(SignalBus.player_died.emit)
 	healed.connect(SignalBus.player_healed.emit.bind(self))
+	equipped_weapon.connect(SignalBus.player_equipped_weapon.emit)
+	dropped_weapon.connect(SignalBus.player_dropped_weapon.emit)
 	critical_chance_changed.connect(_update_weapon_crit_chance)
 	attack_color_changed.connect(_update_weapon_attack_color)
 	attack_color_changed.connect(_update_color_sprite)
 	_update_weapon_crit_chance(crit_chance.value)
 	SignalBus.player_character_ready.emit(self)
+	equip_weapon(hand.get_node("Pistol"))
 
 
 func _physics_process(_delta: float):

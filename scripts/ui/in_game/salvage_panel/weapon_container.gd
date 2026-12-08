@@ -5,6 +5,7 @@ var weapon: Weapon
 
 @onready var icon_rect: TextureRect = %IconRect
 @onready var name_label: Label = %NameLabel
+@onready var equipped_label: Label = %EquippedLabel
 @onready var salvage_button: Button = %SalvageButton
 
 
@@ -19,6 +20,8 @@ func _ready() -> void:
 	weapon.salvaged.connect(queue_free)
 	SignalBus.salvaged_weapon.connect(_check_unlocked_weapon_amount.unbind(1))
 	SignalBus.unlocked_weapon.connect(_check_unlocked_weapon_amount.unbind(1))
+	SignalBus.player_equipped_weapon.connect(_on_plr_equipped_weapon)
+	SignalBus.player_dropped_weapon.connect(_on_plr_dropped_weapon)
 	_check_unlocked_weapon_amount.call_deferred()
 
 
@@ -42,3 +45,15 @@ func _check_unlocked_weapon_amount() -> void:
 	else:
 		salvage_button.disabled = true
 		salvage_button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+
+
+func _on_plr_equipped_weapon(wpn: Weapon) -> void:
+	if wpn == weapon:
+		equipped_label.show()
+	else:
+		equipped_label.hide()
+
+
+func _on_plr_dropped_weapon(wpn: Weapon) -> void:
+	if wpn == weapon:
+		equipped_label.hide()
