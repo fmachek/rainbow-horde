@@ -7,13 +7,6 @@
 [ext_resource type="StyleBox" uid="uid://rualajngboip" path="res://resources/themes/in_game_ui/stat_panel/close_button/pressed.tres" id="4_mkevx"]
 [ext_resource type="StyleBox" uid="uid://b5mtgbm3p6w2t" path="res://resources/themes/in_game_ui/stat_panel/close_button/hover.tres" id="5_hdnr8"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vaoxu"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_p4qk5"]
 color = Color(1, 1, 1, 0.25)
 
@@ -24,61 +17,7 @@ mouse_filter = 2
 theme_override_styles/panel = ExtResource("1_yin04")
 script = ExtResource("2_yjpvm")
 
-[node name="Wrapper" type="PanelContainer" parent="." unique_id=1378818202]
-clip_children = 1
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_vaoxu")
-
-[node name="MarginContainer" type="MarginContainer" parent="Wrapper" unique_id=154017588]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Wrapper/MarginContainer" unique_id=1288155159]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="Label" type="Label" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=957954584]
-layout_mode = 2
-theme_override_constants/outline_size = 8
-text = "Salvaging"
-horizontal_alignment = 1
-
-[node name="InfoIcon" type="TextureRect" parent="Wrapper/MarginContainer/VBoxContainer/Label" unique_id=20430903]
-layout_mode = 0
-offset_left = -1.0
-offset_right = 19.0
-offset_bottom = 20.0
-tooltip_text = "If you don't need a weapon anymore, you can 
-salvage it for XP. The amount of XP increases
-with each modifier applied to the weapon.
-You can unlock the weapon again later."
-mouse_default_cursor_shape = 16
-texture = ExtResource("3_yjpvm")
-expand_mode = 3
-
-[node name="HSeparator" type="HSeparator" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=1429189093]
-layout_mode = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_p4qk5")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Wrapper/MarginContainer/VBoxContainer" unique_id=73006317]
-custom_minimum_size = Vector2(185, 100)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="WeaponList" type="VBoxContainer" parent="Wrapper/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1210418535]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-mouse_filter = 2
-
-[node name="CloseButton" type="Button" parent="Wrapper" unique_id=1505387163]
+[node name="CloseButton" type="Button" parent="." unique_id=1505387163]
 custom_minimum_size = Vector2(32, 32)
 custom_maximum_size = Vector2(32, 32)
 layout_mode = 2
@@ -103,4 +42,53 @@ theme_override_styles/disabled_mirrored = ExtResource("3_8kddo")
 theme_override_styles/focus = ExtResource("5_hdnr8")
 text = "X"
 
-[connection signal="pressed" from="Wrapper/CloseButton" to="." method="_on_close_button_pressed"]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=154017588]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1288155159]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=957954584]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Salvaging"
+horizontal_alignment = 1
+
+[node name="InfoIcon" type="TextureRect" parent="MarginContainer/VBoxContainer/Label" unique_id=20430903]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 19.0
+offset_bottom = 20.0
+tooltip_text = "If you don't need a weapon anymore, you can 
+salvage it for XP. The amount of XP increases
+with each modifier applied to the weapon.
+You can unlock the weapon again later."
+mouse_default_cursor_shape = 16
+texture = ExtResource("3_yjpvm")
+expand_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1429189093]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_p4qk5")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=73006317]
+custom_minimum_size = Vector2(185, 100)
+clip_contents = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WeaponList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1210418535]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

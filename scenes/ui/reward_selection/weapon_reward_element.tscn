@@ -8,6 +8,27 @@
 [ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="6_p1xwg"]
 [ext_resource type="StyleBox" uid="uid://b6cumkhuhgasx" path="res://resources/themes/in_game_ui/regular_button/disabled.tres" id="7_whuiy"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whuiy"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2exp"]
+resource_local_to_scene = true
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.70380783, 0.70380783, 0.70380783, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_ntlxd"]
 color = Color(1, 1, 1, 0.25)
 grow_begin = -2.0
@@ -40,13 +61,30 @@ theme_override_constants/separation = 0
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="WeaponIcon" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1453266576]
+[node name="WeaponIconMask" type="PanelContainer" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1575124289]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_whuiy")
+
+[node name="WeaponIcon" type="TextureRect" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/WeaponIconMask" unique_id=486571592]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_rqsyb")
 expand_mode = 3
+
+[node name="IconRarityBorder" type="Panel" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/WeaponIconMask/WeaponIcon" unique_id=1538695860]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h2exp")
 
 [node name="WeaponNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1154727696]
 unique_name_in_owner = true

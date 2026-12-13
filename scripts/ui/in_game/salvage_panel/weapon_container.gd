@@ -4,6 +4,7 @@ extends HBoxContainer
 var weapon: Weapon
 
 @onready var icon_rect: TextureRect = %IconRect
+@onready var icon_rarity_border: Panel = %IconRarityBorder
 @onready var name_label: Label = %NameLabel
 @onready var equipped_label: Label = %EquippedLabel
 @onready var salvage_button: Button = %SalvageButton
@@ -31,6 +32,7 @@ func load_weapon(wp: Weapon) -> void:
 	name_label.text = wp_data.name
 	var rarity_color: Color = RarityManager.RARITY_COLORS[wp_data.rarity]
 	name_label.add_theme_color_override("font_color", rarity_color)
+	icon_rarity_border.get_theme_stylebox("panel").border_color = rarity_color
 	_update_salvage_value_button(wp.salvage_value)
 
 

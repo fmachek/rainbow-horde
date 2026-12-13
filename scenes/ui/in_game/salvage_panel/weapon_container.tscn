@@ -7,21 +7,59 @@
 [ext_resource type="StyleBox" uid="uid://br5x56vxg0ddk" path="res://resources/themes/in_game_ui/regular_button/hover.tres" id="4_ymjxy"]
 [ext_resource type="StyleBox" uid="uid://b6cumkhuhgasx" path="res://resources/themes/in_game_ui/regular_button/disabled.tres" id="6_xvd5j"]
 
-[node name="WeaponContainer" type="HBoxContainer" unique_id=792172017]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xvd5j"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymjxy"]
+resource_local_to_scene = true
+bg_color = Color(1, 1, 1, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.70380783, 0.70380783, 0.70380783, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="WeaponContainer" type="HBoxContainer" unique_id=1373467961]
+offset_right = 190.0
+offset_bottom = 50.0
+size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 10
 script = ExtResource("1_klqxs")
 
-[node name="IconRect" type="TextureRect" parent="." unique_id=86756033]
+[node name="WeaponIconMask" type="PanelContainer" parent="." unique_id=2097503300]
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_xvd5j")
+
+[node name="IconRect" type="TextureRect" parent="WeaponIconMask" unique_id=1791465372]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 32)
-custom_maximum_size = Vector2(32, 32)
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-mouse_filter = 2
+size_flags_horizontal = 4
 texture = ExtResource("1_4py8i")
 expand_mode = 3
+
+[node name="IconRarityBorder" type="Panel" parent="WeaponIconMask/IconRect" unique_id=1918231978]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ymjxy")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=330000650]
 layout_mode = 2

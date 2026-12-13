@@ -18,6 +18,7 @@ var can_select: bool = true
 #region onready variables
 @onready var name_label: Label = %WeaponNameLabel
 @onready var icon: TextureRect = %WeaponIcon
+@onready var rarity_border: Panel = %IconRarityBorder
 @onready var description_label: Label = %WeaponDescriptionLabel
 @onready var damage_label: Label = %DamageLabel
 @onready var cooldown_label: Label = %CooldownLabel
@@ -46,6 +47,7 @@ func load_weapon_reward(reward: WeaponReward) -> void:
 	description_label.text = weapon_data.description
 	var rarity_color: Color = RarityManager.RARITY_COLORS[reward.rarity]
 	name_label.add_theme_color_override("font_color", rarity_color)
+	rarity_border.get_theme_stylebox("panel").border_color = rarity_color
 	get_theme_stylebox("panel").bg_color = Color(rarity_color, 0.1)
 	var damage_after_bonus: int = weapon_data.base_damage * reward.base_damage_multiplier
 	damage_label.text = DAMAGE_TEXT % (damage_after_bonus)

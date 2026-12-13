@@ -7,6 +7,7 @@ var modifier_reward: ModifierReward
 
 @onready var weapon_name_label: Label = %WeaponNameLabel
 @onready var weapon_icon: TextureRect = %WeaponIcon
+@onready var rarity_border: Panel = %IconRarityBorder
 @onready var description_label: Label = %DescriptionLabel
 @onready var stat_mod_label: Label = %StatModLabel
 @onready var unique_label: Label = %UniqueLabel
@@ -28,6 +29,7 @@ func load_modifier_reward(reward: ModifierReward) -> void:
 	weapon_icon.texture = weapon_data.icon
 	var reward_rarity_color: Color = RarityManager.RARITY_COLORS[reward.rarity]
 	var weapon_rarity_color: Color = RarityManager.RARITY_COLORS[weapon_data.rarity]
+	rarity_border.get_theme_stylebox("panel").border_color = weapon_rarity_color
 	weapon_name_label.add_theme_color_override("font_color", weapon_rarity_color)
 	get_theme_stylebox("panel").bg_color = Color(reward_rarity_color, 0.1)
 	for target_var: String in modifier_data.variable_modifications.keys():
