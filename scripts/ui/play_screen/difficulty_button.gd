@@ -1,5 +1,5 @@
 class_name DifficultyButton
-extends Button
+extends DefaultButton
 
 var difficulty: GameDifficulty
 

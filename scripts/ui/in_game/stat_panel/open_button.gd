@@ -1,4 +1,4 @@
-extends Button
+extends DefaultButton
 
 
 func _on_stat_panel_opened() -> void:

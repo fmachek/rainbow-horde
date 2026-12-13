@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bg6sa8j6s125k" path="res://scripts/ui/main_menu/main_menu.gd" id="2_m1kxf"]
 [ext_resource type="Script" uid="uid://ctcf5woao6wri" path="res://scripts/ui/menu_background.gd" id="3_x2yvf"]
 [ext_resource type="Texture2D" uid="uid://dsclrb3d7qpsa" path="res://assets/ui/icons/warning.png" id="4_m1kxf"]
+[ext_resource type="Script" uid="uid://b0nvhdnpmpvia" path="res://scripts/ui/default_button.gd" id="4_x2yvf"]
 
 [node name="MainMenu" type="Control" unique_id=2059663929]
 process_mode = 3
@@ -71,6 +72,7 @@ theme_override_constants/separation = 20
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 5
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_1g8jr")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -79,11 +81,13 @@ theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
 text = "Play"
+script = ExtResource("4_x2yvf")
 
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=1958013442]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 5
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_1g8jr")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -92,6 +96,7 @@ theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
 text = "Exit game"
+script = ExtResource("4_x2yvf")
 
 [node name="VersionLabelContainer" type="MarginContainer" parent="." unique_id=1414674694]
 layout_mode = 1
@@ -202,3 +207,8 @@ theme_override_constants/outline_size = 8
 text = "František Machek"
 underline = 1
 uri = "https://github.com/fmachek"
+
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/ButtonContainer/PlayButton" to="MarginContainer/VBoxContainer/ButtonContainer/PlayButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/ButtonContainer/PlayButton" to="MarginContainer/VBoxContainer/ButtonContainer/PlayButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/ButtonContainer/ExitButton" to="MarginContainer/VBoxContainer/ButtonContainer/ExitButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/ButtonContainer/ExitButton" to="MarginContainer/VBoxContainer/ButtonContainer/ExitButton" method="_on_mouse_exited"]

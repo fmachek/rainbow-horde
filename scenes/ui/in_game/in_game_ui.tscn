@@ -286,6 +286,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(106, 0)
 custom_maximum_size = Vector2(106, -1)
 layout_mode = 2
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
@@ -308,6 +309,7 @@ script = ExtResource("13_mubq4")
 custom_minimum_size = Vector2(106, 0)
 custom_maximum_size = Vector2(106, -1)
 layout_mode = 2
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
@@ -361,6 +363,10 @@ one_shot = true
 [connection signal="closed" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_closed"]
 [connection signal="opened" from="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_stat_panel_opened"]
 [connection signal="closed" from="MarginContainer/BottomLeftContainer/PanelContainer/SalvagePanel" to="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" method="_on_salvage_panel_closed"]
+[connection signal="mouse_entered" from="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" to="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" method="_on_mouse_exited"]
 [connection signal="toggled" from="MarginContainer/BottomLeftContainer/ButtonContainer/StatPanelOpenButton" to="MarginContainer/BottomLeftContainer/PanelContainer/StatPanel" method="_on_open_button_toggled"]
+[connection signal="mouse_entered" from="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" to="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" to="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" method="_on_mouse_exited"]
 [connection signal="toggled" from="MarginContainer/BottomLeftContainer/ButtonContainer/SalvagePanelOpenButton" to="MarginContainer/BottomLeftContainer/PanelContainer/SalvagePanel" method="_on_open_button_toggled"]
 [connection signal="timeout" from="RushStartInfoContainer/FadeTimer" to="RushStartInfoContainer" method="_on_fade_timer_timeout"]

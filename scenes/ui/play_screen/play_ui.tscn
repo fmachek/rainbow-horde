@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b6k36qafvpoum" path="res://scripts/ui/play_screen/play_ui.gd" id="1_o6qbi"]
 [ext_resource type="Script" uid="uid://ctcf5woao6wri" path="res://scripts/ui/menu_background.gd" id="1_td7dk"]
 [ext_resource type="Theme" uid="uid://c3c5kqwstntwd" path="res://resources/themes/main_theme.tres" id="2_ruwex"]
+[ext_resource type="Script" uid="uid://b0nvhdnpmpvia" path="res://scripts/ui/default_button.gd" id="4_tbrcy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6qbi"]
 bg_color = Color(0, 0, 0, 0.2509804)
@@ -129,6 +130,7 @@ theme_override_constants/separation = 20
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 5
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_ruwex")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -137,11 +139,13 @@ theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
 text = "Start game"
+script = ExtResource("4_tbrcy")
 
 [node name="MenuButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer" unique_id=537196292]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 5
+offset_transform_enabled = true
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_ruwex")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -150,3 +154,9 @@ theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 24
 text = "Back to menu"
+script = ExtResource("4_tbrcy")
+
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/ButtonContainer/StartButton" to="MarginContainer/VBoxContainer/ButtonContainer/StartButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/ButtonContainer/StartButton" to="MarginContainer/VBoxContainer/ButtonContainer/StartButton" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/ButtonContainer/MenuButton" to="MarginContainer/VBoxContainer/ButtonContainer/MenuButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MarginContainer/VBoxContainer/ButtonContainer/MenuButton" to="MarginContainer/VBoxContainer/ButtonContainer/MenuButton" method="_on_mouse_exited"]
