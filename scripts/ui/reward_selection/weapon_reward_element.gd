@@ -86,7 +86,7 @@ func _on_salvage_button_pressed() -> void:
 	selected.emit(true)
 
 
-func _on_enable_timer_timeout() -> void:
+func enable_buttons() -> void:
 	if can_select:
 		select_button.disabled = false
 		select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

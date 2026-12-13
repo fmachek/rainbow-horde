@@ -25,6 +25,6 @@ func _on_select_button_pressed() -> void:
 	selected.emit()
 
 
-func _on_enable_timer_timeout() -> void:
+func enable_select_button() -> void:
 	select_button.disabled = false
 	select_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

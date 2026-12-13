@@ -42,6 +42,8 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="LabelContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1531879189]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
