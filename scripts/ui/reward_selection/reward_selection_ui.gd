@@ -16,6 +16,7 @@ const XP_REWARD_ELEMENT_SCENE: PackedScene = preload(
 )
 const INFO_LABEL_TEXT: String = "You get a reward every %d kills."
 const REWARD_SLIDE_TIME: float = 0.2
+const REWARD_FADE_TIME: float = 0.2
 const BG_ALPHA: float = 0.9
 const BG_ALPHA_TRANS_TIME: float = 0.25
 #endregion
@@ -138,7 +139,10 @@ func _play_reward_animation() -> void:
 			original_pos,
 			REWARD_SLIDE_TIME
 		)
-		await tween.finished
+		container.modulate.a = 0.0
+		var tween_2: Tween = container.create_tween()
+		tween_2.tween_property(container, "modulate:a", 1.0, REWARD_FADE_TIME)
+		await tween.finished and tween_2.finished
 		i += 1
 		if i == amount:
 			animation_finished.emit()
