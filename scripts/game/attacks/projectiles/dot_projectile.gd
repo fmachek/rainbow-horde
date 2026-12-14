@@ -13,6 +13,9 @@ func _ready() -> void:
 	super()
 	hit_character.connect(apply_dot)
 	hit_tile_map.connect(explode.unbind(1))
+	var rand: int = randi_range(0, 1)
+	if rand == 1:
+		$Sprite2D.flip_v = true
 
 
 func apply_dot(character: Character) -> void:
