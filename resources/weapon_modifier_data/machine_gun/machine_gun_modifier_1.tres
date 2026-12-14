@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_07mo7")
 target_weapon_data = ExtResource("2_sljqw")
+modifier_name = "Damaging Bullets"
 variable_modifications = Dictionary[String, float]({
 "base_damage": 1.0
 })

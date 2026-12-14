@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_7bggs")
 target_weapon_data = ExtResource("2_pxm6c")
+modifier_name = "Cooldown Reduction"
 variable_modifications = Dictionary[String, float]({
 "cooldown": -0.015
 })

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_3k7ts")
 target_weapon_data = ExtResource("2_rmbnw")
+modifier_name = "Green Damage"
 variable_modifications = Dictionary[String, float]({
 "bonus_green_damage": 10.0
 })

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_p4fr4")
 target_weapon_data = ExtResource("2_7q80j")
+modifier_name = "Fast Bullets"
 variable_modifications = Dictionary[String, float]({
 "projectile_speed": 150.0
 })

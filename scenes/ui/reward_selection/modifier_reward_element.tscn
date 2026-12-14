@@ -85,12 +85,35 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h2exp")
 
-[node name="WeaponNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1143097601]
+[node name="ModifierNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1143097601]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 8
-text = "Weapon name"
+text = "Modifier name"
 horizontal_alignment = 1
+
+[node name="WeaponNameLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1506703059]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Modifier for Weapon"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="UniqueLabel" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=19458818]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Unique"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1083949422]
 layout_mode = 2
@@ -127,23 +150,6 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 alignment = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=1917879594]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_right = 15
-
-[node name="UniqueLabel" type="Label" parent="VBoxContainer/BottomContainer/MarginContainer" unique_id=19458818]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(1, 1, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 10
-text = "This modifier is unique (you can only unlock it once)."
-horizontal_alignment = 1
-autowrap_mode = 2
 
 [node name="ButtonContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer" unique_id=1659425673]
 layout_mode = 2

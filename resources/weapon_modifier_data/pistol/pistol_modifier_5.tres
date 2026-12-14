@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_1bd85")
 target_weapon_data = ExtResource("2_fwb6x")
+modifier_name = "Faster Reload"
 variable_modifications = Dictionary[String, float]({
 "reload_time": -1.0
 })

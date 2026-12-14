@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_81ofo")
 target_weapon_data = ExtResource("2_vwjg7")
+modifier_name = "Piercing Pellets"
 variable_modifications = Dictionary[String, float]({
 "pierce": 1.0
 })

@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_a4mpm")
 target_weapon_data = ExtResource("2_xfobd")
+modifier_name = "Expanded Canister"
 variable_modifications = Dictionary[String, float]({
 "max_ammo": 25.0
 })

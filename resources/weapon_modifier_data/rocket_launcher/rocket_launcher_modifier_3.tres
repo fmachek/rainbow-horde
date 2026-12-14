@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_llhop")
 target_weapon_data = ExtResource("2_flvoo")
+modifier_name = "Explosive Rockets"
 variable_modifications = Dictionary[String, float]({
 "explosion_radius": 20.0
 })

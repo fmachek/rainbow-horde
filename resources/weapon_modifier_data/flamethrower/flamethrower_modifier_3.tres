@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_l4hde")
 target_weapon_data = ExtResource("2_416tn")
+modifier_name = "Accurate Flames"
 variable_modifications = Dictionary[String, float]({
 "projectile_spread": -25.0
 })

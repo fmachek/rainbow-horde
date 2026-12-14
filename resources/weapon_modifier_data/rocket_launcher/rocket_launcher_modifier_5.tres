@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_ee61j")
 target_weapon_data = ExtResource("2_6l6i7")
+modifier_name = "Fiery Explosions"
 modifier_scene_uid = "uid://cddg8pf3ynnvi"
 is_unique = true
 description = "Your rockets leave a burning area, dealing damage to enemies who step into it."

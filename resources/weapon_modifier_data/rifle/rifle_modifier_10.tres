@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_61ck4")
 target_weapon_data = ExtResource("2_gfu5u")
+modifier_name = "Wounding Bullets"
 modifier_scene_uid = "uid://bmp8flvxxuvm7"
 is_unique = true
 description = "Your bullets make enemies bleed, dealing damage over time."

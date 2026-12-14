@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_s61r4")
 target_weapon_data = ExtResource("2_3phip")
+modifier_name = "Adrenaline Rush"
 modifier_scene_uid = "uid://d4b5y1xtci7jd"
 is_unique = true
 description = "Gain a short burst of movement speed when you fire your Pistol."
