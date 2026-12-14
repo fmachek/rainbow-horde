@@ -43,6 +43,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _is_animation_waiting:
 		_is_animation_waiting = false
+		modulate.a = 1.0
 		_play_reward_animation()
 
 
@@ -105,6 +106,7 @@ func _on_generated_reward_options(options: Array[Reward]) -> void:
 	bg_rect.modulate.a = 0.0
 	var tween: Tween = bg_rect.create_tween()
 	tween.tween_property(bg_rect, "modulate:a", BG_ALPHA, BG_ALPHA_TRANS_TIME)
+	modulate.a = 0.0
 	show()
 	_is_animation_waiting = true
 
