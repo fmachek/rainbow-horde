@@ -11,4 +11,5 @@ variable_modifications = Dictionary[String, float]({
 "base_damage": 10.0
 })
 modifier_scene_uid = "uid://uv7c7mqgwybe"
+description = "Increases the total damage done by the damage over time effect."
 metadata/_custom_type_script = "uid://cnq1w22n46m1v"
